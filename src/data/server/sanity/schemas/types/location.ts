@@ -4,7 +4,7 @@ export const LocationSchema = defineType({
   name: 'location',
   type: 'object',
   title: 'Location',
-  description: 'Where is the event happening.',
+  options: { collapsed: true, collapsible: true },
   fields: [
     defineField({
       name: 'name',

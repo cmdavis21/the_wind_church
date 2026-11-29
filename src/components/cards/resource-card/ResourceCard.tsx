@@ -56,7 +56,7 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
       <div className="mt-auto flex gap-sm w-full">
         {file && (
           <Link target="_blank" download={file} href={file} className="w-full">
-            <Button color="info" pill fullSized>
+            <Button color="outline" pill fullSized>
               {t('download')}{' '}
               {file_size && (
                 <span className="ml-1 mt-1 text-xs text-light-secondaryText dark:text-dark-charcoal">
@@ -69,7 +69,7 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
 
         {url && (
           <Link target="_blank" href={url} className="w-full">
-            <Button color="info" pill fullSized>
+            <Button color="outline" pill fullSized>
               {t('visit')}
             </Button>
           </Link>

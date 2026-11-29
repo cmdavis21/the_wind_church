@@ -164,7 +164,7 @@ const About = async () => {
           <SectionHeader title={t('pastor.title')} subtitle={t('pastor.subtitle')} />
           <h4 className="lg:max-w-[75%]">{t('pastor.description')}</h4>
           <Link href={PageRoutes.aboutPastor}>
-            <AnimativeFillButton variant="secondary">{t('pastor.cta')}</AnimativeFillButton>
+            <AnimativeFillButton variant="navy">{t('pastor.cta')}</AnimativeFillButton>
           </Link>
         </div>
       </div>
@@ -232,7 +232,7 @@ const About = async () => {
           <SectionHeader title={t('foursquare.title')} subtitle={t('foursquare.subtitle')} />
           <h4 className="lg:max-w-[75%]">{t('foursquare.description')}</h4>
           <Link href={PageRoutes.foursquare}>
-            <AnimativeFillButton variant="secondary">{t('foursquare.cta')}</AnimativeFillButton>
+            <AnimativeFillButton variant="navy">{t('foursquare.cta')}</AnimativeFillButton>
           </Link>
         </div>
       </div>

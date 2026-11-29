@@ -109,7 +109,7 @@ export const getAllDeepDives = cache(async (locale: Locale): Promise<DeepDive[]>
 
   return deepDives
     .map((deepDive) => ({
-      _id: (deepDive._id as string) ?? undefined,
+      _id: deepDive._id as string,
       name: getLocalizedValue(deepDive.name, locale) ?? '',
       slug: deepDive.slug?.current ?? '',
       description: portableTextToString(
@@ -157,7 +157,7 @@ export const getDeepDiveBySlug = cache(
     if (!deepDive) return undefined;
 
     return {
-      _id: (deepDive._id as string) ?? undefined,
+      _id: deepDive._id as string,
       name: getLocalizedValue(deepDive.name, locale) ?? '',
       slug: deepDive.slug?.current ?? '',
       description: portableTextToString(

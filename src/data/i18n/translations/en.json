@@ -1507,15 +1507,21 @@
       "title": "No upcoming events scheduled at this time.",
       "subtitle": "Please check back soon for future gatherings, ministries, and special events."
     },
+    "imageAlt": "Image of {name} event",
     "upcoming": "Upcoming",
     "happening": "Happening Today!",
     "past": "Past Event",
     "view": "View Details",
     "presenter": "Presented by {name}",
-    "howTo": "How to Sign Up:",
-    "cost": "Cost:",
-    "help": "Help Needed:",
-    "additional": "Additional Notes:"
+    "association": "In association with {name}",
+    "deadline": {
+      "label": "Registration Dealine",
+      "frame": "{date} at {time}"
+    },
+    "howTo": "Signup Instructions",
+    "cost": "Cost",
+    "help": "Help Needed",
+    "additional": "Additional Notes"
   },
   "Gallery": {
     "metadata": {
@@ -2240,7 +2246,125 @@
       "title": "You Belong Here!",
       "description": "Visiting a new church can feel overwhelming, but at The Wind Church, we want you to feel welcomed, seen, and connected from the moment you arrive."
     },
-    "title": "You Belong Here!",
-    "subtitle": "Visiting a new church can feel overwhelming, but at The Wind Church, we want you to feel welcomed, seen, and connected from the moment you arrive."
+    "title": "The WE Pathway",
+    "subtitle": "A discipleship journey designed to help you belong, grow, serve, and lead.",
+    "description": "At The Wind Church, we believe spiritual <bold>growth happens intentionally</bold>. The WE Pathway provides clear next steps for every person, whether you're exploring faith for the first time or preparing to lead and serve others.",
+    "visit": "Plan Your Visit",
+    "quote": {
+      "saying": "We don't move people through a program. We walk with people toward belonging.",
+      "author": "Dr. Singletary, Senior Pastor"
+    },
+    "growth": {
+      "title": "Growth Doesn't Happen Alone",
+      "description": "The WE Pathway exists to help people build meaningful relationships, grow in their understanding of God's Word, discover their gifts, and find opportunities to serve. Every stage is designed to create connection, clarity, and purpose as you follow Jesus."
+    },
+    "stages": {
+      "title": "Your Journey",
+      "subtitle": "Lorem Ipsum",
+      "items": [
+        {
+          "header": "Welcome",
+          "title": "Your first connection with The Wind Church",
+          "description": "Meet people, attend a service, ask questions, and begin exploring what God may have for you here."
+        },
+        {
+          "header": "Understand",
+          "title": "Discover our story, beliefs, and culture",
+          "description": "Through the WE Experience, you'll learn who we are, what we believe, and how God may be leading you to take your next step."
+        },
+        {
+          "header": "Belong",
+          "title": "Build authentic relationships.",
+          "description": "Get connected to people who will encourage you, walk alongside you, and help you become part of the church family."
+        },
+        {
+          "header": "Cultivate",
+          "title": "Develop spiritual habits and biblical foundations",
+          "description": "Begin Christian Life Development classes and establish rhythms that strengthen your faith and understanding of God's Word."
+        },
+        {
+          "header": "Serve",
+          "title": "Use your gifts to make a difference",
+          "description": "Meet ministry leaders, explore opportunities, and begin serving in areas that match your passions and God-given abilities."
+        },
+        {
+          "header": "Develop",
+          "title": "Continue growing through discipleship, coaching, and ministry experience",
+          "description": "Leadership is developed over time through learning, mentorship, and faithful service."
+        },
+        {
+          "header": "Lead",
+          "title": "Influence others and multiply disciples",
+          "description": "As God opens doors, you'll be equipped to mentor, lead, and help others grow in their walk with Christ."
+        }
+      ]
+    },
+    "questions": {
+      "title": "Your First Step: The WE Experience",
+      "subtitle": "A welcoming environment focused on connection, discovery, and belonging.",
+      "items": [
+        {
+          "title": "Is it safe to be here?",
+          "description": "Guests share their story and begin building meaningful connections."
+        },
+        {
+          "title": "Who are these people?",
+          "description": "Learn about the mission, values, and culture of The Wind Church."
+        },
+        {
+          "title": "What do they believe?",
+          "description": "Explore our Foursquare heritage and biblical foundations."
+        },
+        {
+          "title": "Where do I fit next?",
+          "description": "Discover your next steps, ministry opportunities, and support system."
+        }
+      ]
+    },
+    "form": {
+      "noRegister": {
+        "alt": "",
+        "title": "Your Journey Can Start Today",
+        "subtitle": "While registration for the next WE Experience is not currently available, we'd still love to connect with you. Explore the WE Pathway and check back soon for upcoming sessions."
+      },
+      "closedRegister": {
+        "title": "Registration Is Currently Closed",
+        "subtitle": "The current WE Experience session has reached its registration deadline. Please check back for upcoming opportunities to participate in the next experience."
+      },
+      "header": {
+        "title": "Begin Your WE Pathway Journey",
+        "subtitle": "The WE Experience is your first step toward belonging, growing in faith, and discovering the purpose God has for your life."
+      },
+      "title": "WE Experience Registration",
+      "success": {
+        "title": "You're Registered!",
+        "description": "We've received your registration and look forward to seeing you at the next WE Experience. Watch your email for additional details and reminders."
+      },
+      "error": {
+        "description": "We couldn't process your registration right now. Please try again later or contact the church office for assistance."
+      },
+      "participant": {
+        "message": "At least one attendee (16+ years old) is required",
+        "count": "Participant #{count} <light>(age 16 and older)</light>",
+        "add": "Add Participant",
+        "remove": "Remove Participant"
+      },
+      "child": {
+        "message": "Add at least one child requiring childcare",
+        "firstMessage": "Enter your child's first name",
+        "lastMessage": "Enter your child's last name",
+        "ageMessage": "Select your child's age",
+        "careLabel": "Will you need any childcare?",
+        "count": "Child #{count}",
+        "add": "Add Child",
+        "remove": "Remove Child",
+        "age": "Age",
+        "infantAge": "6-11 months"
+      },
+      "notes": {
+        "label": "Additional Notes",
+        "placeholder": "Enter additional information you would like us to know. For example: My child has allergies or I will need wheelchair access."
+      }
+    }
   }
 }

@@ -68,8 +68,12 @@ const FooterPromoBanner = async () => {
           <h3 className="pt-sm text-xl font-semibold leading-tight">{promoDetails.title}</h3>
           <h5>{promoDetails.description}</h5>
           {promoDetails.link && (
-            <Link href={promoDetails.link.href} className="mt-md">
-              <AnimativeFillButton>{promoDetails.link.label}</AnimativeFillButton>
+            <Link
+              href={promoDetails.link.href}
+              target={promoDetails.link.new_tab ? '_blank' : undefined}
+              className="mt-md"
+            >
+              <AnimativeFillButton variant="outline">{promoDetails.link.label}</AnimativeFillButton>
             </Link>
           )}
         </div>

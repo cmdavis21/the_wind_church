@@ -159,7 +159,7 @@ const GiftAssessment = () => {
                     />
                   }
                 >
-                  <Button pill color="secondary" className="mx-auto max-md:!min-w-full md:w-fit">
+                  <Button pill color="navy" className="mx-auto max-md:!min-w-full md:w-fit">
                     {t('results.download')}
                   </Button>
                 </PDFDownloadLink>

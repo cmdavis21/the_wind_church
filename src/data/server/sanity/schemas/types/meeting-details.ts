@@ -5,6 +5,7 @@ export const MeetingDetailsSchema = defineType({
   name: 'meetingDetails',
   title: 'Meeting Details',
   type: 'object',
+  options: { collapsed: true, collapsible: true },
   fields: [
     defineField({
       name: 'day',

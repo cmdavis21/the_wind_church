@@ -3,6 +3,7 @@ import LanguageSelector from '@/components/buttons/language-selector/LanguageSel
 import NavbarButton from '@/components/buttons/navbar-button/NavbarButton';
 import DarkThemeToggler from '@/components/theme-mode/dark-theme-toggler/DarkThemeToggler';
 import ThemeModeLogo from '@/components/theme-mode/theme-mode-logo/ThemeModeLogo';
+import { useScrollYShadows } from '@/data/client/use-scroll-shadows';
 import { useWindowDimensions } from '@/data/client/use-window-dimensions';
 import { PageRoutes } from '@/data/page-routes';
 import { useTheme } from '@/data/providers/theme-mode-provider';
@@ -20,6 +21,7 @@ interface MobileNavProps {
 }
 
 const MobileNav: React.FC<MobileNavProps> = ({ menuOptions, pathname, changeColor }) => {
+  useScrollYShadows();
   const { darkMode } = useTheme();
   const { height } = useWindowDimensions();
 

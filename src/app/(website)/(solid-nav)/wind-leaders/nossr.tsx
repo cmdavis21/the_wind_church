@@ -76,7 +76,7 @@ const WindLeadersClient = () => {
           .filter(([cat]) => filter === '' || cat === filter)
           .map(([cat, leaderList]) => (
             <div key={`wind-leaders-${cat}`} className="flex flex-col gap-xl md:gap-xxl">
-              <SectionHeader title={cat} subtitle={t('sectionSubtitle')} />
+              <SectionHeader title={cat.split('-').join(' ')} subtitle={t('sectionSubtitle')} />
 
               {/* DESKTOP */}
               <div className="hidden sm:flex flex-wrap gap-xl">

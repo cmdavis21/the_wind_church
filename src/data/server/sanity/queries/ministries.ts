@@ -145,7 +145,7 @@ export const getMinistryBySlug = cache(
     if (!ministry) return undefined;
 
     return {
-      _id: (ministry._id as string) ?? undefined,
+      _id: ministry._id as string,
       name: getLocalizedValue(ministry.name, locale) ?? '',
       slug: ministry.slug?.current ?? '',
       scripture: {

@@ -89,6 +89,9 @@ body {
   .form-container-style {
     @apply relative w-full max-w-[1200px] mx-auto border border-light-gray dark:bg-dark-gray dark:border-dark-charcoal shadow-lg p-lg lg:p-xl flex flex-col gap-lg rounded-lg
   }
+  .sub-form-container-style {
+    @apply relative w-full bg-light-neutral dark:bg-dark-charcoal p-sm md:p-md flex flex-col gap-lg rounded-lg
+  }
 }
 
 /* remove ring border for all buttons */
@@ -128,7 +131,7 @@ input[type='number'] {
   -moz-appearance: textfield;
 }
 
-/* scroll box shadowing */
+/* vertical scroll box shadowing */
 .y-scrollbox {
   overflow-y: auto;
   position: relative;
@@ -163,6 +166,50 @@ input[type='number'] {
   pointer-events: none;
   background: radial-gradient(
     farthest-side at 50% 100%,
+    rgba(0, 0, 0, 0.15),
+    transparent
+  );
+}
+
+/* horizontal scroll shadowing */
+.x-scrollbox {
+  overflow-x: auto;
+  position: relative;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+/* left shadow */
+.x-scrollbox.has-left-shadow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  pointer-events: none;
+  z-index: 10;
+
+  background: radial-gradient(
+    farthest-side at 0 50%,
+    rgba(0, 0, 0, 0.15),
+    transparent
+  );
+}
+
+/* right shadow */
+.x-scrollbox.has-right-shadow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  pointer-events: none;
+  z-index: 10;
+
+  background: radial-gradient(
+    farthest-side at 100% 50%,
     rgba(0, 0, 0, 0.15),
     transparent
   );

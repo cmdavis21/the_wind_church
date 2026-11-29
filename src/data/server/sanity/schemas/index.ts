@@ -19,6 +19,7 @@ import { LocationSchema } from './types/location';
 import { MeetingDetailsSchema } from './types/meeting-details';
 import { ScriptureSchema } from './types/scripture';
 import { VisitorFeedbackSchema } from './visitor-feedback';
+import { WeExperienceRegistrationSchema } from './we-experience-registration';
 
 export const SanitySchema = [
   // Forms
@@ -28,6 +29,7 @@ export const SanitySchema = [
   VisitorFeedbackSchema,
   MinistryConnectionSchema,
   NextGenGuardianInquirySchema,
+  WeExperienceRegistrationSchema,
   // Website
   ContactSchema,
   EventSchema,

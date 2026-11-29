@@ -110,7 +110,12 @@ const OrderPreviewCard: React.FC<OrderPreviewCardProps> = ({ order }) => {
                   {cartLoading ? <Spinner size="xs" /> : t('card.reorder')}
                 </Button>
               )}
-              <Button color="info" className="w-full md:w-fit" pill onClick={() => setOpen(!open)}>
+              <Button
+                color="outline"
+                className="w-full md:w-fit"
+                pill
+                onClick={() => setOpen(!open)}
+              >
                 {open ? t('card.hideDetails') : t('card.viewDetails')}
               </Button>
             </div>

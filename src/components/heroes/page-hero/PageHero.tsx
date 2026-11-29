@@ -1,6 +1,5 @@
 'use client';
 
-import { useWindowDimensions } from '@/data/client/use-window-dimensions';
 import { findMediaType, MediaType, scrollToElem } from '@/data/utils';
 import cn from 'classnames';
 import { Button } from 'flowbite-react';
@@ -42,10 +41,6 @@ const PageHero: React.FC<PageHeroProps> = ({
   secondaryCta,
   scrollToCta,
 }) => {
-  const { width } = useWindowDimensions();
-
-  const btnSize = width <= 640 ? 'sm' : 'lg';
-
   const titleWords = title.split(' ');
   const italicWords = italicSubtitle?.split(' ') ?? [];
 
@@ -149,7 +144,7 @@ const PageHero: React.FC<PageHeroProps> = ({
               >
                 {primaryCta && (
                   <Link key={primaryCta.label} href={primaryCta.href}>
-                    <Button pill size={btnSize} color="secondary">
+                    <Button pill size="smToLg" color="navy">
                       {primaryCta.label}
                     </Button>
                   </Link>
@@ -157,7 +152,7 @@ const PageHero: React.FC<PageHeroProps> = ({
 
                 {secondaryCta && (
                   <Link key={secondaryCta.label} href={secondaryCta.href}>
-                    <Button pill size={btnSize} color="primary">
+                    <Button pill size="smToLg" color="primary">
                       {secondaryCta.label}
                     </Button>
                   </Link>
@@ -166,8 +161,8 @@ const PageHero: React.FC<PageHeroProps> = ({
                 {scrollToCta && (
                   <Button
                     pill
-                    size={btnSize}
-                    color="teritiary"
+                    size="smToLg"
+                    color="outline"
                     onClick={() => scrollToElem(scrollToCta.href)}
                   >
                     {scrollToCta.label}

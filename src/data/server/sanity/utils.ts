@@ -31,3 +31,24 @@ export const getLocalizedPortableText = (
   if (!value) return [];
   return value[`${locale}Raw`] ?? value.enRaw ?? [];
 };
+
+export const getLinkHref = (link?: any | null): string => {
+  if (!link) return '#';
+
+  switch (link.type) {
+    case 'page':
+      return link.page ?? '#';
+
+    case 'url':
+      return link.url ?? '#';
+
+    case 'email':
+      return `mailto:${link.email}`;
+
+    case 'phone':
+      return `tel:${link.phone}`;
+
+    default:
+      return '#';
+  }
+};

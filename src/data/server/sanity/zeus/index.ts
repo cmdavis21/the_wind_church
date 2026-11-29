@@ -1097,6 +1097,8 @@ MinistryConnection?: [{	/** MinistryConnection document ID */
 	id: ValueTypes["ID"] | Variable<any, string>},ValueTypes["MinistryConnection"]],
 NextGenGuardianInquiry?: [{	/** NextGenGuardianInquiry document ID */
 	id: ValueTypes["ID"] | Variable<any, string>},ValueTypes["NextGenGuardianInquiry"]],
+WeExperienceRegistration?: [{	/** WeExperienceRegistration document ID */
+	id: ValueTypes["ID"] | Variable<any, string>},ValueTypes["WeExperienceRegistration"]],
 Contact?: [{	/** Contact document ID */
 	id: ValueTypes["ID"] | Variable<any, string>},ValueTypes["Contact"]],
 Event?: [{	/** Event document ID */
@@ -1139,6 +1141,9 @@ allMinistryConnection?: [{	where?: ValueTypes["MinistryConnectionFilter"] | unde
 allNextGenGuardianInquiry?: [{	where?: ValueTypes["NextGenGuardianInquiryFilter"] | undefined | null | Variable<any, string>,	sort?: Array<ValueTypes["NextGenGuardianInquirySorting"]> | undefined | null | Variable<any, string>,	/** Max documents to return */
 	limit?: number | undefined | null | Variable<any, string>,	/** Offset at which to start returning documents from */
 	offset?: number | undefined | null | Variable<any, string>},ValueTypes["NextGenGuardianInquiry"]],
+allWeExperienceRegistration?: [{	where?: ValueTypes["WeExperienceRegistrationFilter"] | undefined | null | Variable<any, string>,	sort?: Array<ValueTypes["WeExperienceRegistrationSorting"]> | undefined | null | Variable<any, string>,	/** Max documents to return */
+	limit?: number | undefined | null | Variable<any, string>,	/** Offset at which to start returning documents from */
+	offset?: number | undefined | null | Variable<any, string>},ValueTypes["WeExperienceRegistration"]],
 allContact?: [{	where?: ValueTypes["ContactFilter"] | undefined | null | Variable<any, string>,	sort?: Array<ValueTypes["ContactSorting"]> | undefined | null | Variable<any, string>,	/** Max documents to return */
 	limit?: number | undefined | null | Variable<any, string>,	/** Offset at which to start returning documents from */
 	offset?: number | undefined | null | Variable<any, string>},ValueTypes["Contact"]],
@@ -1220,6 +1225,7 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 		['...on VisitorFeedback']?: Omit<ValueTypes["VisitorFeedback"],keyof ValueTypes["Document"]>;
 		['...on MinistryConnection']?: Omit<ValueTypes["MinistryConnection"],keyof ValueTypes["Document"]>;
 		['...on NextGenGuardianInquiry']?: Omit<ValueTypes["NextGenGuardianInquiry"],keyof ValueTypes["Document"]>;
+		['...on WeExperienceRegistration']?: Omit<ValueTypes["WeExperienceRegistration"],keyof ValueTypes["Document"]>;
 		['...on Event']?: Omit<ValueTypes["Event"],keyof ValueTypes["Document"]>;
 		['...on Ministry']?: Omit<ValueTypes["Ministry"],keyof ValueTypes["Document"]>;
 		['...on Leader']?: Omit<ValueTypes["Leader"],keyof ValueTypes["Document"]>;
@@ -1459,6 +1465,28 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 		__typename?: boolean | `@${string}`,
 	['...on NextGenGuardianInquiry']?: Omit<ValueTypes["NextGenGuardianInquiry"], "...on NextGenGuardianInquiry">
 }>;
+	["WeExperienceRegistration"]: AliasType<{
+	/** Document ID */
+	_id?:boolean | `@${string}`,
+	/** Document type */
+	_type?:boolean | `@${string}`,
+	/** Date the document was created */
+	_createdAt?:boolean | `@${string}`,
+	/** Date the document was last modified */
+	_updatedAt?:boolean | `@${string}`,
+	/** Current document revision */
+	_rev?:boolean | `@${string}`,
+	_key?:boolean | `@${string}`,
+	participants?:ValueTypes["Contact"],
+	childcare_needed?:boolean | `@${string}`,
+	attending_children?:boolean | `@${string}`,
+	additional_notes?:boolean | `@${string}`,
+	event_name?:boolean | `@${string}`,
+	event_date?:boolean | `@${string}`,
+	event_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`,
+	['...on WeExperienceRegistration']?: Omit<ValueTypes["WeExperienceRegistration"], "...on WeExperienceRegistration">
+}>;
 	["Event"]: AliasType<{
 	/** Document ID */
 	_id?:boolean | `@${string}`,
@@ -1479,13 +1507,14 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	image?:ValueTypes["Image"],
 	image_alt?:ValueTypes["LocalizedString"],
 	location?:ValueTypes["Location"],
-	how_to_signup?:ValueTypes["LocalizedText"],
-	/** Select if a Ministry is associated with this event. */
-	associated_ministry?:ValueTypes["Ministry"],
-	/** Is there an external organization for this event? */
-	external_organizer?:boolean | `@${string}`,
-	help_needed?:ValueTypes["LocalizedString"],
+	ministry?:ValueTypes["Ministry"],
+	organization?:boolean | `@${string}`,
+	registration_enabled?:boolean | `@${string}`,
+	registration_deadline?:boolean | `@${string}`,
 	cost?:ValueTypes["LocalizedString"],
+	link?:ValueTypes["Link"],
+	signup_instructions?:ValueTypes["LocalizedText"],
+	help_needed?:ValueTypes["LocalizedString"],
 	additional_notes?:ValueTypes["LocalizedText"],
 		__typename?: boolean | `@${string}`,
 	['...on Event']?: Omit<ValueTypes["Event"], "...on Event">
@@ -1665,6 +1694,20 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 		__typename?: boolean | `@${string}`,
 	['...on Resource']?: Omit<ValueTypes["Resource"], "...on Resource">
 }>;
+	["Link"]: AliasType<{
+	_key?:boolean | `@${string}`,
+	_type?:boolean | `@${string}`,
+	label?:ValueTypes["LocalizedString"],
+	type?:boolean | `@${string}`,
+	page?:boolean | `@${string}`,
+	/** Example: https://example.com */
+	url?:boolean | `@${string}`,
+	email?:boolean | `@${string}`,
+	phone?:boolean | `@${string}`,
+	new_tab?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`,
+	['...on Link']?: Omit<ValueTypes["Link"], "...on Link">
+}>;
 	["DeepDive"]: AliasType<{
 	/** Document ID */
 	_id?:boolean | `@${string}`,
@@ -1725,16 +1768,6 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	video?:ValueTypes["File"],
 		__typename?: boolean | `@${string}`,
 	['...on PromoBanner']?: Omit<ValueTypes["PromoBanner"], "...on PromoBanner">
-}>;
-	["Link"]: AliasType<{
-	_key?:boolean | `@${string}`,
-	_type?:boolean | `@${string}`,
-	label?:ValueTypes["LocalizedString"],
-	internal_href?:boolean | `@${string}`,
-	/** Optional external link (e.g., https://example.com) */
-	external_href?:boolean | `@${string}`,
-		__typename?: boolean | `@${string}`,
-	['...on Link']?: Omit<ValueTypes["Link"], "...on Link">
 }>;
 	["Testimonial"]: AliasType<{
 	/** Document ID */
@@ -2184,6 +2217,34 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	_key?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	questions?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>
 };
+	["WeExperienceRegistrationFilter"]: {
+	/** Apply filters on document level */
+	_?: ValueTypes["Sanity_DocumentFilter"] | undefined | null | Variable<any, string>,
+	_id?: ValueTypes["IDFilter"] | undefined | null | Variable<any, string>,
+	_type?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	_createdAt?: ValueTypes["DatetimeFilter"] | undefined | null | Variable<any, string>,
+	_updatedAt?: ValueTypes["DatetimeFilter"] | undefined | null | Variable<any, string>,
+	_rev?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	_key?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	childcare_needed?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	additional_notes?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	event_name?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	event_date?: ValueTypes["DatetimeFilter"] | undefined | null | Variable<any, string>,
+	event_id?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>
+};
+	["WeExperienceRegistrationSorting"]: {
+	_id?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	_type?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	_createdAt?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	_updatedAt?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	_rev?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	_key?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	childcare_needed?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	additional_notes?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	event_name?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	event_date?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	event_id?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>
+};
 	["ContactSorting"]: {
 	_id?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	_type?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
@@ -2212,10 +2273,13 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	image?: ValueTypes["ImageFilter"] | undefined | null | Variable<any, string>,
 	image_alt?: ValueTypes["LocalizedStringFilter"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["LocationFilter"] | undefined | null | Variable<any, string>,
-	how_to_signup?: ValueTypes["LocalizedTextFilter"] | undefined | null | Variable<any, string>,
-	associated_ministry?: ValueTypes["MinistryFilter"] | undefined | null | Variable<any, string>,
-	external_organizer?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	ministry?: ValueTypes["MinistryFilter"] | undefined | null | Variable<any, string>,
+	organization?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	registration_enabled?: ValueTypes["BooleanFilter"] | undefined | null | Variable<any, string>,
+	registration_deadline?: ValueTypes["DatetimeFilter"] | undefined | null | Variable<any, string>,
 	cost?: ValueTypes["LocalizedStringFilter"] | undefined | null | Variable<any, string>,
+	link?: ValueTypes["LinkFilter"] | undefined | null | Variable<any, string>,
+	signup_instructions?: ValueTypes["LocalizedTextFilter"] | undefined | null | Variable<any, string>,
 	additional_notes?: ValueTypes["LocalizedTextFilter"] | undefined | null | Variable<any, string>
 };
 	["LocalizedStringFilter"]: {
@@ -2325,6 +2389,17 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	asset?: ValueTypes["SanityFileAssetFilter"] | undefined | null | Variable<any, string>,
 	media?: ValueTypes["GlobalDocumentReferenceFilter"] | undefined | null | Variable<any, string>
 };
+	["LinkFilter"]: {
+	_key?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	_type?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	label?: ValueTypes["LocalizedStringFilter"] | undefined | null | Variable<any, string>,
+	type?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	page?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	url?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	email?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	phone?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	new_tab?: ValueTypes["BooleanFilter"] | undefined | null | Variable<any, string>
+};
 	["EventSorting"]: {
 	_id?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	_type?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
@@ -2339,9 +2414,12 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	image?: ValueTypes["ImageSorting"] | undefined | null | Variable<any, string>,
 	image_alt?: ValueTypes["LocalizedStringSorting"] | undefined | null | Variable<any, string>,
 	location?: ValueTypes["LocationSorting"] | undefined | null | Variable<any, string>,
-	how_to_signup?: ValueTypes["LocalizedTextSorting"] | undefined | null | Variable<any, string>,
-	external_organizer?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	organization?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	registration_enabled?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	registration_deadline?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	cost?: ValueTypes["LocalizedStringSorting"] | undefined | null | Variable<any, string>,
+	link?: ValueTypes["LinkSorting"] | undefined | null | Variable<any, string>,
+	signup_instructions?: ValueTypes["LocalizedTextSorting"] | undefined | null | Variable<any, string>,
 	additional_notes?: ValueTypes["LocalizedTextSorting"] | undefined | null | Variable<any, string>
 };
 	["LocalizedStringSorting"]: {
@@ -2394,6 +2472,17 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	state?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	zip?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	sublocation?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>
+};
+	["LinkSorting"]: {
+	_key?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	_type?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	label?: ValueTypes["LocalizedStringSorting"] | undefined | null | Variable<any, string>,
+	type?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	page?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	url?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	email?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	phone?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	new_tab?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>
 };
 	["LeaderSorting"]: {
 	_id?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
@@ -2510,13 +2599,6 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	image_alt?: ValueTypes["LocalizedStringFilter"] | undefined | null | Variable<any, string>,
 	video?: ValueTypes["FileFilter"] | undefined | null | Variable<any, string>
 };
-	["LinkFilter"]: {
-	_key?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
-	_type?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
-	label?: ValueTypes["LocalizedStringFilter"] | undefined | null | Variable<any, string>,
-	internal_href?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
-	external_href?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>
-};
 	["PromoBannerSorting"]: {
 	_id?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	_type?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
@@ -2531,13 +2613,6 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	image?: ValueTypes["ImageSorting"] | undefined | null | Variable<any, string>,
 	image_alt?: ValueTypes["LocalizedStringSorting"] | undefined | null | Variable<any, string>,
 	video?: ValueTypes["FileSorting"] | undefined | null | Variable<any, string>
-};
-	["LinkSorting"]: {
-	_key?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
-	_type?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
-	label?: ValueTypes["LocalizedStringSorting"] | undefined | null | Variable<any, string>,
-	internal_href?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
-	external_href?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>
 };
 	["TestimonialFilter"]: {
 	/** Apply filters on document level */
@@ -2715,6 +2790,8 @@ MinistryConnection?: [{	/** MinistryConnection document ID */
 	id: ResolverInputTypes["ID"]},ResolverInputTypes["MinistryConnection"]],
 NextGenGuardianInquiry?: [{	/** NextGenGuardianInquiry document ID */
 	id: ResolverInputTypes["ID"]},ResolverInputTypes["NextGenGuardianInquiry"]],
+WeExperienceRegistration?: [{	/** WeExperienceRegistration document ID */
+	id: ResolverInputTypes["ID"]},ResolverInputTypes["WeExperienceRegistration"]],
 Contact?: [{	/** Contact document ID */
 	id: ResolverInputTypes["ID"]},ResolverInputTypes["Contact"]],
 Event?: [{	/** Event document ID */
@@ -2757,6 +2834,9 @@ allMinistryConnection?: [{	where?: ResolverInputTypes["MinistryConnectionFilter"
 allNextGenGuardianInquiry?: [{	where?: ResolverInputTypes["NextGenGuardianInquiryFilter"] | undefined | null,	sort?: Array<ResolverInputTypes["NextGenGuardianInquirySorting"]> | undefined | null,	/** Max documents to return */
 	limit?: number | undefined | null,	/** Offset at which to start returning documents from */
 	offset?: number | undefined | null},ResolverInputTypes["NextGenGuardianInquiry"]],
+allWeExperienceRegistration?: [{	where?: ResolverInputTypes["WeExperienceRegistrationFilter"] | undefined | null,	sort?: Array<ResolverInputTypes["WeExperienceRegistrationSorting"]> | undefined | null,	/** Max documents to return */
+	limit?: number | undefined | null,	/** Offset at which to start returning documents from */
+	offset?: number | undefined | null},ResolverInputTypes["WeExperienceRegistration"]],
 allContact?: [{	where?: ResolverInputTypes["ContactFilter"] | undefined | null,	sort?: Array<ResolverInputTypes["ContactSorting"]> | undefined | null,	/** Max documents to return */
 	limit?: number | undefined | null,	/** Offset at which to start returning documents from */
 	offset?: number | undefined | null},ResolverInputTypes["Contact"]],
@@ -2836,6 +2916,7 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 		['...on VisitorFeedback']?: Omit<ResolverInputTypes["VisitorFeedback"],keyof ResolverInputTypes["Document"]>;
 		['...on MinistryConnection']?: Omit<ResolverInputTypes["MinistryConnection"],keyof ResolverInputTypes["Document"]>;
 		['...on NextGenGuardianInquiry']?: Omit<ResolverInputTypes["NextGenGuardianInquiry"],keyof ResolverInputTypes["Document"]>;
+		['...on WeExperienceRegistration']?: Omit<ResolverInputTypes["WeExperienceRegistration"],keyof ResolverInputTypes["Document"]>;
 		['...on Event']?: Omit<ResolverInputTypes["Event"],keyof ResolverInputTypes["Document"]>;
 		['...on Ministry']?: Omit<ResolverInputTypes["Ministry"],keyof ResolverInputTypes["Document"]>;
 		['...on Leader']?: Omit<ResolverInputTypes["Leader"],keyof ResolverInputTypes["Document"]>;
@@ -3061,6 +3142,27 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	questions?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
+	["WeExperienceRegistration"]: AliasType<{
+	/** Document ID */
+	_id?:boolean | `@${string}`,
+	/** Document type */
+	_type?:boolean | `@${string}`,
+	/** Date the document was created */
+	_createdAt?:boolean | `@${string}`,
+	/** Date the document was last modified */
+	_updatedAt?:boolean | `@${string}`,
+	/** Current document revision */
+	_rev?:boolean | `@${string}`,
+	_key?:boolean | `@${string}`,
+	participants?:ResolverInputTypes["Contact"],
+	childcare_needed?:boolean | `@${string}`,
+	attending_children?:boolean | `@${string}`,
+	additional_notes?:boolean | `@${string}`,
+	event_name?:boolean | `@${string}`,
+	event_date?:boolean | `@${string}`,
+	event_id?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	["Event"]: AliasType<{
 	/** Document ID */
 	_id?:boolean | `@${string}`,
@@ -3081,13 +3183,14 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	image?:ResolverInputTypes["Image"],
 	image_alt?:ResolverInputTypes["LocalizedString"],
 	location?:ResolverInputTypes["Location"],
-	how_to_signup?:ResolverInputTypes["LocalizedText"],
-	/** Select if a Ministry is associated with this event. */
-	associated_ministry?:ResolverInputTypes["Ministry"],
-	/** Is there an external organization for this event? */
-	external_organizer?:boolean | `@${string}`,
-	help_needed?:ResolverInputTypes["LocalizedString"],
+	ministry?:ResolverInputTypes["Ministry"],
+	organization?:boolean | `@${string}`,
+	registration_enabled?:boolean | `@${string}`,
+	registration_deadline?:boolean | `@${string}`,
 	cost?:ResolverInputTypes["LocalizedString"],
+	link?:ResolverInputTypes["Link"],
+	signup_instructions?:ResolverInputTypes["LocalizedText"],
+	help_needed?:ResolverInputTypes["LocalizedString"],
 	additional_notes?:ResolverInputTypes["LocalizedText"],
 		__typename?: boolean | `@${string}`
 }>;
@@ -3252,6 +3355,19 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	is_active?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
+	["Link"]: AliasType<{
+	_key?:boolean | `@${string}`,
+	_type?:boolean | `@${string}`,
+	label?:ResolverInputTypes["LocalizedString"],
+	type?:boolean | `@${string}`,
+	page?:boolean | `@${string}`,
+	/** Example: https://example.com */
+	url?:boolean | `@${string}`,
+	email?:boolean | `@${string}`,
+	phone?:boolean | `@${string}`,
+	new_tab?:boolean | `@${string}`,
+		__typename?: boolean | `@${string}`
+}>;
 	["DeepDive"]: AliasType<{
 	/** Document ID */
 	_id?:boolean | `@${string}`,
@@ -3308,15 +3424,6 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	image?:ResolverInputTypes["Image"],
 	image_alt?:ResolverInputTypes["LocalizedString"],
 	video?:ResolverInputTypes["File"],
-		__typename?: boolean | `@${string}`
-}>;
-	["Link"]: AliasType<{
-	_key?:boolean | `@${string}`,
-	_type?:boolean | `@${string}`,
-	label?:ResolverInputTypes["LocalizedString"],
-	internal_href?:boolean | `@${string}`,
-	/** Optional external link (e.g., https://example.com) */
-	external_href?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
 }>;
 	["Testimonial"]: AliasType<{
@@ -3766,6 +3873,34 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	_key?: ResolverInputTypes["SortOrder"] | undefined | null,
 	questions?: ResolverInputTypes["SortOrder"] | undefined | null
 };
+	["WeExperienceRegistrationFilter"]: {
+	/** Apply filters on document level */
+	_?: ResolverInputTypes["Sanity_DocumentFilter"] | undefined | null,
+	_id?: ResolverInputTypes["IDFilter"] | undefined | null,
+	_type?: ResolverInputTypes["StringFilter"] | undefined | null,
+	_createdAt?: ResolverInputTypes["DatetimeFilter"] | undefined | null,
+	_updatedAt?: ResolverInputTypes["DatetimeFilter"] | undefined | null,
+	_rev?: ResolverInputTypes["StringFilter"] | undefined | null,
+	_key?: ResolverInputTypes["StringFilter"] | undefined | null,
+	childcare_needed?: ResolverInputTypes["StringFilter"] | undefined | null,
+	additional_notes?: ResolverInputTypes["StringFilter"] | undefined | null,
+	event_name?: ResolverInputTypes["StringFilter"] | undefined | null,
+	event_date?: ResolverInputTypes["DatetimeFilter"] | undefined | null,
+	event_id?: ResolverInputTypes["StringFilter"] | undefined | null
+};
+	["WeExperienceRegistrationSorting"]: {
+	_id?: ResolverInputTypes["SortOrder"] | undefined | null,
+	_type?: ResolverInputTypes["SortOrder"] | undefined | null,
+	_createdAt?: ResolverInputTypes["SortOrder"] | undefined | null,
+	_updatedAt?: ResolverInputTypes["SortOrder"] | undefined | null,
+	_rev?: ResolverInputTypes["SortOrder"] | undefined | null,
+	_key?: ResolverInputTypes["SortOrder"] | undefined | null,
+	childcare_needed?: ResolverInputTypes["SortOrder"] | undefined | null,
+	additional_notes?: ResolverInputTypes["SortOrder"] | undefined | null,
+	event_name?: ResolverInputTypes["SortOrder"] | undefined | null,
+	event_date?: ResolverInputTypes["SortOrder"] | undefined | null,
+	event_id?: ResolverInputTypes["SortOrder"] | undefined | null
+};
 	["ContactSorting"]: {
 	_id?: ResolverInputTypes["SortOrder"] | undefined | null,
 	_type?: ResolverInputTypes["SortOrder"] | undefined | null,
@@ -3794,10 +3929,13 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	image?: ResolverInputTypes["ImageFilter"] | undefined | null,
 	image_alt?: ResolverInputTypes["LocalizedStringFilter"] | undefined | null,
 	location?: ResolverInputTypes["LocationFilter"] | undefined | null,
-	how_to_signup?: ResolverInputTypes["LocalizedTextFilter"] | undefined | null,
-	associated_ministry?: ResolverInputTypes["MinistryFilter"] | undefined | null,
-	external_organizer?: ResolverInputTypes["StringFilter"] | undefined | null,
+	ministry?: ResolverInputTypes["MinistryFilter"] | undefined | null,
+	organization?: ResolverInputTypes["StringFilter"] | undefined | null,
+	registration_enabled?: ResolverInputTypes["BooleanFilter"] | undefined | null,
+	registration_deadline?: ResolverInputTypes["DatetimeFilter"] | undefined | null,
 	cost?: ResolverInputTypes["LocalizedStringFilter"] | undefined | null,
+	link?: ResolverInputTypes["LinkFilter"] | undefined | null,
+	signup_instructions?: ResolverInputTypes["LocalizedTextFilter"] | undefined | null,
 	additional_notes?: ResolverInputTypes["LocalizedTextFilter"] | undefined | null
 };
 	["LocalizedStringFilter"]: {
@@ -3907,6 +4045,17 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	asset?: ResolverInputTypes["SanityFileAssetFilter"] | undefined | null,
 	media?: ResolverInputTypes["GlobalDocumentReferenceFilter"] | undefined | null
 };
+	["LinkFilter"]: {
+	_key?: ResolverInputTypes["StringFilter"] | undefined | null,
+	_type?: ResolverInputTypes["StringFilter"] | undefined | null,
+	label?: ResolverInputTypes["LocalizedStringFilter"] | undefined | null,
+	type?: ResolverInputTypes["StringFilter"] | undefined | null,
+	page?: ResolverInputTypes["StringFilter"] | undefined | null,
+	url?: ResolverInputTypes["StringFilter"] | undefined | null,
+	email?: ResolverInputTypes["StringFilter"] | undefined | null,
+	phone?: ResolverInputTypes["StringFilter"] | undefined | null,
+	new_tab?: ResolverInputTypes["BooleanFilter"] | undefined | null
+};
 	["EventSorting"]: {
 	_id?: ResolverInputTypes["SortOrder"] | undefined | null,
 	_type?: ResolverInputTypes["SortOrder"] | undefined | null,
@@ -3921,9 +4070,12 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	image?: ResolverInputTypes["ImageSorting"] | undefined | null,
 	image_alt?: ResolverInputTypes["LocalizedStringSorting"] | undefined | null,
 	location?: ResolverInputTypes["LocationSorting"] | undefined | null,
-	how_to_signup?: ResolverInputTypes["LocalizedTextSorting"] | undefined | null,
-	external_organizer?: ResolverInputTypes["SortOrder"] | undefined | null,
+	organization?: ResolverInputTypes["SortOrder"] | undefined | null,
+	registration_enabled?: ResolverInputTypes["SortOrder"] | undefined | null,
+	registration_deadline?: ResolverInputTypes["SortOrder"] | undefined | null,
 	cost?: ResolverInputTypes["LocalizedStringSorting"] | undefined | null,
+	link?: ResolverInputTypes["LinkSorting"] | undefined | null,
+	signup_instructions?: ResolverInputTypes["LocalizedTextSorting"] | undefined | null,
 	additional_notes?: ResolverInputTypes["LocalizedTextSorting"] | undefined | null
 };
 	["LocalizedStringSorting"]: {
@@ -3976,6 +4128,17 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	state?: ResolverInputTypes["SortOrder"] | undefined | null,
 	zip?: ResolverInputTypes["SortOrder"] | undefined | null,
 	sublocation?: ResolverInputTypes["SortOrder"] | undefined | null
+};
+	["LinkSorting"]: {
+	_key?: ResolverInputTypes["SortOrder"] | undefined | null,
+	_type?: ResolverInputTypes["SortOrder"] | undefined | null,
+	label?: ResolverInputTypes["LocalizedStringSorting"] | undefined | null,
+	type?: ResolverInputTypes["SortOrder"] | undefined | null,
+	page?: ResolverInputTypes["SortOrder"] | undefined | null,
+	url?: ResolverInputTypes["SortOrder"] | undefined | null,
+	email?: ResolverInputTypes["SortOrder"] | undefined | null,
+	phone?: ResolverInputTypes["SortOrder"] | undefined | null,
+	new_tab?: ResolverInputTypes["SortOrder"] | undefined | null
 };
 	["LeaderSorting"]: {
 	_id?: ResolverInputTypes["SortOrder"] | undefined | null,
@@ -4092,13 +4255,6 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	image_alt?: ResolverInputTypes["LocalizedStringFilter"] | undefined | null,
 	video?: ResolverInputTypes["FileFilter"] | undefined | null
 };
-	["LinkFilter"]: {
-	_key?: ResolverInputTypes["StringFilter"] | undefined | null,
-	_type?: ResolverInputTypes["StringFilter"] | undefined | null,
-	label?: ResolverInputTypes["LocalizedStringFilter"] | undefined | null,
-	internal_href?: ResolverInputTypes["StringFilter"] | undefined | null,
-	external_href?: ResolverInputTypes["StringFilter"] | undefined | null
-};
 	["PromoBannerSorting"]: {
 	_id?: ResolverInputTypes["SortOrder"] | undefined | null,
 	_type?: ResolverInputTypes["SortOrder"] | undefined | null,
@@ -4113,13 +4269,6 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	image?: ResolverInputTypes["ImageSorting"] | undefined | null,
 	image_alt?: ResolverInputTypes["LocalizedStringSorting"] | undefined | null,
 	video?: ResolverInputTypes["FileSorting"] | undefined | null
-};
-	["LinkSorting"]: {
-	_key?: ResolverInputTypes["SortOrder"] | undefined | null,
-	_type?: ResolverInputTypes["SortOrder"] | undefined | null,
-	label?: ResolverInputTypes["LocalizedStringSorting"] | undefined | null,
-	internal_href?: ResolverInputTypes["SortOrder"] | undefined | null,
-	external_href?: ResolverInputTypes["SortOrder"] | undefined | null
 };
 	["TestimonialFilter"]: {
 	/** Apply filters on document level */
@@ -4285,6 +4434,7 @@ export type ModelTypes = {
 	VisitorFeedback?: ModelTypes["VisitorFeedback"] | undefined | null,
 	MinistryConnection?: ModelTypes["MinistryConnection"] | undefined | null,
 	NextGenGuardianInquiry?: ModelTypes["NextGenGuardianInquiry"] | undefined | null,
+	WeExperienceRegistration?: ModelTypes["WeExperienceRegistration"] | undefined | null,
 	Contact?: ModelTypes["Contact"] | undefined | null,
 	Event?: ModelTypes["Event"] | undefined | null,
 	Leader?: ModelTypes["Leader"] | undefined | null,
@@ -4302,6 +4452,7 @@ export type ModelTypes = {
 	allVisitorFeedback: Array<ModelTypes["VisitorFeedback"]>,
 	allMinistryConnection: Array<ModelTypes["MinistryConnection"]>,
 	allNextGenGuardianInquiry: Array<ModelTypes["NextGenGuardianInquiry"]>,
+	allWeExperienceRegistration: Array<ModelTypes["WeExperienceRegistration"]>,
 	allContact: Array<ModelTypes["Contact"]>,
 	allEvent: Array<ModelTypes["Event"]>,
 	allLeader: Array<ModelTypes["Leader"]>,
@@ -4341,7 +4492,7 @@ export type ModelTypes = {
 	source?: ModelTypes["SanityAssetSourceData"] | undefined | null
 };
 	/** A Sanity document */
-["Document"]: ModelTypes["SanityImageAsset"] | ModelTypes["SanityFileAsset"] | ModelTypes["EventRental"] | ModelTypes["Contact"] | ModelTypes["PrayerRequest"] | ModelTypes["GiftAssessment"] | ModelTypes["VisitorFeedback"] | ModelTypes["MinistryConnection"] | ModelTypes["NextGenGuardianInquiry"] | ModelTypes["Event"] | ModelTypes["Ministry"] | ModelTypes["Leader"] | ModelTypes["Resource"] | ModelTypes["DeepDive"] | ModelTypes["PromoBanner"] | ModelTypes["Testimonial"];
+["Document"]: ModelTypes["SanityImageAsset"] | ModelTypes["SanityFileAsset"] | ModelTypes["EventRental"] | ModelTypes["Contact"] | ModelTypes["PrayerRequest"] | ModelTypes["GiftAssessment"] | ModelTypes["VisitorFeedback"] | ModelTypes["MinistryConnection"] | ModelTypes["NextGenGuardianInquiry"] | ModelTypes["WeExperienceRegistration"] | ModelTypes["Event"] | ModelTypes["Ministry"] | ModelTypes["Leader"] | ModelTypes["Resource"] | ModelTypes["DeepDive"] | ModelTypes["PromoBanner"] | ModelTypes["Testimonial"];
 	/** A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
 ["DateTime"]:any;
 	["SanityImageMetadata"]: {
@@ -4544,6 +4695,26 @@ export type ModelTypes = {
 	contact?: ModelTypes["Contact"] | undefined | null,
 	questions?: string | undefined | null
 };
+	["WeExperienceRegistration"]: {
+		/** Document ID */
+	_id?: ModelTypes["ID"] | undefined | null,
+	/** Document type */
+	_type?: string | undefined | null,
+	/** Date the document was created */
+	_createdAt?: ModelTypes["DateTime"] | undefined | null,
+	/** Date the document was last modified */
+	_updatedAt?: ModelTypes["DateTime"] | undefined | null,
+	/** Current document revision */
+	_rev?: string | undefined | null,
+	_key?: string | undefined | null,
+	participants?: Array<ModelTypes["Contact"] | undefined | null> | undefined | null,
+	childcare_needed?: string | undefined | null,
+	attending_children?: Array<string | undefined | null> | undefined | null,
+	additional_notes?: string | undefined | null,
+	event_name?: string | undefined | null,
+	event_date?: ModelTypes["DateTime"] | undefined | null,
+	event_id?: string | undefined | null
+};
 	["Event"]: {
 		/** Document ID */
 	_id?: ModelTypes["ID"] | undefined | null,
@@ -4564,13 +4735,14 @@ export type ModelTypes = {
 	image?: ModelTypes["Image"] | undefined | null,
 	image_alt?: ModelTypes["LocalizedString"] | undefined | null,
 	location?: ModelTypes["Location"] | undefined | null,
-	how_to_signup?: ModelTypes["LocalizedText"] | undefined | null,
-	/** Select if a Ministry is associated with this event. */
-	associated_ministry?: ModelTypes["Ministry"] | undefined | null,
-	/** Is there an external organization for this event? */
-	external_organizer?: string | undefined | null,
-	help_needed?: Array<ModelTypes["LocalizedString"] | undefined | null> | undefined | null,
+	ministry?: ModelTypes["Ministry"] | undefined | null,
+	organization?: string | undefined | null,
+	registration_enabled?: boolean | undefined | null,
+	registration_deadline?: ModelTypes["DateTime"] | undefined | null,
 	cost?: ModelTypes["LocalizedString"] | undefined | null,
+	link?: ModelTypes["Link"] | undefined | null,
+	signup_instructions?: ModelTypes["LocalizedText"] | undefined | null,
+	help_needed?: Array<ModelTypes["LocalizedString"] | undefined | null> | undefined | null,
 	additional_notes?: ModelTypes["LocalizedText"] | undefined | null
 };
 	["LocalizedString"]: {
@@ -4720,6 +4892,18 @@ export type ModelTypes = {
 	/** Toggle to hide the resource from the website without deleting it. */
 	is_active?: boolean | undefined | null
 };
+	["Link"]: {
+		_key?: string | undefined | null,
+	_type?: string | undefined | null,
+	label?: ModelTypes["LocalizedString"] | undefined | null,
+	type?: string | undefined | null,
+	page?: string | undefined | null,
+	/** Example: https://example.com */
+	url?: string | undefined | null,
+	email?: string | undefined | null,
+	phone?: string | undefined | null,
+	new_tab?: boolean | undefined | null
+};
 	["DeepDive"]: {
 		/** Document ID */
 	_id?: ModelTypes["ID"] | undefined | null,
@@ -4774,14 +4958,6 @@ export type ModelTypes = {
 	image?: ModelTypes["Image"] | undefined | null,
 	image_alt?: ModelTypes["LocalizedString"] | undefined | null,
 	video?: ModelTypes["File"] | undefined | null
-};
-	["Link"]: {
-		_key?: string | undefined | null,
-	_type?: string | undefined | null,
-	label?: ModelTypes["LocalizedString"] | undefined | null,
-	internal_href?: string | undefined | null,
-	/** Optional external link (e.g., https://example.com) */
-	external_href?: string | undefined | null
 };
 	["Testimonial"]: {
 		/** Document ID */
@@ -5229,6 +5405,34 @@ export type ModelTypes = {
 	_key?: ModelTypes["SortOrder"] | undefined | null,
 	questions?: ModelTypes["SortOrder"] | undefined | null
 };
+	["WeExperienceRegistrationFilter"]: {
+	/** Apply filters on document level */
+	_?: ModelTypes["Sanity_DocumentFilter"] | undefined | null,
+	_id?: ModelTypes["IDFilter"] | undefined | null,
+	_type?: ModelTypes["StringFilter"] | undefined | null,
+	_createdAt?: ModelTypes["DatetimeFilter"] | undefined | null,
+	_updatedAt?: ModelTypes["DatetimeFilter"] | undefined | null,
+	_rev?: ModelTypes["StringFilter"] | undefined | null,
+	_key?: ModelTypes["StringFilter"] | undefined | null,
+	childcare_needed?: ModelTypes["StringFilter"] | undefined | null,
+	additional_notes?: ModelTypes["StringFilter"] | undefined | null,
+	event_name?: ModelTypes["StringFilter"] | undefined | null,
+	event_date?: ModelTypes["DatetimeFilter"] | undefined | null,
+	event_id?: ModelTypes["StringFilter"] | undefined | null
+};
+	["WeExperienceRegistrationSorting"]: {
+	_id?: ModelTypes["SortOrder"] | undefined | null,
+	_type?: ModelTypes["SortOrder"] | undefined | null,
+	_createdAt?: ModelTypes["SortOrder"] | undefined | null,
+	_updatedAt?: ModelTypes["SortOrder"] | undefined | null,
+	_rev?: ModelTypes["SortOrder"] | undefined | null,
+	_key?: ModelTypes["SortOrder"] | undefined | null,
+	childcare_needed?: ModelTypes["SortOrder"] | undefined | null,
+	additional_notes?: ModelTypes["SortOrder"] | undefined | null,
+	event_name?: ModelTypes["SortOrder"] | undefined | null,
+	event_date?: ModelTypes["SortOrder"] | undefined | null,
+	event_id?: ModelTypes["SortOrder"] | undefined | null
+};
 	["ContactSorting"]: {
 	_id?: ModelTypes["SortOrder"] | undefined | null,
 	_type?: ModelTypes["SortOrder"] | undefined | null,
@@ -5257,10 +5461,13 @@ export type ModelTypes = {
 	image?: ModelTypes["ImageFilter"] | undefined | null,
 	image_alt?: ModelTypes["LocalizedStringFilter"] | undefined | null,
 	location?: ModelTypes["LocationFilter"] | undefined | null,
-	how_to_signup?: ModelTypes["LocalizedTextFilter"] | undefined | null,
-	associated_ministry?: ModelTypes["MinistryFilter"] | undefined | null,
-	external_organizer?: ModelTypes["StringFilter"] | undefined | null,
+	ministry?: ModelTypes["MinistryFilter"] | undefined | null,
+	organization?: ModelTypes["StringFilter"] | undefined | null,
+	registration_enabled?: ModelTypes["BooleanFilter"] | undefined | null,
+	registration_deadline?: ModelTypes["DatetimeFilter"] | undefined | null,
 	cost?: ModelTypes["LocalizedStringFilter"] | undefined | null,
+	link?: ModelTypes["LinkFilter"] | undefined | null,
+	signup_instructions?: ModelTypes["LocalizedTextFilter"] | undefined | null,
 	additional_notes?: ModelTypes["LocalizedTextFilter"] | undefined | null
 };
 	["LocalizedStringFilter"]: {
@@ -5370,6 +5577,17 @@ export type ModelTypes = {
 	asset?: ModelTypes["SanityFileAssetFilter"] | undefined | null,
 	media?: ModelTypes["GlobalDocumentReferenceFilter"] | undefined | null
 };
+	["LinkFilter"]: {
+	_key?: ModelTypes["StringFilter"] | undefined | null,
+	_type?: ModelTypes["StringFilter"] | undefined | null,
+	label?: ModelTypes["LocalizedStringFilter"] | undefined | null,
+	type?: ModelTypes["StringFilter"] | undefined | null,
+	page?: ModelTypes["StringFilter"] | undefined | null,
+	url?: ModelTypes["StringFilter"] | undefined | null,
+	email?: ModelTypes["StringFilter"] | undefined | null,
+	phone?: ModelTypes["StringFilter"] | undefined | null,
+	new_tab?: ModelTypes["BooleanFilter"] | undefined | null
+};
 	["EventSorting"]: {
 	_id?: ModelTypes["SortOrder"] | undefined | null,
 	_type?: ModelTypes["SortOrder"] | undefined | null,
@@ -5384,9 +5602,12 @@ export type ModelTypes = {
 	image?: ModelTypes["ImageSorting"] | undefined | null,
 	image_alt?: ModelTypes["LocalizedStringSorting"] | undefined | null,
 	location?: ModelTypes["LocationSorting"] | undefined | null,
-	how_to_signup?: ModelTypes["LocalizedTextSorting"] | undefined | null,
-	external_organizer?: ModelTypes["SortOrder"] | undefined | null,
+	organization?: ModelTypes["SortOrder"] | undefined | null,
+	registration_enabled?: ModelTypes["SortOrder"] | undefined | null,
+	registration_deadline?: ModelTypes["SortOrder"] | undefined | null,
 	cost?: ModelTypes["LocalizedStringSorting"] | undefined | null,
+	link?: ModelTypes["LinkSorting"] | undefined | null,
+	signup_instructions?: ModelTypes["LocalizedTextSorting"] | undefined | null,
 	additional_notes?: ModelTypes["LocalizedTextSorting"] | undefined | null
 };
 	["LocalizedStringSorting"]: {
@@ -5439,6 +5660,17 @@ export type ModelTypes = {
 	state?: ModelTypes["SortOrder"] | undefined | null,
 	zip?: ModelTypes["SortOrder"] | undefined | null,
 	sublocation?: ModelTypes["SortOrder"] | undefined | null
+};
+	["LinkSorting"]: {
+	_key?: ModelTypes["SortOrder"] | undefined | null,
+	_type?: ModelTypes["SortOrder"] | undefined | null,
+	label?: ModelTypes["LocalizedStringSorting"] | undefined | null,
+	type?: ModelTypes["SortOrder"] | undefined | null,
+	page?: ModelTypes["SortOrder"] | undefined | null,
+	url?: ModelTypes["SortOrder"] | undefined | null,
+	email?: ModelTypes["SortOrder"] | undefined | null,
+	phone?: ModelTypes["SortOrder"] | undefined | null,
+	new_tab?: ModelTypes["SortOrder"] | undefined | null
 };
 	["LeaderSorting"]: {
 	_id?: ModelTypes["SortOrder"] | undefined | null,
@@ -5555,13 +5787,6 @@ export type ModelTypes = {
 	image_alt?: ModelTypes["LocalizedStringFilter"] | undefined | null,
 	video?: ModelTypes["FileFilter"] | undefined | null
 };
-	["LinkFilter"]: {
-	_key?: ModelTypes["StringFilter"] | undefined | null,
-	_type?: ModelTypes["StringFilter"] | undefined | null,
-	label?: ModelTypes["LocalizedStringFilter"] | undefined | null,
-	internal_href?: ModelTypes["StringFilter"] | undefined | null,
-	external_href?: ModelTypes["StringFilter"] | undefined | null
-};
 	["PromoBannerSorting"]: {
 	_id?: ModelTypes["SortOrder"] | undefined | null,
 	_type?: ModelTypes["SortOrder"] | undefined | null,
@@ -5576,13 +5801,6 @@ export type ModelTypes = {
 	image?: ModelTypes["ImageSorting"] | undefined | null,
 	image_alt?: ModelTypes["LocalizedStringSorting"] | undefined | null,
 	video?: ModelTypes["FileSorting"] | undefined | null
-};
-	["LinkSorting"]: {
-	_key?: ModelTypes["SortOrder"] | undefined | null,
-	_type?: ModelTypes["SortOrder"] | undefined | null,
-	label?: ModelTypes["LocalizedStringSorting"] | undefined | null,
-	internal_href?: ModelTypes["SortOrder"] | undefined | null,
-	external_href?: ModelTypes["SortOrder"] | undefined | null
 };
 	["TestimonialFilter"]: {
 	/** Apply filters on document level */
@@ -5743,6 +5961,7 @@ export type GraphQLTypes = {
 	VisitorFeedback?: GraphQLTypes["VisitorFeedback"] | undefined | null,
 	MinistryConnection?: GraphQLTypes["MinistryConnection"] | undefined | null,
 	NextGenGuardianInquiry?: GraphQLTypes["NextGenGuardianInquiry"] | undefined | null,
+	WeExperienceRegistration?: GraphQLTypes["WeExperienceRegistration"] | undefined | null,
 	Contact?: GraphQLTypes["Contact"] | undefined | null,
 	Event?: GraphQLTypes["Event"] | undefined | null,
 	Leader?: GraphQLTypes["Leader"] | undefined | null,
@@ -5760,6 +5979,7 @@ export type GraphQLTypes = {
 	allVisitorFeedback: Array<GraphQLTypes["VisitorFeedback"]>,
 	allMinistryConnection: Array<GraphQLTypes["MinistryConnection"]>,
 	allNextGenGuardianInquiry: Array<GraphQLTypes["NextGenGuardianInquiry"]>,
+	allWeExperienceRegistration: Array<GraphQLTypes["WeExperienceRegistration"]>,
 	allContact: Array<GraphQLTypes["Contact"]>,
 	allEvent: Array<GraphQLTypes["Event"]>,
 	allLeader: Array<GraphQLTypes["Leader"]>,
@@ -5803,7 +6023,7 @@ export type GraphQLTypes = {
 };
 	/** A Sanity document */
 ["Document"]: {
-	__typename:"SanityImageAsset" | "SanityFileAsset" | "EventRental" | "Contact" | "PrayerRequest" | "GiftAssessment" | "VisitorFeedback" | "MinistryConnection" | "NextGenGuardianInquiry" | "Event" | "Ministry" | "Leader" | "Resource" | "DeepDive" | "PromoBanner" | "Testimonial",
+	__typename:"SanityImageAsset" | "SanityFileAsset" | "EventRental" | "Contact" | "PrayerRequest" | "GiftAssessment" | "VisitorFeedback" | "MinistryConnection" | "NextGenGuardianInquiry" | "WeExperienceRegistration" | "Event" | "Ministry" | "Leader" | "Resource" | "DeepDive" | "PromoBanner" | "Testimonial",
 	/** Document ID */
 	_id?: GraphQLTypes["ID"] | undefined | null,
 	/** Document type */
@@ -5823,6 +6043,7 @@ export type GraphQLTypes = {
 	['...on VisitorFeedback']: '__union' & GraphQLTypes["VisitorFeedback"];
 	['...on MinistryConnection']: '__union' & GraphQLTypes["MinistryConnection"];
 	['...on NextGenGuardianInquiry']: '__union' & GraphQLTypes["NextGenGuardianInquiry"];
+	['...on WeExperienceRegistration']: '__union' & GraphQLTypes["WeExperienceRegistration"];
 	['...on Event']: '__union' & GraphQLTypes["Event"];
 	['...on Ministry']: '__union' & GraphQLTypes["Ministry"];
 	['...on Leader']: '__union' & GraphQLTypes["Leader"];
@@ -6061,6 +6282,28 @@ export type GraphQLTypes = {
 	questions?: string | undefined | null,
 	['...on NextGenGuardianInquiry']: Omit<GraphQLTypes["NextGenGuardianInquiry"], "...on NextGenGuardianInquiry">
 };
+	["WeExperienceRegistration"]: {
+	__typename: "WeExperienceRegistration",
+	/** Document ID */
+	_id?: GraphQLTypes["ID"] | undefined | null,
+	/** Document type */
+	_type?: string | undefined | null,
+	/** Date the document was created */
+	_createdAt?: GraphQLTypes["DateTime"] | undefined | null,
+	/** Date the document was last modified */
+	_updatedAt?: GraphQLTypes["DateTime"] | undefined | null,
+	/** Current document revision */
+	_rev?: string | undefined | null,
+	_key?: string | undefined | null,
+	participants?: Array<GraphQLTypes["Contact"] | undefined | null> | undefined | null,
+	childcare_needed?: string | undefined | null,
+	attending_children?: Array<string | undefined | null> | undefined | null,
+	additional_notes?: string | undefined | null,
+	event_name?: string | undefined | null,
+	event_date?: GraphQLTypes["DateTime"] | undefined | null,
+	event_id?: string | undefined | null,
+	['...on WeExperienceRegistration']: Omit<GraphQLTypes["WeExperienceRegistration"], "...on WeExperienceRegistration">
+};
 	["Event"]: {
 	__typename: "Event",
 	/** Document ID */
@@ -6082,13 +6325,14 @@ export type GraphQLTypes = {
 	image?: GraphQLTypes["Image"] | undefined | null,
 	image_alt?: GraphQLTypes["LocalizedString"] | undefined | null,
 	location?: GraphQLTypes["Location"] | undefined | null,
-	how_to_signup?: GraphQLTypes["LocalizedText"] | undefined | null,
-	/** Select if a Ministry is associated with this event. */
-	associated_ministry?: GraphQLTypes["Ministry"] | undefined | null,
-	/** Is there an external organization for this event? */
-	external_organizer?: string | undefined | null,
-	help_needed?: Array<GraphQLTypes["LocalizedString"] | undefined | null> | undefined | null,
+	ministry?: GraphQLTypes["Ministry"] | undefined | null,
+	organization?: string | undefined | null,
+	registration_enabled?: boolean | undefined | null,
+	registration_deadline?: GraphQLTypes["DateTime"] | undefined | null,
 	cost?: GraphQLTypes["LocalizedString"] | undefined | null,
+	link?: GraphQLTypes["Link"] | undefined | null,
+	signup_instructions?: GraphQLTypes["LocalizedText"] | undefined | null,
+	help_needed?: Array<GraphQLTypes["LocalizedString"] | undefined | null> | undefined | null,
 	additional_notes?: GraphQLTypes["LocalizedText"] | undefined | null,
 	['...on Event']: Omit<GraphQLTypes["Event"], "...on Event">
 };
@@ -6267,6 +6511,20 @@ export type GraphQLTypes = {
 	is_active?: boolean | undefined | null,
 	['...on Resource']: Omit<GraphQLTypes["Resource"], "...on Resource">
 };
+	["Link"]: {
+	__typename: "Link",
+	_key?: string | undefined | null,
+	_type?: string | undefined | null,
+	label?: GraphQLTypes["LocalizedString"] | undefined | null,
+	type?: string | undefined | null,
+	page?: string | undefined | null,
+	/** Example: https://example.com */
+	url?: string | undefined | null,
+	email?: string | undefined | null,
+	phone?: string | undefined | null,
+	new_tab?: boolean | undefined | null,
+	['...on Link']: Omit<GraphQLTypes["Link"], "...on Link">
+};
 	["DeepDive"]: {
 	__typename: "DeepDive",
 	/** Document ID */
@@ -6327,16 +6585,6 @@ export type GraphQLTypes = {
 	image_alt?: GraphQLTypes["LocalizedString"] | undefined | null,
 	video?: GraphQLTypes["File"] | undefined | null,
 	['...on PromoBanner']: Omit<GraphQLTypes["PromoBanner"], "...on PromoBanner">
-};
-	["Link"]: {
-	__typename: "Link",
-	_key?: string | undefined | null,
-	_type?: string | undefined | null,
-	label?: GraphQLTypes["LocalizedString"] | undefined | null,
-	internal_href?: string | undefined | null,
-	/** Optional external link (e.g., https://example.com) */
-	external_href?: string | undefined | null,
-	['...on Link']: Omit<GraphQLTypes["Link"], "...on Link">
 };
 	["Testimonial"]: {
 	__typename: "Testimonial",
@@ -6786,6 +7034,34 @@ export type GraphQLTypes = {
 	_key?: GraphQLTypes["SortOrder"] | undefined | null,
 	questions?: GraphQLTypes["SortOrder"] | undefined | null
 };
+	["WeExperienceRegistrationFilter"]: {
+		/** Apply filters on document level */
+	_?: GraphQLTypes["Sanity_DocumentFilter"] | undefined | null,
+	_id?: GraphQLTypes["IDFilter"] | undefined | null,
+	_type?: GraphQLTypes["StringFilter"] | undefined | null,
+	_createdAt?: GraphQLTypes["DatetimeFilter"] | undefined | null,
+	_updatedAt?: GraphQLTypes["DatetimeFilter"] | undefined | null,
+	_rev?: GraphQLTypes["StringFilter"] | undefined | null,
+	_key?: GraphQLTypes["StringFilter"] | undefined | null,
+	childcare_needed?: GraphQLTypes["StringFilter"] | undefined | null,
+	additional_notes?: GraphQLTypes["StringFilter"] | undefined | null,
+	event_name?: GraphQLTypes["StringFilter"] | undefined | null,
+	event_date?: GraphQLTypes["DatetimeFilter"] | undefined | null,
+	event_id?: GraphQLTypes["StringFilter"] | undefined | null
+};
+	["WeExperienceRegistrationSorting"]: {
+		_id?: GraphQLTypes["SortOrder"] | undefined | null,
+	_type?: GraphQLTypes["SortOrder"] | undefined | null,
+	_createdAt?: GraphQLTypes["SortOrder"] | undefined | null,
+	_updatedAt?: GraphQLTypes["SortOrder"] | undefined | null,
+	_rev?: GraphQLTypes["SortOrder"] | undefined | null,
+	_key?: GraphQLTypes["SortOrder"] | undefined | null,
+	childcare_needed?: GraphQLTypes["SortOrder"] | undefined | null,
+	additional_notes?: GraphQLTypes["SortOrder"] | undefined | null,
+	event_name?: GraphQLTypes["SortOrder"] | undefined | null,
+	event_date?: GraphQLTypes["SortOrder"] | undefined | null,
+	event_id?: GraphQLTypes["SortOrder"] | undefined | null
+};
 	["ContactSorting"]: {
 		_id?: GraphQLTypes["SortOrder"] | undefined | null,
 	_type?: GraphQLTypes["SortOrder"] | undefined | null,
@@ -6814,10 +7090,13 @@ export type GraphQLTypes = {
 	image?: GraphQLTypes["ImageFilter"] | undefined | null,
 	image_alt?: GraphQLTypes["LocalizedStringFilter"] | undefined | null,
 	location?: GraphQLTypes["LocationFilter"] | undefined | null,
-	how_to_signup?: GraphQLTypes["LocalizedTextFilter"] | undefined | null,
-	associated_ministry?: GraphQLTypes["MinistryFilter"] | undefined | null,
-	external_organizer?: GraphQLTypes["StringFilter"] | undefined | null,
+	ministry?: GraphQLTypes["MinistryFilter"] | undefined | null,
+	organization?: GraphQLTypes["StringFilter"] | undefined | null,
+	registration_enabled?: GraphQLTypes["BooleanFilter"] | undefined | null,
+	registration_deadline?: GraphQLTypes["DatetimeFilter"] | undefined | null,
 	cost?: GraphQLTypes["LocalizedStringFilter"] | undefined | null,
+	link?: GraphQLTypes["LinkFilter"] | undefined | null,
+	signup_instructions?: GraphQLTypes["LocalizedTextFilter"] | undefined | null,
 	additional_notes?: GraphQLTypes["LocalizedTextFilter"] | undefined | null
 };
 	["LocalizedStringFilter"]: {
@@ -6927,6 +7206,17 @@ export type GraphQLTypes = {
 	asset?: GraphQLTypes["SanityFileAssetFilter"] | undefined | null,
 	media?: GraphQLTypes["GlobalDocumentReferenceFilter"] | undefined | null
 };
+	["LinkFilter"]: {
+		_key?: GraphQLTypes["StringFilter"] | undefined | null,
+	_type?: GraphQLTypes["StringFilter"] | undefined | null,
+	label?: GraphQLTypes["LocalizedStringFilter"] | undefined | null,
+	type?: GraphQLTypes["StringFilter"] | undefined | null,
+	page?: GraphQLTypes["StringFilter"] | undefined | null,
+	url?: GraphQLTypes["StringFilter"] | undefined | null,
+	email?: GraphQLTypes["StringFilter"] | undefined | null,
+	phone?: GraphQLTypes["StringFilter"] | undefined | null,
+	new_tab?: GraphQLTypes["BooleanFilter"] | undefined | null
+};
 	["EventSorting"]: {
 		_id?: GraphQLTypes["SortOrder"] | undefined | null,
 	_type?: GraphQLTypes["SortOrder"] | undefined | null,
@@ -6941,9 +7231,12 @@ export type GraphQLTypes = {
 	image?: GraphQLTypes["ImageSorting"] | undefined | null,
 	image_alt?: GraphQLTypes["LocalizedStringSorting"] | undefined | null,
 	location?: GraphQLTypes["LocationSorting"] | undefined | null,
-	how_to_signup?: GraphQLTypes["LocalizedTextSorting"] | undefined | null,
-	external_organizer?: GraphQLTypes["SortOrder"] | undefined | null,
+	organization?: GraphQLTypes["SortOrder"] | undefined | null,
+	registration_enabled?: GraphQLTypes["SortOrder"] | undefined | null,
+	registration_deadline?: GraphQLTypes["SortOrder"] | undefined | null,
 	cost?: GraphQLTypes["LocalizedStringSorting"] | undefined | null,
+	link?: GraphQLTypes["LinkSorting"] | undefined | null,
+	signup_instructions?: GraphQLTypes["LocalizedTextSorting"] | undefined | null,
 	additional_notes?: GraphQLTypes["LocalizedTextSorting"] | undefined | null
 };
 	["LocalizedStringSorting"]: {
@@ -6996,6 +7289,17 @@ export type GraphQLTypes = {
 	state?: GraphQLTypes["SortOrder"] | undefined | null,
 	zip?: GraphQLTypes["SortOrder"] | undefined | null,
 	sublocation?: GraphQLTypes["SortOrder"] | undefined | null
+};
+	["LinkSorting"]: {
+		_key?: GraphQLTypes["SortOrder"] | undefined | null,
+	_type?: GraphQLTypes["SortOrder"] | undefined | null,
+	label?: GraphQLTypes["LocalizedStringSorting"] | undefined | null,
+	type?: GraphQLTypes["SortOrder"] | undefined | null,
+	page?: GraphQLTypes["SortOrder"] | undefined | null,
+	url?: GraphQLTypes["SortOrder"] | undefined | null,
+	email?: GraphQLTypes["SortOrder"] | undefined | null,
+	phone?: GraphQLTypes["SortOrder"] | undefined | null,
+	new_tab?: GraphQLTypes["SortOrder"] | undefined | null
 };
 	["LeaderSorting"]: {
 		_id?: GraphQLTypes["SortOrder"] | undefined | null,
@@ -7112,13 +7416,6 @@ export type GraphQLTypes = {
 	image_alt?: GraphQLTypes["LocalizedStringFilter"] | undefined | null,
 	video?: GraphQLTypes["FileFilter"] | undefined | null
 };
-	["LinkFilter"]: {
-		_key?: GraphQLTypes["StringFilter"] | undefined | null,
-	_type?: GraphQLTypes["StringFilter"] | undefined | null,
-	label?: GraphQLTypes["LocalizedStringFilter"] | undefined | null,
-	internal_href?: GraphQLTypes["StringFilter"] | undefined | null,
-	external_href?: GraphQLTypes["StringFilter"] | undefined | null
-};
 	["PromoBannerSorting"]: {
 		_id?: GraphQLTypes["SortOrder"] | undefined | null,
 	_type?: GraphQLTypes["SortOrder"] | undefined | null,
@@ -7133,13 +7430,6 @@ export type GraphQLTypes = {
 	image?: GraphQLTypes["ImageSorting"] | undefined | null,
 	image_alt?: GraphQLTypes["LocalizedStringSorting"] | undefined | null,
 	video?: GraphQLTypes["FileSorting"] | undefined | null
-};
-	["LinkSorting"]: {
-		_key?: GraphQLTypes["SortOrder"] | undefined | null,
-	_type?: GraphQLTypes["SortOrder"] | undefined | null,
-	label?: GraphQLTypes["LocalizedStringSorting"] | undefined | null,
-	internal_href?: GraphQLTypes["SortOrder"] | undefined | null,
-	external_href?: GraphQLTypes["SortOrder"] | undefined | null
 };
 	["TestimonialFilter"]: {
 		/** Apply filters on document level */
@@ -7339,6 +7629,8 @@ type ZEUS_VARIABLES = {
 	["MinistryConnectionSorting"]: ValueTypes["MinistryConnectionSorting"];
 	["NextGenGuardianInquiryFilter"]: ValueTypes["NextGenGuardianInquiryFilter"];
 	["NextGenGuardianInquirySorting"]: ValueTypes["NextGenGuardianInquirySorting"];
+	["WeExperienceRegistrationFilter"]: ValueTypes["WeExperienceRegistrationFilter"];
+	["WeExperienceRegistrationSorting"]: ValueTypes["WeExperienceRegistrationSorting"];
 	["ContactSorting"]: ValueTypes["ContactSorting"];
 	["EventFilter"]: ValueTypes["EventFilter"];
 	["LocalizedStringFilter"]: ValueTypes["LocalizedStringFilter"];
@@ -7354,6 +7646,7 @@ type ZEUS_VARIABLES = {
 	["LocalizedPortableTextFilter"]: ValueTypes["LocalizedPortableTextFilter"];
 	["LeaderFilter"]: ValueTypes["LeaderFilter"];
 	["FileFilter"]: ValueTypes["FileFilter"];
+	["LinkFilter"]: ValueTypes["LinkFilter"];
 	["EventSorting"]: ValueTypes["EventSorting"];
 	["LocalizedStringSorting"]: ValueTypes["LocalizedStringSorting"];
 	["LocalizedTextSorting"]: ValueTypes["LocalizedTextSorting"];
@@ -7362,6 +7655,7 @@ type ZEUS_VARIABLES = {
 	["SanityImageHotspotSorting"]: ValueTypes["SanityImageHotspotSorting"];
 	["SanityImageCropSorting"]: ValueTypes["SanityImageCropSorting"];
 	["LocationSorting"]: ValueTypes["LocationSorting"];
+	["LinkSorting"]: ValueTypes["LinkSorting"];
 	["LeaderSorting"]: ValueTypes["LeaderSorting"];
 	["FileSorting"]: ValueTypes["FileSorting"];
 	["DeepDiveFilter"]: ValueTypes["DeepDiveFilter"];
@@ -7372,9 +7666,7 @@ type ZEUS_VARIABLES = {
 	["MinistrySorting"]: ValueTypes["MinistrySorting"];
 	["ScriptureSorting"]: ValueTypes["ScriptureSorting"];
 	["PromoBannerFilter"]: ValueTypes["PromoBannerFilter"];
-	["LinkFilter"]: ValueTypes["LinkFilter"];
 	["PromoBannerSorting"]: ValueTypes["PromoBannerSorting"];
-	["LinkSorting"]: ValueTypes["LinkSorting"];
 	["TestimonialFilter"]: ValueTypes["TestimonialFilter"];
 	["TestimonialSorting"]: ValueTypes["TestimonialSorting"];
 	["ResourceFilter"]: ValueTypes["ResourceFilter"];

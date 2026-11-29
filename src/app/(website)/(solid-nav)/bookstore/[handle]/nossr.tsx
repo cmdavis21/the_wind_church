@@ -259,7 +259,7 @@ const ProductPage = (product: Product) => {
                 )}
               </Button>
               <Link href={PageRoutes.bookstore} className="w-full md:w-[calc(50%-8px)]">
-                <Button pill fullSized color="info" className="whitespace-nowrap">
+                <Button pill fullSized color="outline" className="whitespace-nowrap">
                   {t('continue')}
                 </Button>
               </Link>

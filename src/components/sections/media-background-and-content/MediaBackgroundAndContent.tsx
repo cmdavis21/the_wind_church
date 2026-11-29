@@ -17,6 +17,7 @@ interface MediaBackgroundAndContentProps {
   color?: ColorBackground;
   content: ReactElement;
   centerContent?: boolean;
+  rounded?: boolean;
 }
 
 const MediaBackgroundAndContent: React.FC<MediaBackgroundAndContentProps> = ({
@@ -24,10 +25,12 @@ const MediaBackgroundAndContent: React.FC<MediaBackgroundAndContentProps> = ({
   color = ColorBackground.YELLOW,
   content,
   centerContent = false,
+  rounded = false,
 }) => {
   return (
     <div
       className={cn(
+        rounded && 'rounded-xl max-width-center',
         centerContent ? 'items-center justify-center' : 'items-end',
         !background && color === ColorBackground.YELLOW
           ? 'text-light-primaryText'

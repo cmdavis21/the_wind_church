@@ -3,7 +3,7 @@ import cn from 'classnames';
 import React, { forwardRef } from 'react';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-type ButtonVariant = 'primary' | 'secondary' | 'teritiary';
+type ButtonVariant = 'primary' | 'navy' | 'brand' | 'outline' | 'ghost';
 
 interface AnimativeFillButtonProps extends Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -32,19 +32,29 @@ const variantStyles: Record<
   }
 > = {
   primary: {
-    base: 'border border-light-neutral dark:border-dark-gray bg-light-neutral/30 dark:bg-dark-gray',
-    fill: 'bg-brand-primary dark:bg-light-navy',
-    text: 'text-light-primaryText dark:text-dark-primaryText',
+    base: 'border border-brand-primary bg-brand-primary shadow-sm',
+    fill: 'bg-brand-dark',
+    text: 'text-black',
   },
-  secondary: {
-    base: 'border border-[#051050] bg-gradient-to-br from-[#051050] to-[#334C91]',
-    fill: 'bg-gradient-to-br from-[#334C91] to-[#4A63B8]',
-    text: 'text-white',
+  navy: {
+    base: 'border border-light-navy bg-light-navy dark:border-dark-navy dark:bg-dark-navy',
+    fill: 'bg-brand-primary',
+    text: 'text-white group-hover:text-black transition-colors duration-300',
   },
-  teritiary: {
-    base: 'border border-white/30 bg-white/10 backdrop-blur-sm',
-    fill: 'bg-white/25',
-    text: 'text-white',
+  brand: {
+    base: 'border border-brand-primary bg-transparent',
+    fill: 'bg-brand-primary',
+    text: 'text-brand-primary group-hover:text-black transition-colors duration-300',
+  },
+  outline: {
+    base: 'border border-light-gray bg-transparent dark:border-dark-gray',
+    fill: 'bg-light-gray dark:bg-dark-gray',
+    text: 'text-dark-primaryText group-hover:text-light-primaryText dark:text-dark-primaryText group-hover:dark:text-dark-primaryText',
+  },
+  ghost: {
+    base: 'border border-transparent bg-transparent',
+    fill: 'bg-light-gray dark:bg-dark-gray',
+    text: 'text-light-navy dark:text-brand-primary',
   },
 };
 
@@ -74,7 +84,7 @@ const AnimativeFillButton = forwardRef<HTMLButtonElement, AnimativeFillButtonPro
         className={cn(
           'relative group w-fit rounded-full shadow',
           styles.base,
-          disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+          disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary',
           className
         )}
@@ -84,18 +94,16 @@ const AnimativeFillButton = forwardRef<HTMLButtonElement, AnimativeFillButtonPro
           <div
             aria-hidden="true"
             className={cn(
-              'h-full rounded-full',
+              'absolute right-0 origin-right h-full rounded-full w-0',
               styles.fill,
-              'absolute right-0 origin-right w-0',
-              !disabled && 'transition-[width] duration-500 ease-out group-hover:w-full',
-              'motion-reduce:transition-none motion-reduce:group-hover:w-0'
+              !disabled && 'transition-[width] duration-500 ease-out group-hover:w-full'
             )}
           />
         </div>
 
         <div
           className={cn(
-            'relative flex items-center justify-center gap-2 font-medium',
+            'relative flex items-center justify-center gap-2 font-semibold tracking-wide',
             sizeStyles[size],
             styles.text
           )}

@@ -87,7 +87,7 @@ const GiftAssessmentPage = async () => {
               href={blankAssessment.file}
               download="blank_spiritual_gift_assessment.pdf"
             >
-              <AnimativeFillButton variant="secondary">{t('optional')}</AnimativeFillButton>
+              <AnimativeFillButton variant="navy">{t('optional')}</AnimativeFillButton>
             </a>
           )}
         </div>

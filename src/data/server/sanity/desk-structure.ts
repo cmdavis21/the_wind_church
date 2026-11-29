@@ -12,6 +12,7 @@ import Globe from '@/components/icons/globe';
 import Handshake from '@/components/icons/handshake';
 import ImageIcon from '@/components/icons/image';
 import PeopleGroup from '@/components/icons/people-group';
+import PersonGraduate from '@/components/icons/person-graduate';
 import PersonPraying from '@/components/icons/person-praying';
 import Question from '@/components/icons/question';
 import User from '@/components/icons/user';
@@ -40,6 +41,7 @@ const formsDocsWithIcons: docAttributes[] = [
   { id: 'eventRental', title: 'Event Rental Inquiries', icon: Calendar },
   { id: 'giftAssessment', title: 'Gift Assessments', icon: Gift },
   { id: 'ministryConnection', title: 'Ministry Connection', icon: Handshake },
+  { id: 'weExperienceRegistration', title: 'WE Experience Registration', icon: PersonGraduate },
   { id: 'visitorFeedback', title: 'Visitor Feedback', icon: Bullhorn },
   { id: 'nextGenGuardianInquiry', title: 'Next Gen Guardian Inquiry', icon: Question },
 ];

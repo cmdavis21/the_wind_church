@@ -188,7 +188,7 @@ const Give = async () => {
 
           {/* DONATE CTA */}
           <Link href={PageRoutes.pushpay} className="max-sm:w-full">
-            <AnimativeFillButton variant="secondary">{t('donate')}</AnimativeFillButton>
+            <AnimativeFillButton variant="navy">{t('donate')}</AnimativeFillButton>
           </Link>
         </div>
       </div>

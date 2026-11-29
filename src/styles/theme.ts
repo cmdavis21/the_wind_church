@@ -50,14 +50,15 @@ export const theme = {
     fullSized: 'w-full',
     color: {
       primary:
-        '!border !border-[#fdd738] !bg-[#fdd738] text-black hover:!bg-[#fdd738]/80 hover:shadow-md',
-      secondary:
-        '!border !border-[#051050] !bg-gradient-to-br from-[#051050] to-[#334C91] text-white hover:opacity-75',
-      info: 'border border-[#E6E6E6] bg-transparent text-[#000000] hover:bg-[#E6E6E6] hover:text-black dark:border-[#404040] dark:bg-transparent dark:text-[#FFFFFFCC] dark:hover:bg-[#404040] dark:hover:text-white',
-      teritiary:
-        'border border-[#F2F2F2] bg-transparent text-white hover:bg-[#E6E6E6] hover:text-[#000000] dark:border-[#D9D9D9] dark:bg-transparent dark:text-[#FFFFFFCC] dark:hover:bg-[#404040]',
-      danger:
-        'border border-[#D32F2F] bg-[#D32F2F] text-white hover:bg-[#D32F2F]/80 dark:border-[#D32F2F] dark:bg-[#D32F2F] dark:text-white dark:hover:bg-[#D32F2F]/70',
+        '!border !border-brand-primary !bg-brand-primary text-black hover:!bg-brand-dark hover:!border-brand-dark hover:text-black shadow-sm hover:shadow-md transition-all',
+      navy: 'border border-light-navy bg-light-navy text-white hover:bg-dark-navy hover:border-dark-navy dark:border-dark-navy dark:bg-dark-navy dark:text-white dark:hover:opacity-90 shadow-sm hover:shadow-md transition-all',
+      brand:
+        'border border-brand-primary bg-transparent text-brand-dark hover:bg-brand-primary hover:text-black dark:text-brand-primary dark:hover:bg-brand-primary dark:hover:text-black transition-all',
+      outline:
+        'border border-light-gray bg-transparent text-dark-primaryText hover:bg-light-gray hover:text-light-primaryText dark:border-dark-gray dark:text-dark-primaryText dark:hover:bg-dark-gray transition-colors',
+      ghost:
+        'border border-transparent bg-transparent text-light-navy hover:bg-light-gray dark:text-brand-primary dark:hover:bg-dark-gray transition-colors',
+      danger: 'border border-error bg-error text-white hover:opacity-90 transition-all',
     },
     disabled: 'cursor-not-allowed opacity-50 pointer-events-none',
     pill: {
@@ -70,6 +71,7 @@ export const theme = {
       md: 'px-4 py-2 text-base',
       lg: 'px-lg py-2.5 text-base',
       xl: 'px-6 py-3 text-lg',
+      smToLg: 'px-3 py-1.5 text-sm md:px-4 md:py-2 md:text-base lg:px-lg lg:py-2.5',
     },
   },
   checkbox: {
@@ -248,6 +250,54 @@ export const theme = {
           on: 'shadow-sm',
           off: '',
         },
+      },
+    },
+  },
+  timeline: {
+    root: {
+      direction: {
+        horizontal: 'sm:flex',
+        vertical: 'relative border-l border-gray-200 dark:border-gray-700',
+      },
+    },
+    item: {
+      root: {
+        horizontal: 'relative mb-6 sm:mb-0',
+        vertical: 'mb-10 ml-6',
+      },
+      content: {
+        root: {
+          base: 'min-w-[325px]',
+          horizontal: 'mt-3 sm:pr-8',
+          vertical: '',
+        },
+        body: {
+          base: 'mb-4 text-base font-normal text-gray-500 dark:text-gray-400',
+        },
+        time: {
+          base: 'mb-1 text-sm font-normal leading-none text-gray-400 dark:text-gray-500',
+        },
+        title: {
+          base: 'text-lg font-semibold text-gray-900 dark:text-white',
+        },
+      },
+      point: {
+        horizontal: 'flex items-center',
+        line: 'hidden h-0.5 w-full bg-gray-200 sm:flex dark:bg-gray-700',
+        marker: {
+          base: {
+            horizontal:
+              'absolute -left-1.5 h-3 w-3 rounded-full border border-white bg-brand-primary dark:border-gray-900 dark:bg-gray-700',
+            vertical:
+              'absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border border-white bg-brand-primary dark:border-gray-900 dark:bg-gray-700',
+          },
+          icon: {
+            base: 'h-3 w-3 text-brand-dark',
+            wrapper:
+              'absolute -left-3 flex h-6 w-6 items-center justify-center rounded-full bg-brand-primary ring-8 ring-white dark:bg-primary-900 dark:ring-gray-900',
+          },
+        },
+        vertical: '',
       },
     },
   },

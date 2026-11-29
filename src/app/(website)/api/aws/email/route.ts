@@ -35,6 +35,10 @@ export async function POST(req: Request) {
       subject = 'Visitor Feedback';
       break;
 
+    case FORM_TYPES.WE_EXPERIENCE:
+      subject = 'WE Experience Registration';
+      break;
+
     default:
       return NextResponse.json({ error: 'Unknown form type' }, { status: 400 });
   }

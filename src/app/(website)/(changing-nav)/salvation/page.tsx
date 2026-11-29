@@ -219,6 +219,7 @@ const Salvation = async () => {
 
       {/* FOURSQUARE */}
       <MediaBackgroundAndContent
+        rounded
         background={{
           src: '/images/about/pastor-and-congregation.webp',
           alt: t('foursquare.alt'),
@@ -228,7 +229,9 @@ const Salvation = async () => {
             <h2>{t('foursquare.title')}</h2>
             <h5 className="lg:max-w-[50%] text-center">{t('foursquare.description')}</h5>
             <Link href={PageRoutes.foursquare}>
-              <AnimativeFillButton variant="secondary">{t('foursquare.cta')}</AnimativeFillButton>
+              <AnimativeFillButton variant="navy" size="lg">
+                {t('foursquare.cta')}
+              </AnimativeFillButton>
             </Link>
           </div>
         }

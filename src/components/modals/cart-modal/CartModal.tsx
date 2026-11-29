@@ -1,6 +1,6 @@
 import CornerButton from '@/components/buttons/corner-button/CornerButton';
 import LineItem from '@/components/cards/line-item/LineItem';
-import { useScrollShadows } from '@/data/client/use-scroll-shadows';
+import { useScrollYShadows } from '@/data/client/use-scroll-shadows';
 import { Price } from '@/data/format-price';
 import { PageRoutes } from '@/data/page-routes';
 import { Button, Modal } from 'flowbite-react';
@@ -38,7 +38,7 @@ const CartModal: React.FC<CartModalProps> = ({
 }) => {
   const t = useTranslations('Cart');
 
-  useScrollShadows();
+  useScrollYShadows();
 
   return (
     <Modal
@@ -92,7 +92,7 @@ const CartModal: React.FC<CartModalProps> = ({
                   <Button
                     pill
                     fullSized
-                    color="info"
+                    color="outline"
                     onClick={() => setOpen(false)}
                     className="max-md:!order-last whitespace-nowrap"
                   >

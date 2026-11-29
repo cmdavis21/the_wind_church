@@ -1,6 +1,6 @@
 'use client';
 
-import { Event, GET_ALL_EVENTS } from '@/data/types';
+import { Event, GET_ALL_EVENTS, GET_WE_EXPERIENCE_EVENT } from '@/data/types';
 import { useQuery } from '@tanstack/react-query';
 
 export const useGetAllEvents = () => {
@@ -17,5 +17,22 @@ export const useGetAllEvents = () => {
     events: data ?? [],
     eventsLoading: isLoading,
     eventsError: isError,
+  };
+};
+
+export const useGetUpcomingWeExperienceEvent = () => {
+  const { data, isLoading, isError } = useQuery<Event | undefined, Error>({
+    queryKey: [GET_WE_EXPERIENCE_EVENT],
+    queryFn: async () => {
+      const res = await fetch('/api/sanity/events/we-experience');
+      if (!res.ok) throw new Error(`${GET_WE_EXPERIENCE_EVENT} ERROR`);
+      return res.json();
+    },
+  });
+
+  return {
+    event: data,
+    eventLoading: isLoading,
+    eventError: isError,
   };
 };

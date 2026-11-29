@@ -1522,15 +1522,21 @@
       "title": "No hay eventos programados en este momento.",
       "subtitle": "Vuelve pronto para conocer futuras reuniones, ministerios y eventos especiales."
     },
-    "upcoming": "Próximamente",
-    "happening": "¡Hoy!",
+    "imageAlt": "Imagen del evento {name}",
+    "upcoming": "Próximo",
+    "happening": "¡Ocurriendo hoy!",
     "past": "Evento pasado",
     "view": "Ver detalles",
     "presenter": "Presentado por {name}",
-    "howTo": "Cómo inscribirse:",
-    "cost": "Costo:",
-    "help": "Se necesita ayuda:",
-    "additional": "Notas adicionales:"
+    "association": "En asociación con {name}",
+    "deadline": {
+      "label": "Fecha límite de inscripción",
+      "frame": "{date} a las {time}"
+    },
+    "howTo": "Instrucciones de inscripción",
+    "cost": "Costo",
+    "help": "Se necesita ayuda",
+    "additional": "Notas adicionales"
   },
   "Gallery": {
     "metadata": {

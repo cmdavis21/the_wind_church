@@ -5,24 +5,39 @@ export const LinkSchema = defineType({
   name: 'link',
   title: 'Link',
   type: 'object',
+  options: { collapsed: true, collapsible: true },
   fields: [
     defineField({
       name: 'label',
       type: 'localizedString',
-      title: 'Button Label',
-      validation: (rule) => rule.required().error('Add a label (e.g., "Learn More")'),
+      title: 'Link Label',
+      validation: (rule) => rule.required().error('Example: Learn More'),
     }),
     defineField({
-      name: 'internal_href',
+      name: 'type',
+      title: 'Link Type',
       type: 'string',
-      title: 'Internal Page',
+      options: {
+        list: [
+          { title: 'Internal Page', value: 'page' },
+          { title: 'External URL', value: 'url' },
+          { title: 'Email', value: 'email' },
+          { title: 'Phone', value: 'phone' },
+        ],
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'page',
+      type: 'string',
+      title: 'Page',
       options: {
         list: [
           { title: 'About', value: PageRoutes.about },
           { title: 'Pastor Singletary', value: PageRoutes.aboutPastor },
           { title: 'Bookstore', value: PageRoutes.bookstore },
           { title: 'Church Rental', value: PageRoutes.churchRental },
-          { title: 'Deep Dive', value: PageRoutes.deepDive },
+          { title: 'Christian Life Development', value: PageRoutes.deepDive },
           { title: 'Events', value: PageRoutes.events },
           { title: 'Feedback', value: PageRoutes.feedback },
           { title: 'Gallery', value: PageRoutes.gallery },
@@ -41,25 +56,88 @@ export const LinkSchema = defineType({
           { title: 'Wind Leaders', value: PageRoutes.windLeaders },
         ],
       },
+      hidden: ({ parent }) => parent?.type !== 'page',
     }),
     defineField({
-      name: 'external_href',
+      name: 'url',
       type: 'url',
       title: 'External URL',
-      description: 'Optional external link (e.g., https://example.com)',
+      description: 'Example: https://example.com',
+      hidden: ({ parent }) => parent?.type !== 'url',
+    }),
+    defineField({
+      name: 'email',
+      title: 'Email',
+      type: 'string',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          const parent = context.parent as { type?: 'page' | 'url' | 'email' | 'phone' };
+          if (parent.type !== 'email') return true;
+
+          return value
+            ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+              ? true
+              : 'Enter a valid email.'
+            : 'Email is required.';
+        }),
+      hidden: ({ parent }) => parent?.type !== 'email',
+    }),
+    defineField({
+      name: 'phone',
+      title: 'Phone',
+      type: 'string',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          const parent = context.parent as { type?: 'page' | 'url' | 'email' | 'phone' };
+          if (parent.type !== 'phone') return true;
+          return value ? true : 'Phone number required.';
+        }),
+      hidden: ({ parent }) => parent?.type !== 'phone',
+    }),
+    defineField({
+      name: 'new_tab',
+      title: 'Open In New Tab',
+      type: 'boolean',
+      initialValue: false,
     }),
   ],
-  validation: (rule) =>
-    rule.custom((fields) => {
-      if (!fields) return true;
+  validation: (Rule) =>
+    Rule.custom((value) => {
+      if (!value) return true;
 
-      const hasInternal = Boolean(fields.internal_href);
-      const hasExternal = Boolean(fields.external_href);
+      switch (value.type) {
+        case 'page':
+          return value.page ? true : 'Select a page.';
 
-      if (!hasInternal && !hasExternal) {
-        return 'You must provide either an internal link or an external URL.';
+        case 'url':
+          return value.url ? true : 'Enter a URL.';
+
+        case 'email':
+          return value.email ? true : 'Enter an email address.';
+
+        case 'phone':
+          return value.phone ? true : 'Enter a phone number.';
+
+        default:
+          return 'Select a link type.';
       }
-
-      return true;
     }),
+  preview: {
+    select: {
+      label: 'label.en',
+      type: 'type',
+      page: 'page',
+      url: 'url',
+      email: 'email',
+      phone: 'phone',
+    },
+    prepare({ label, type, page, url, email, phone }) {
+      const target = page || url || email || phone;
+
+      return {
+        title: label || 'Link',
+        subtitle: `${type}: ${target ?? ''}`,
+      };
+    },
+  },
 });

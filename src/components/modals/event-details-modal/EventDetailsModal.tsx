@@ -14,6 +14,7 @@ import { isSameDay } from 'date-fns';
 import { Badge, Modal, ModalBody } from 'flowbite-react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 interface EventDetailsModalProps {
@@ -33,13 +34,11 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
     name,
     start_date_time,
     end_date_time,
+    categories,
     description,
     location,
-    associated_ministry,
-    external_organizer,
-    cost,
-    categories,
-    how_to_signup,
+    coordinator,
+    event_access,
     additional_notes,
     help_needed,
     image,
@@ -50,6 +49,7 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
 
   const titleId = `event-modal-title-${event.name}`;
   const sameDay = end_date_time ? isSameDay(end_date_time, start_date_time) : false;
+  const hasMoreDetails = event_access.registration_enabled ?? help_needed ?? additional_notes;
 
   return (
     <Modal size="5xl" dismissible show={openModal} onClose={() => setOpenModal(!openModal)}>
@@ -73,11 +73,17 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             />
 
             <div className="absolute inset-x-0 bottom-0 p-lg">
-              <p className="text-light-gray dark:text-dark-gray text-sm font-semibold mb-1">
-                {t('presenter', {
-                  name: external_organizer ?? associated_ministry ?? 'The Wind Church',
-                })}
-              </p>
+              {coordinator.organization && (
+                <p className="text-light-gray dark:text-dark-gray text-sm font-semibold mb-1">
+                  {t('presenter', { name: coordinator.organization })}
+                </p>
+              )}
+
+              {coordinator.ministry && (
+                <p className="text-light-gray dark:text-dark-gray text-sm font-semibold mb-1">
+                  {t('association', { name: coordinator.ministry })}
+                </p>
+              )}
 
               <h3 id={titleId} className="text-white font-bold leading-tight">
                 {name}
@@ -86,7 +92,7 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
           </div>
 
           {/* DETAILS PANEL */}
-          <div className="flex-1 overflow-y-auto scrollbar-hide p-lg md:p-xl bg-light-bg dark:bg-dark-bg">
+          <div className="flex-1 space-y-md overflow-y-auto scrollbar-hide p-lg md:p-xl bg-light-bg dark:bg-dark-bg">
             {categories && categories.length > 0 && (
               <div className="flex flex-wrap gap-sm mb-sm">
                 {categories.map((cat) => (
@@ -98,13 +104,11 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             )}
 
             {description && (
-              <p className="text-light-secondaryText dark:text-dark-primaryText mb-lg">
-                {description}
-              </p>
+              <p className="text-light-secondaryText dark:text-dark-primaryText">{description}</p>
             )}
 
             {/* DATE */}
-            <div className="flex items-center gap-sm pb-sm">
+            <div className="flex items-center gap-sm">
               <Calendar
                 aria-hidden="true"
                 className="fill-current shrink-0"
@@ -117,7 +121,7 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             </div>
 
             {/* TIME */}
-            <div className="flex items-center gap-sm pb-sm">
+            <div className="flex items-center gap-sm">
               <Clock
                 aria-hidden="true"
                 className="fill-current shrink-0"
@@ -130,60 +134,81 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
             </div>
 
             {/* LOCATION */}
-            <div className="flex items-start gap-sm pb-sm">
+            <div className="flex items-start gap-xs -ml-[2px]">
               <Location
                 aria-hidden="true"
-                width={23}
-                height={23}
+                width={24}
+                height={24}
                 className="fill-current shrink-0"
                 style={{ color: accent }}
               />
               <div>
                 <p className="font-medium">{location.name}</p>
                 <p className="font-medium">
-                  {location.address}, {location.city} {location.state} {location.zip}
+                  {location.address}, {location.city}, {location.state} {location.zip}
                 </p>
                 {location.sublocation && <p className="font-medium">{location.sublocation}</p>}
               </div>
             </div>
 
-            <hr className="border-light-gray dark:border-dark-gray mb-lg" />
+            {hasMoreDetails && (
+              <h4 className="border border-light-gray dark:border-dark-gray my-3xl" />
+            )}
 
-            <div className="flex flex-col gap-lg">
-              {how_to_signup && (
-                <div>
-                  <p className="font-semibold mb-1">{t('howTo')}</p>
-                  <p>{how_to_signup}</p>
-                </div>
-              )}
+            {event_access.registration_deadline && (
+              <div>
+                <p className="font-semibold">{t('deadline.label')}</p>
+                <p>
+                  {t.rich('deadline.frame', {
+                    date: formatDateMMMddyyyy(event_access.registration_deadline),
+                    time: formatTimeHmm(event_access.registration_deadline),
+                  })}
+                </p>
+              </div>
+            )}
 
-              {cost && (
-                <div>
-                  <p className="font-semibold mb-1">{t('cost')}</p>
-                  <p>{cost}</p>
-                </div>
-              )}
+            {event_access.signup_instructions && (
+              <div>
+                <p className="font-semibold">{t('howTo')}</p>
+                <p>{event_access.signup_instructions}</p>
+              </div>
+            )}
 
-              {help_needed && help_needed.length > 0 && (
-                <div>
-                  <p className="font-semibold mb-1">{t('help')}</p>
-                  <ul className="ml-5 list-outside list-disc">
-                    {help_needed.map((item) => (
-                      <li key={`event-details-help-needed-${item}`}>
-                        <p>{item}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+            {event_access.cost && (
+              <div>
+                <p className="font-semibold">{t('cost')}</p>
+                <p>{event_access.cost}</p>
+              </div>
+            )}
 
-              {additional_notes && (
-                <div>
-                  <p className="font-semibold mb-1">{t('additional')}</p>
-                  <p>{additional_notes}</p>
-                </div>
-              )}
-            </div>
+            {event_access.link && (
+              <Link
+                href={event_access.link.href}
+                target={event_access.link.new_tab ? '_blank' : undefined}
+              >
+                {event_access.link.label}
+              </Link>
+            )}
+
+            {help_needed && help_needed.length > 0 && (
+              <div>
+                <p className="font-semibold">{t('help')}</p>
+                <ul className="ml-5 list-outside list-disc">
+                  {help_needed.map((item) => (
+                    <li key={`event-details-help-needed-${item}`}>
+                      <p>{item}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {additional_notes && (
+              <div>
+                <p className="font-semibold">{t('additional')}</p>
+                <p>{additional_notes}</p>
+              </div>
+            )}
           </div>
         </div>
       </ModalBody>

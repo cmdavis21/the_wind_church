@@ -50,7 +50,7 @@ const NextGenRosterSignupGuardiansForm: React.FC<NextGenRosterSignupGuardiansFor
   });
 
   return (
-    <div className="flex flex-col gap-lg rounded-lg p-sm md:p-lg bg-light-gray dark:bg-dark-gray dark:border dark:border-light-gray">
+    <div className="sub-form-container-style">
       {guardianFields.map((guardian, guardianIndex) => (
         <React.Fragment key={guardian.id}>
           <div className="flex flex-wrap items-center justify-between gap-sm">

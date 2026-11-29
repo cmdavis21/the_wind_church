@@ -8,7 +8,7 @@ export const MinistrySchema = {
     {
       name: 'image_content',
       title: 'Image Content',
-      options: { collapsible: false, collapsed: false },
+      options: { collapsible: true, collapsed: false },
     },
   ],
   fields: [

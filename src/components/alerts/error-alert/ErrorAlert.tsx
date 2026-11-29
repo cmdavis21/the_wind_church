@@ -34,7 +34,7 @@ const ErrorAlert: React.FC<ErrorAlertProps> = async ({
           </Button>
         </Link>
         {reloadPage && (
-          <Button pill size="lg" color="secondary" onClick={() => window.location.reload()}>
+          <Button pill size="lg" color="navy" onClick={() => window.location.reload()}>
             {t('refresh')}
           </Button>
         )}

@@ -26,6 +26,9 @@ export const AllTypesProps: Record<string,any> = {
 		NextGenGuardianInquiry:{
 
 		},
+		WeExperienceRegistration:{
+
+		},
 		Contact:{
 
 		},
@@ -84,6 +87,10 @@ export const AllTypesProps: Record<string,any> = {
 		allNextGenGuardianInquiry:{
 			where:"NextGenGuardianInquiryFilter",
 			sort:"NextGenGuardianInquirySorting"
+		},
+		allWeExperienceRegistration:{
+			where:"WeExperienceRegistrationFilter",
+			sort:"WeExperienceRegistrationSorting"
 		},
 		allContact:{
 			where:"ContactFilter",
@@ -498,6 +505,33 @@ export const AllTypesProps: Record<string,any> = {
 		_key:"SortOrder",
 		questions:"SortOrder"
 	},
+	WeExperienceRegistrationFilter:{
+		_:"Sanity_DocumentFilter",
+		_id:"IDFilter",
+		_type:"StringFilter",
+		_createdAt:"DatetimeFilter",
+		_updatedAt:"DatetimeFilter",
+		_rev:"StringFilter",
+		_key:"StringFilter",
+		childcare_needed:"StringFilter",
+		additional_notes:"StringFilter",
+		event_name:"StringFilter",
+		event_date:"DatetimeFilter",
+		event_id:"StringFilter"
+	},
+	WeExperienceRegistrationSorting:{
+		_id:"SortOrder",
+		_type:"SortOrder",
+		_createdAt:"SortOrder",
+		_updatedAt:"SortOrder",
+		_rev:"SortOrder",
+		_key:"SortOrder",
+		childcare_needed:"SortOrder",
+		additional_notes:"SortOrder",
+		event_name:"SortOrder",
+		event_date:"SortOrder",
+		event_id:"SortOrder"
+	},
 	ContactSorting:{
 		_id:"SortOrder",
 		_type:"SortOrder",
@@ -525,10 +559,13 @@ export const AllTypesProps: Record<string,any> = {
 		image:"ImageFilter",
 		image_alt:"LocalizedStringFilter",
 		location:"LocationFilter",
-		how_to_signup:"LocalizedTextFilter",
-		associated_ministry:"MinistryFilter",
-		external_organizer:"StringFilter",
+		ministry:"MinistryFilter",
+		organization:"StringFilter",
+		registration_enabled:"BooleanFilter",
+		registration_deadline:"DatetimeFilter",
 		cost:"LocalizedStringFilter",
+		link:"LinkFilter",
+		signup_instructions:"LocalizedTextFilter",
 		additional_notes:"LocalizedTextFilter"
 	},
 	LocalizedStringFilter:{
@@ -636,6 +673,17 @@ export const AllTypesProps: Record<string,any> = {
 		asset:"SanityFileAssetFilter",
 		media:"GlobalDocumentReferenceFilter"
 	},
+	LinkFilter:{
+		_key:"StringFilter",
+		_type:"StringFilter",
+		label:"LocalizedStringFilter",
+		type:"StringFilter",
+		page:"StringFilter",
+		url:"StringFilter",
+		email:"StringFilter",
+		phone:"StringFilter",
+		new_tab:"BooleanFilter"
+	},
 	EventSorting:{
 		_id:"SortOrder",
 		_type:"SortOrder",
@@ -650,9 +698,12 @@ export const AllTypesProps: Record<string,any> = {
 		image:"ImageSorting",
 		image_alt:"LocalizedStringSorting",
 		location:"LocationSorting",
-		how_to_signup:"LocalizedTextSorting",
-		external_organizer:"SortOrder",
+		organization:"SortOrder",
+		registration_enabled:"SortOrder",
+		registration_deadline:"SortOrder",
 		cost:"LocalizedStringSorting",
+		link:"LinkSorting",
+		signup_instructions:"LocalizedTextSorting",
 		additional_notes:"LocalizedTextSorting"
 	},
 	LocalizedStringSorting:{
@@ -705,6 +756,17 @@ export const AllTypesProps: Record<string,any> = {
 		state:"SortOrder",
 		zip:"SortOrder",
 		sublocation:"SortOrder"
+	},
+	LinkSorting:{
+		_key:"SortOrder",
+		_type:"SortOrder",
+		label:"LocalizedStringSorting",
+		type:"SortOrder",
+		page:"SortOrder",
+		url:"SortOrder",
+		email:"SortOrder",
+		phone:"SortOrder",
+		new_tab:"SortOrder"
 	},
 	LeaderSorting:{
 		_id:"SortOrder",
@@ -811,13 +873,6 @@ export const AllTypesProps: Record<string,any> = {
 		image_alt:"LocalizedStringFilter",
 		video:"FileFilter"
 	},
-	LinkFilter:{
-		_key:"StringFilter",
-		_type:"StringFilter",
-		label:"LocalizedStringFilter",
-		internal_href:"StringFilter",
-		external_href:"StringFilter"
-	},
 	PromoBannerSorting:{
 		_id:"SortOrder",
 		_type:"SortOrder",
@@ -832,13 +887,6 @@ export const AllTypesProps: Record<string,any> = {
 		image:"ImageSorting",
 		image_alt:"LocalizedStringSorting",
 		video:"FileSorting"
-	},
-	LinkSorting:{
-		_key:"SortOrder",
-		_type:"SortOrder",
-		label:"LocalizedStringSorting",
-		internal_href:"SortOrder",
-		external_href:"SortOrder"
 	},
 	TestimonialFilter:{
 		_:"Sanity_DocumentFilter",
@@ -970,6 +1018,7 @@ export const ReturnTypes: Record<string,any> = {
 		VisitorFeedback:"VisitorFeedback",
 		MinistryConnection:"MinistryConnection",
 		NextGenGuardianInquiry:"NextGenGuardianInquiry",
+		WeExperienceRegistration:"WeExperienceRegistration",
 		Contact:"Contact",
 		Event:"Event",
 		Leader:"Leader",
@@ -987,6 +1036,7 @@ export const ReturnTypes: Record<string,any> = {
 		allVisitorFeedback:"VisitorFeedback",
 		allMinistryConnection:"MinistryConnection",
 		allNextGenGuardianInquiry:"NextGenGuardianInquiry",
+		allWeExperienceRegistration:"WeExperienceRegistration",
 		allContact:"Contact",
 		allEvent:"Event",
 		allLeader:"Leader",
@@ -1030,6 +1080,7 @@ export const ReturnTypes: Record<string,any> = {
 		"...on VisitorFeedback": "VisitorFeedback",
 		"...on MinistryConnection": "MinistryConnection",
 		"...on NextGenGuardianInquiry": "NextGenGuardianInquiry",
+		"...on WeExperienceRegistration": "WeExperienceRegistration",
 		"...on Event": "Event",
 		"...on Ministry": "Ministry",
 		"...on Leader": "Leader",
@@ -1201,6 +1252,21 @@ export const ReturnTypes: Record<string,any> = {
 		contact:"Contact",
 		questions:"String"
 	},
+	WeExperienceRegistration:{
+		_id:"ID",
+		_type:"String",
+		_createdAt:"DateTime",
+		_updatedAt:"DateTime",
+		_rev:"String",
+		_key:"String",
+		participants:"Contact",
+		childcare_needed:"String",
+		attending_children:"String",
+		additional_notes:"String",
+		event_name:"String",
+		event_date:"DateTime",
+		event_id:"String"
+	},
 	Event:{
 		_id:"ID",
 		_type:"String",
@@ -1216,11 +1282,14 @@ export const ReturnTypes: Record<string,any> = {
 		image:"Image",
 		image_alt:"LocalizedString",
 		location:"Location",
-		how_to_signup:"LocalizedText",
-		associated_ministry:"Ministry",
-		external_organizer:"String",
-		help_needed:"LocalizedString",
+		ministry:"Ministry",
+		organization:"String",
+		registration_enabled:"Boolean",
+		registration_deadline:"DateTime",
 		cost:"LocalizedString",
+		link:"Link",
+		signup_instructions:"LocalizedText",
+		help_needed:"LocalizedString",
 		additional_notes:"LocalizedText"
 	},
 	LocalizedString:{
@@ -1347,6 +1416,17 @@ export const ReturnTypes: Record<string,any> = {
 		url:"String",
 		is_active:"Boolean"
 	},
+	Link:{
+		_key:"String",
+		_type:"String",
+		label:"LocalizedString",
+		type:"String",
+		page:"String",
+		url:"String",
+		email:"String",
+		phone:"String",
+		new_tab:"Boolean"
+	},
 	DeepDive:{
 		_id:"ID",
 		_type:"String",
@@ -1388,13 +1468,6 @@ export const ReturnTypes: Record<string,any> = {
 		image:"Image",
 		image_alt:"LocalizedString",
 		video:"File"
-	},
-	Link:{
-		_key:"String",
-		_type:"String",
-		label:"LocalizedString",
-		internal_href:"String",
-		external_href:"String"
 	},
 	Testimonial:{
 		_id:"ID",

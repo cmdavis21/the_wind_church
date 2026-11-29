@@ -81,7 +81,7 @@ const PreviewSermon: React.FC<PreviewSermonProps> = ({ data }) => {
             </Link>
           )}
           <Link href={PageRoutes.sermons} className="w-full sm:w-fit">
-            <AnimativeFillButton size="lg" variant="teritiary">
+            <AnimativeFillButton size="lg" variant="outline">
               View Sermons
             </AnimativeFillButton>
           </Link>

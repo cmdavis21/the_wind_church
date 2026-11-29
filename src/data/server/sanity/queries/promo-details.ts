@@ -1,7 +1,7 @@
 import { Locale } from '@/data/i18n/utils';
-import { localizedFields, PromoBannerDetails } from '@/data/types';
+import { localizedFields, PromoBannerDetails, SanityLinkField } from '@/data/types';
 import { cache } from 'react';
-import { getLocalizedValue } from '../utils';
+import { getLinkHref, getLocalizedValue } from '../utils';
 import { SanityQuery } from '../zeus-chain';
 
 const getPromoDetailsQuery = async () => {
@@ -12,22 +12,10 @@ const getPromoDetailsQuery = async () => {
         header: localizedFields,
         title: localizedFields,
         description: localizedFields,
-        link: {
-          label: localizedFields,
-          external_href: true,
-          internal_href: true,
-        },
-        image: {
-          asset: {
-            url: true,
-          },
-        },
+        link: SanityLinkField,
+        image: { asset: { url: true } },
         image_alt: localizedFields,
-        video: {
-          asset: {
-            url: true,
-          },
-        },
+        video: { asset: { url: true } },
       },
     ],
   }).then((y) => y.allPromoBanner);
@@ -48,7 +36,7 @@ export const getPromoDetails = cache(
       link: detail.link
         ? {
             label: getLocalizedValue(detail.link.label, locale) ?? '',
-            href: detail.link.external_href ?? detail.link.internal_href ?? '#',
+            href: getLinkHref(detail.link),
           }
         : undefined,
       image: {

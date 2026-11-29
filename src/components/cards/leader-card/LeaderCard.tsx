@@ -1,6 +1,7 @@
 'use client';
 
-import { useScrollShadows } from '@/data/client/use-scroll-shadows';
+import Information from '@/components/icons/information';
+import { useScrollYShadows } from '@/data/client/use-scroll-shadows';
 import cn from 'classnames';
 import { Kbd } from 'flowbite-react';
 import Image from 'next/image';
@@ -27,7 +28,7 @@ const LeaderCard: React.FC<LeaderCardProps> = ({
   isActive,
   onToggle,
 }) => {
-  useScrollShadows();
+  useScrollYShadows();
   const descId = useId();
   const [flipped, setFlipped] = useState(isActive ?? false);
   const selected = isActive ?? flipped;
@@ -51,6 +52,10 @@ const LeaderCard: React.FC<LeaderCardProps> = ({
       >
         {/* FRONT */}
         <div className="absolute inset-0 overflow-hidden rounded-lg border-[1.5px] border-light-gray dark:border-dark-gray dark:bg-dark-gray [backface-visibility:hidden]">
+          <div className="absolute top-3 right-3 z-20">
+            <Information width={23} height={23} fill="#E6E6E6" />
+          </div>
+
           {video ? (
             <video
               loop

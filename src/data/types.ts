@@ -15,6 +15,8 @@ export type Image = {
   alt: string;
 };
 
+type Link = { label: string; href: string; new_tab?: boolean };
+
 export type Leader = {
   _id?: string;
   first_name: string;
@@ -27,7 +29,7 @@ export type Leader = {
 };
 
 export type DeepDive = {
-  _id?: string;
+  _id: string;
   name: string;
   slug: string;
   description: string;
@@ -52,8 +54,9 @@ export type DeepDive = {
 };
 
 export type Event = {
-  _id?: string;
+  _id: string;
   name: string;
+  categories?: (typeof SanityEventCategories)[0]['value'][];
   start_date_time: Date;
   end_date_time?: Date;
   description: string;
@@ -65,18 +68,24 @@ export type Event = {
     zip: string;
     sublocation?: string;
   };
-  associated_ministry?: string;
-  external_organizer?: string;
-  cost?: string;
-  categories?: (typeof SanityEventCategories)[0]['value'][];
-  how_to_signup?: string;
-  additional_notes?: string;
+  coordinator: {
+    ministry?: string;
+    organization?: string;
+  };
+  event_access: {
+    registration_enabled: boolean;
+    registration_deadline?: Date;
+    signup_instructions?: string;
+    cost?: string;
+    link?: Link;
+  };
   help_needed?: string[];
+  additional_notes?: string;
   image: Image;
 };
 
 export type Ministry = {
-  _id?: string;
+  _id: string;
   name: string;
   slug: string;
   scripture: { verse: string; passage: string };
@@ -105,10 +114,7 @@ export interface PromoBannerDetails {
   header: string;
   title: string;
   description: string;
-  link?: {
-    label: string;
-    href: string;
-  };
+  link?: Link;
   image: Image;
   video?: string;
 }
@@ -227,6 +233,22 @@ export interface NextGenRosterSignup {
   }[];
 }
 
+export interface WeExperienceRegistration {
+  participants: FullContact[];
+  childcare_needed: YesNo;
+  attending_children?: {
+    first_name: string;
+    last_name: string;
+    age: string;
+  }[];
+  additional_notes?: string;
+  event_data: {
+    id: string;
+    name: string;
+    start_date_time: Date;
+  };
+}
+
 export interface GiftAssessmentReflectionQuestions {
   ministries_involved_in: string;
   change_in_ministry: string;
@@ -251,12 +273,13 @@ export interface GiftAssessmentDefinition {
 }
 
 export enum FORM_TYPES {
-  EVENT_RENTAL = 'eventRentalInquiries',
-  GIFT_ASSESSMENT = 'giftAssessments',
+  EVENT_RENTAL = 'eventRental',
+  GIFT_ASSESSMENT = 'giftAssessment',
   MINISTRY_CONNECTION = 'ministryConnection',
   NEXT_GEN_GUARDIAN_INQUIRY = 'nextGenGuardianInquiry',
-  PRAYER_REQUEST = 'prayerRequests',
+  PRAYER_REQUEST = 'prayerRequest',
   VISITOR_FEEDBACK = 'visitorFeedback',
+  WE_EXPERIENCE = 'weExperienceRegistration',
 }
 
 export interface YouTubeVideo {
@@ -415,6 +438,16 @@ export interface CustomerData {
   orders: Order[];
 }
 
+export const SanityLinkField = {
+  label: localizedFields,
+  type: true,
+  page: true,
+  url: true,
+  email: true,
+  phone: true,
+  new_tab: true,
+};
+
 export const SanityEventCategories = [
   { title: 'Worship Service', value: 'worship-service' },
   { title: 'Prayer Meeting', value: 'prayer-meeting' },
@@ -490,6 +523,7 @@ export const SanityTestimonialPersonType = [
 
 // TANSTACK QUERY + MUTATION KEYS
 export const GET_ALL_EVENTS = 'SANITY QUERY GET ALL EVENTS';
+export const GET_WE_EXPERIENCE_EVENT = 'SANITY QUERY GET WE EXPERIENCE EVENT';
 export const GET_ALL_LEADERS = 'SANITY QUERY GET ALL LEADERS';
 export const GET_ALL_RESOURCES = 'SANITY QUERY GET ALL RESOURCES';
 export const GET_ALL_MINISTRIES = 'SANITY QUERY GET ALL MINISTRIES';
@@ -498,8 +532,9 @@ export const EVENT_RENTAL_KEY = 'SANITY MUTATION CREATE EVENT RENTAL INQUIRY';
 export const GIFT_ASSESSMENT_KEY = 'SANITY MUTATION CREATE GIFT ASSESSMENT';
 export const MINISTRY_CONNECT_KEY = 'SANITY MUTATION CREATE MINISTRY CONNECTION';
 export const PRAYER_REQUEST_KEY = 'SANITY MUTATION CREATE PRAYER REQUEST';
-export const VISITOR_FEEDBACK_KEY = 'SANITY MUTATION CREATE CONTACT';
+export const VISITOR_FEEDBACK_KEY = 'SANITY MUTATION CREATE VISTOR FEEDBACK';
 export const NEXT_GEN_GUARDIAN_KEY = 'SANITY MUTATION CREATE NEXT GEN GUARDIAN INQUIRY';
+export const WE_EXPERIENCE_KEY = 'SANITY MUTATION CREATE WE EXPERIENCE REGISTRATION';
 export const GET_CART_KEY = 'SHOPIFY QUERY GET CART';
 export const GET_ADMIN_CUSTOMER_KEY = 'SHOPIFY QUERY GET ADMIN CUSTOMER';
 export const GET_STOREFRONT_COLLECTIONS_KEY = 'SHOPIFY QUERY GET ALL COLLECTIONS';

@@ -7,6 +7,7 @@ import { Badge } from 'flowbite-react';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 
+import Information from '@/components/icons/information';
 import { useDominantColor } from '@/data/client/use-dominant-color';
 import { formatTimeHmm } from '@/data/format-date';
 import { Event } from '@/data/types';
@@ -28,7 +29,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, scale = true }) => {
   const [addTag, setAddTag] = useState<{ label: string; color?: string } | null>(null);
 
   const { color } = useDominantColor(image.src, 'bottom');
-  const panelColor = darkenRgb(color, 0.4);
+  const panelColor = darkenRgb(color, 0.25);
 
   const eventDate = new Date(start_date_time);
 
@@ -57,6 +58,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, scale = true }) => {
         onClick={() => setOpen(true)}
         style={{ backgroundColor: panelColor }}
         className={cn(
+          'border border-light-gray dark:border-dark-charcoal',
           'group relative w-[300px] sm:w-[350px] flex flex-col overflow-hidden rounded-3xl text-left shadow-lg',
           'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary'
         )}
@@ -68,7 +70,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, scale = true }) => {
             src={image.src}
             placeholder="blur"
             blurDataURL="data:..."
-            alt={image.alt ?? 'Image of event'}
+            alt={image.alt ?? t('imageAlt', { name: event.name })}
             className={cn(
               'object-cover transition-transform duration-500 ease-out',
               scale &&
@@ -79,10 +81,12 @@ const EventCard: React.FC<EventCardProps> = ({ event, scale = true }) => {
           {pastEvent && <div className="absolute inset-0 z-10 bg-black/40" />}
 
           {addTag && (
-            <div className="absolute top-3 left-3 z-20">
+            <div className="absolute top-3 left-3 right-3 flex justify-between items-center z-20">
               <Badge color={addTag.color ?? 'yellow'} size="sm">
                 {addTag.label}
               </Badge>
+
+              <Information width={23} height={23} fill="#E6E6E6" />
             </div>
           )}
 
@@ -96,7 +100,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, scale = true }) => {
           />
 
           {/* TITLE — fades with the ombre since it needs the gradient's contrast to stay readable */}
-          <div className="absolute inset-x-0 bottom-0 z-20 px-lg pb-sm transition-opacity duration-300 ease-out group-hover:opacity-10 motion-reduce:transition-none">
+          <div className="absolute inset-x-0 bottom-0 z-20 px-lg pb-sm transition-opacity duration-300 ease-out group-hover:opacity-20 motion-reduce:transition-none">
             <h3 className="text-white font-bold leading-tight md:text-[24px] max-w-[85%]">
               {name}
             </h3>
