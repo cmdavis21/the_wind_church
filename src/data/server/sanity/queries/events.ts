@@ -1,6 +1,6 @@
 import { Locale } from '@/data/i18n/utils';
 import { cache } from 'react';
-import { Event, localizedFields, SanityLinkField } from '../../../types';
+import { Event, EventCategoryType, localizedFields, SanityLinkField } from '../../../types';
 import { getLinkHref, getLocalizedValue } from '../utils';
 import { SortOrder } from '../zeus';
 import { SanityQuery } from '../zeus-chain';
@@ -124,7 +124,7 @@ export const getAllEvents = cache(async (locale: Locale): Promise<Event[]> => {
       name: getLocalizedValue(event.name, locale) ?? '',
       start_date_time: event.start_date_time as Date,
       end_date_time: event.end_date_time ? (event?.end_date_time as Date) : undefined,
-      categories: (event.categories as string[]) ?? undefined,
+      categories: (event.categories as EventCategoryType[]) ?? undefined,
       description: getLocalizedValue(event.description, locale) ?? '',
       location: {
         name: event.location?.name ?? '',
@@ -183,7 +183,7 @@ export const getMinistryEvents = cache(async (locale: Locale, _id?: string): Pro
       name: getLocalizedValue(event.name, locale) ?? '',
       start_date_time: event.start_date_time as Date,
       end_date_time: event.end_date_time ? (event?.end_date_time as Date) : undefined,
-      categories: (event.categories as string[]) ?? undefined,
+      categories: (event.categories as EventCategoryType[]) ?? undefined,
       description: getLocalizedValue(event.description, locale) ?? '',
       location: {
         name: event.location?.name ?? '',
@@ -244,7 +244,7 @@ export const getUpcomingWeExperience = cache(async (locale: Locale): Promise<Eve
     name: getLocalizedValue(found.name, locale) ?? '',
     start_date_time: found.start_date_time as Date,
     end_date_time: found.end_date_time ? (found.end_date_time as Date) : undefined,
-    categories: (found.categories as string[]) ?? undefined,
+    categories: (found.categories as EventCategoryType[]) ?? undefined,
     description: getLocalizedValue(found.description, locale) ?? '',
     location: {
       name: found.location?.name ?? '',

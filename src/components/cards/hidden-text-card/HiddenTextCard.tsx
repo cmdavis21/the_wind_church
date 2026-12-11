@@ -43,8 +43,8 @@ const HiddenTextCard: React.FC<HiddenTextCardProps> = ({ image, title, descripti
           'transition-opacity duration-300 absolute top-0 left-0 w-full h-full rounded-lg flex flex-col items-center justify-center p-md'
         )}
       >
-        <h2 className="text-white text-center">{title}</h2>
-        <div className="pt-lg lg:pt-xl">
+        <h3 className="text-white text-center">{title}</h3>
+        <div className="pt-lg">
           <SquarePlus className="fill-white size-10" />
         </div>
       </div>

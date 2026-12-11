@@ -400,6 +400,7 @@
         "description": "Establecer una visión, desarrollar líderes y construir ministerios que sirvan tanto a la iglesia como a la comunidad circundante."
       }
     ],
+    "download": "Lee más sobre el Pastor Singletary",
     "beyond": {
       "title": "Más allá del ministerio",
       "subtitle": "El pastor Alaric considera que algunas de las mejores conversaciones ocurren fuera de los muros de la iglesia, especialmente alrededor de una buena comida.",
@@ -1573,7 +1574,7 @@
       "title": "Nota:",
       "description": "Este cuestionario es un punto de partida para descubrir los dones espirituales que Dios te ha dado. Sin embargo, no consideres los resultados como definitivos o finales. Algunos dones que posees pueden no mostrarse con fuerza aquí. Usa esta herramienta como fuente de orientación, pero deja que tu discernimiento y la guía de Dios moldeen tu comprensión de tus dones."
     },
-    "optional": "Opcional: Descargar evaluación en PDF en blanco",
+    "optional": "Opcional: Descargar evaluación en blanco",
     "form": {
       "header": {
         "title": "Preguntas",
@@ -2147,8 +2148,13 @@
       "announcements": "Anuncios"
     },
     "date": "Actualizado el {date}",
-    "download": "Descargar",
-    "visit": "Visitar enlace"
+    "actions": {
+      "file": "Descargar",
+      "url": "Visitar Página",
+      "email": "Enviar Correo",
+      "phone": "Llamar",
+      "address": "Ver Mapa"
+    }
   },
   "NewHere": {
     "metadata": {

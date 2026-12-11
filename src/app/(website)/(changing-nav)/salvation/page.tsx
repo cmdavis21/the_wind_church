@@ -128,7 +128,7 @@ const Salvation = async () => {
         <SectionHeader title={t('how.title')} />
         <h4>{t('how.descriptions.0')}</h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-lg">
-          {questions.map((item, index) => (
+          {questions.map((item) => (
             <HiddenTextCard
               key={`salvation-question-${item.question}`}
               image={item.image}
@@ -206,7 +206,7 @@ const Salvation = async () => {
       </div>
 
       {/* BIBLE RESOURCES */}
-      {bibleResources && bibleResources.length > 0 && (
+      {bibleResources.length > 0 && (
         <div className="flex flex-col gap-xl md:gap-xxl py-4xl sm:py-6xl px-padding max-width-center">
           <SectionHeader title={t('resources.title')} subtitle={t('resources.subtitle')} />
           <div className="flex flex-wrap gap-xl">

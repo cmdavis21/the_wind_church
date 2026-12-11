@@ -88,7 +88,7 @@ export const EventSchema = {
         defineField({
           name: 'category',
           type: 'string',
-          options: { list: SanityEventCategories },
+          options: { list: [...SanityEventCategories] },
         }),
       ],
     }),
@@ -115,6 +115,7 @@ export const EventSchema = {
       name: 'location',
       type: 'location',
       title: 'Location',
+      validation: (Rule) => Rule.required().error('Where is the event happening?'),
     }),
     defineField({
       name: 'ministry',

@@ -1,10 +1,8 @@
 import HiddenTextCard from '@/components/cards/hidden-text-card/HiddenTextCard';
-import ImageWithTitleDescriptionCard from '@/components/cards/image-with-title-description-card/ImageWithTitleDescriptionCard';
+import { MultiInfoCard } from '@/components/cards/multi-info-card/MultiInfoCard';
+import SimpleCarousel from '@/components/carousels/simple-carousel/SimpleCarousel';
 import WeExperienceRegisterForm from '@/components/forms/we-experience-register-form/WeExperienceRegisterForm';
-import Baby from '@/components/icons/baby';
 import CenterTextSection from '@/components/sections/center-text-section/CenterTextSection';
-import MediaBackgroundAndContent from '@/components/sections/media-background-and-content/MediaBackgroundAndContent';
-import PassageQuote from '@/components/sections/passage-quote/PassageQuote';
 import SectionHeader from '@/components/sections/section-header/SectionHeader';
 import Timeline, { TimelineProps } from '@/components/sections/timeline/Timeline';
 import { Locale } from '@/data/i18n/utils';
@@ -94,105 +92,68 @@ const WePathwayPage = async () => {
     {
       image: {
         src: '/images/salvation/forest.webp',
-        alt: t('how.questions.0.alt'),
+        alt: t('process.items.0.alt'),
       },
-      title: t('questions.items.0.title'),
-      description: t('questions.items.0.description'),
+      title: t('process.items.0.title'),
+      description: t('process.items.0.description'),
     },
     {
       image: {
         src: '/images/salvation/forest.webp',
-        alt: t('how.questions.1.alt'),
+        alt: t('process.items.1.alt'),
       },
-      title: t('questions.items.1.title'),
-      description: t('questions.items.1.description'),
+      title: t('process.items.1.title'),
+      description: t('process.items.1.description'),
     },
     {
       image: {
         src: '/images/salvation/forest.webp',
-        alt: t('how.questions.2.alt'),
+        alt: t('process.items.2.alt'),
       },
-      title: t('questions.items.2.title'),
-      description: t('questions.items.2.description'),
+      title: t('process.items.2.title'),
+      description: t('process.items.2.description'),
     },
     {
       image: {
         src: '/images/salvation/forest.webp',
-        alt: t('how.questions.3.alt'),
+        alt: t('process.items.3.alt'),
       },
-      title: t('questions.items.3.title'),
-      description: t('questions.items.3.description'),
+      title: t('process.items.3.title'),
+      description: t('process.items.3.description'),
     },
+  ];
+
+  const aftermath = [
+    { label: t('aftermath.items.0.title'), descriptions: [t('aftermath.items.0.description')] },
+    { label: t('aftermath.items.1.title'), descriptions: [t('aftermath.items.1.description')] },
+    { label: t('aftermath.items.2.title'), descriptions: [t('aftermath.items.2.description')] },
   ];
 
   return (
     <div>
-      {/* Decorative Border */}
+      {/* DECORATIVE BORDER */}
       <div className="absolute top-0 left-0 bottom-0 w-[5px] md:w-3 min-h-full bg-brand-primary" />
 
-      {/* Content */}
       <div className="px-padding flex flex-col gap-3xl sm:gap-4xl max-width-center">
-        {/* Header */}
+        {/* HEADER */}
         <div className="text-center space-y-lg">
           <h1 className={`font-display md:text-[75px] leading-snug`}>{t('title')}</h1>
-          <h2>{t('subtitle')}</h2>
-          <h4 className="pt-md">
-            {t.rich('description', {
-              bold: (chunks) => <span className="font-semibold">{chunks}</span>,
-            })}
-          </h4>
+          <h3>{t('subtitle')}</h3>
         </div>
 
-        <PassageQuote passage={t('quote.saying')} verse={t('quote.author')} />
-
-        <div className="flex flex-col gap-xl md:gap-xxl px-padding max-width-center">
-          <div className="flex flex-wrap justify-center gap-xxl">
-            <ImageWithTitleDescriptionCard
-              src="/images/next-gen/kids-learning.webp"
-              alt={t('growth.alt')}
-              title={t('growth.title')}
-              description={t('growth.description')}
-            />
-            <ImageWithTitleDescriptionCard
-              src="/images/next-gen/kids-hugging.webp"
-              alt={t('principles.items.1.alt')}
-              title={t('principles.items.1.title')}
-              description={t('principles.items.1.subtitle')}
-            />
-            <ImageWithTitleDescriptionCard
-              src="/images/next-gen/kids-drawing.webp"
-              alt={t('principles.items.2.alt')}
-              title={t('principles.items.2.title')}
-              description={t('principles.items.2.subtitle')}
-            />
-          </div>
+        {/* GROWTH */}
+        <div className="flex flex-col gap-lg">
+          <SectionHeader title={t('growth.title')} />
+          <h4 className="pt-md">{t('growth.description')}</h4>
+          <h5 className="font-semibold">{t('growth.quote')}</h5>
         </div>
-
-        <MediaBackgroundAndContent
-          rounded
-          background={{
-            src: '/images/about/pastor-and-congregation.webp',
-            alt: t('cta.alt'),
-          }}
-          content={
-            <>
-              <div className="flex flex-col">
-                <Baby className="size-[60px] fill-white" />
-                <h3 className="pt-sm">{t('growth.title')}</h3>
-                <h3>{t('growth.description')}</h3>
-              </div>
-            </>
-          }
-        />
 
         {/* STAGES */}
-        <div className="max-width-center pt-3xl sm:pt-4xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4xl">
-            <div className="flex flex-col gap-xxl ">
-              <SectionHeader title={t('stages.title')} subtitle={t('stages.subtitle')} />
-              <Timeline items={steps} />
-            </div>
+        <div className="flex flex-col gap-xxl">
+          <CenterTextSection title={t('stages.title')} description={t('stages.subtitle')} />
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4xl">
+            <Timeline items={steps} />
             <Image
               alt=""
               src="/images/give/garage.webp"
@@ -204,27 +165,47 @@ const WePathwayPage = async () => {
         </div>
 
         {/* WHAT HAPPENS */}
-        <div className="flex flex-col gap-xxl max-width-center pt-3xl sm:pt-4xl">
-          <CenterTextSection title={t('questions.title')} description={t('questions.subtitle')} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 place-items-center gap-lg">
+        <div className="flex flex-col gap-xxl">
+          <SectionHeader title={t('process.title')} subtitle={t('process.subtitle')} />
+
+          {/* Tablet/Desktop */}
+          <div className="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 justify-center gap-lg lg:gap-xl">
             {questions.map((item) => (
-              <HiddenTextCard
-                key={`order-of-events-question-${item.title}`}
-                image={item.image}
-                title={item.title}
-                description={item.description}
+              <HiddenTextCard key={`desktop-${item.title}`} {...item} />
+            ))}
+          </div>
+
+          {/* Mobile */}
+          <SimpleCarousel
+            className="sm:hidden"
+            slides={questions.map((item) => (
+              <HiddenTextCard key={`desktop-${item.title}`} {...item} />
+            ))}
+          />
+        </div>
+
+        {/* FORM */}
+        <WeExperienceRegisterForm />
+
+        {/* AFTER STEPS */}
+        <div className="flex flex-col gap-xxl">
+          <CenterTextSection title={t('aftermath.title')} description={t('aftermath.subtitle')} />
+          <div
+            className="grid gap-xl"
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}
+          >
+            {aftermath.map((item) => (
+              <MultiInfoCard
+                key={`aftermath-${item.label}`}
+                label={item.label}
+                content={{ type: 'list', data: item.descriptions }}
               />
             ))}
           </div>
         </div>
-
-        {/* FORM */}
-        <div className="pt-3xl sm:pt-4xl">
-          <WeExperienceRegisterForm />
-        </div>
       </div>
 
-      {/* Decorative Border */}
+      {/* DECORATIVE BORDER */}
       <div className="absolute top-0 right-0 bottom-0 w-[5px] md:w-3 min-h-full bg-brand-primary" />
     </div>
   );

@@ -2,8 +2,8 @@ import Accordion from '@/components/accordion/Accordion';
 import ErrorAlert from '@/components/alerts/error-alert/ErrorAlert';
 import PageScrollUpButton from '@/components/buttons/page-scroll-up-button/PageScrollUpButton';
 import EventCard from '@/components/cards/event-card/EventCard';
+import FeatureCard from '@/components/cards/feature-card/FeatureCard';
 import ImageCard from '@/components/cards/image-card/ImageCard';
-import ImageWithTitleDescriptionCard from '@/components/cards/image-with-title-description-card/ImageWithTitleDescriptionCard';
 import LeaderCard from '@/components/cards/leader-card/LeaderCard';
 import ResourceCard from '@/components/cards/resource-card/ResourceCard';
 import SimpleCarousel from '@/components/carousels/simple-carousel/SimpleCarousel';
@@ -87,23 +87,20 @@ const NextGen = async () => {
         <CenterTextSection title={t('principles.title')} description={t('principles.subtitle')} />
 
         <div className="flex flex-wrap justify-center gap-xxl">
-          <ImageWithTitleDescriptionCard
-            src="/images/next-gen/kids-learning.webp"
-            alt={t('principles.items.0.alt')}
+          <FeatureCard
             title={t('principles.items.0.title')}
             description={t('principles.items.0.subtitle')}
+            image={{ src: '/images/next-gen/kids-learning.webp', alt: t('principles.items.0.alt') }}
           />
-          <ImageWithTitleDescriptionCard
-            src="/images/next-gen/kids-hugging.webp"
-            alt={t('principles.items.1.alt')}
+          <FeatureCard
             title={t('principles.items.1.title')}
             description={t('principles.items.1.subtitle')}
+            image={{ src: '/images/next-gen/kids-hugging.webp', alt: t('principles.items.1.alt') }}
           />
-          <ImageWithTitleDescriptionCard
-            src="/images/next-gen/kids-drawing.webp"
-            alt={t('principles.items.2.alt')}
+          <FeatureCard
             title={t('principles.items.2.title')}
             description={t('principles.items.2.subtitle')}
+            image={{ src: '/images/next-gen/kids-drawing.webp', alt: t('principles.items.2.alt') }}
           />
         </div>
       </div>
@@ -195,7 +192,7 @@ const NextGen = async () => {
       )}
 
       {/* RESOURCES */}
-      {ministry.resources && ministry.resources.length > 0 && (
+      {ministry.resources.length > 0 && (
         <div className="flex flex-col gap-xl md:gap-xxl px-padding max-width-center">
           {events.length > 0 && gallery.urls.length > 0 ? (
             <CenterTextSection title={t('resources.title')} description={t('resources.subtitle')} />

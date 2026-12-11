@@ -383,6 +383,7 @@
         "description": "Casting vision, developing leaders, and building ministries that serve both the church and the surrounding community."
       }
     ],
+    "download": "Read more on Pastor singletary",
     "beyond": {
       "title": "Beyond Ministry",
       "subtitle": "Pastor Alaric believes some of the best conversations happen outside church walls—especially around a good meal.",
@@ -1558,7 +1559,7 @@
       "title": "Note:",
       "description": "This questionnaire is a starting point for discovering the spiritual gifts God has given you. However, do not consider the results to be definitive or final. Some gifts you possess may not show strongly here. Use this tool as a source of insight, but let your discernment and God's guidance shape your understanding of your gifts."
     },
-    "optional": "Optional: Download Blank PDF Assessment",
+    "optional": "Optional: Download Blank Assessment",
     "form": {
       "header": {
         "title": "Questions",
@@ -2146,8 +2147,13 @@
       "announcements": "Announcements"
     },
     "date": "Updated {date}",
-    "download": "Download",
-    "visit": "Visit Link"
+    "actions": {
+      "file": "Download",
+      "url": "Visit Page",
+      "email": "Send Email",
+      "phone": "Call",
+      "address": "View Map"
+    }
   },
   "NewHere": {
     "metadata": {
@@ -2243,24 +2249,20 @@
   },
   "WePathway": {
     "metadata": {
-      "title": "You Belong Here!",
-      "description": "Visiting a new church can feel overwhelming, but at The Wind Church, we want you to feel welcomed, seen, and connected from the moment you arrive."
+      "title": "The WE Pathway",
+      "subtitle": "A discipleship journey designed to help you belong, grow, serve, and lead."
     },
     "title": "The WE Pathway",
     "subtitle": "A discipleship journey designed to help you belong, grow, serve, and lead.",
-    "description": "At The Wind Church, we believe spiritual <bold>growth happens intentionally</bold>. The WE Pathway provides clear next steps for every person, whether you're exploring faith for the first time or preparing to lead and serve others.",
-    "visit": "Plan Your Visit",
-    "quote": {
-      "saying": "We don't move people through a program. We walk with people toward belonging.",
-      "author": "Dr. Singletary, Senior Pastor"
-    },
+    "description": "At The Wind Church, we believe spiritual growth happens intentionally. The WE Pathway provides clear next steps to help every person connect, grow in faith, discover purpose, and make a lasting impact.",
     "growth": {
-      "title": "Growth Doesn't Happen Alone",
-      "description": "The WE Pathway exists to help people build meaningful relationships, grow in their understanding of God's Word, discover their gifts, and find opportunities to serve. Every stage is designed to create connection, clarity, and purpose as you follow Jesus."
+      "title": "Why the WE Pathway Exists",
+      "description": "The WE Pathway helps people build meaningful relationships, grow in God's Word, discover their gifts, and find opportunities to serve. Each stage is designed to create connection, clarity, and purpose as you follow Jesus.",
+      "quote": "\"We don't move people through a program. We walk with people toward belonging.\" — Dr. Singletary, Senior Pastor"
     },
     "stages": {
       "title": "Your Journey",
-      "subtitle": "Lorem Ipsum",
+      "subtitle": "Every journey begins with a first step. The WE Pathway helps you move from connection to spiritual maturity, service, and leadership.",
       "items": [
         {
           "header": "Welcome",
@@ -2299,25 +2301,25 @@
         }
       ]
     },
-    "questions": {
+    "process": {
       "title": "Your First Step: The WE Experience",
-      "subtitle": "A welcoming environment focused on connection, discovery, and belonging.",
+      "subtitle": "The WE Experience is the gateway into the WE Pathway, helping you learn who we are, what we believe, and where you fit in the family.",
       "items": [
         {
-          "title": "Is it safe to be here?",
-          "description": "Guests share their story and begin building meaningful connections."
+          "title": "Your Story",
+          "description": "Is it safe to be here? Guests share their story and begin building meaningful connections."
         },
         {
-          "title": "Who are these people?",
-          "description": "Learn about the mission, values, and culture of The Wind Church."
+          "title": "Our Story",
+          "description": "Who are these people? Learn about the mission, values, and culture of The Wind Church."
         },
         {
-          "title": "What do they believe?",
-          "description": "Explore our Foursquare heritage and biblical foundations."
+          "title": "Our Roots",
+          "description": "What do they believe? Explore our Foursquare heritage and biblical foundations."
         },
         {
-          "title": "Where do I fit next?",
-          "description": "Discover your next steps, ministry opportunities, and support system."
+          "title": "Your Place",
+          "description": "Where do I fit next? Discover your next steps, ministry opportunities, and support system."
         }
       ]
     },
@@ -2363,8 +2365,30 @@
       },
       "notes": {
         "label": "Additional Notes",
-        "placeholder": "Enter additional information you would like us to know. For example: My child has allergies or I will need wheelchair access."
+        "placeholder": "Enter information you would like us to know. For example: My child has a peanut allergen or I will need wheelchair access."
       }
+    },
+    "aftermath": {
+      "title": "You're Not Walking Alone",
+      "subtitle": "Every participant is connected with a Personal Trainer who provides encouragement, guidance, and support throughout the journey.",
+      "items": [
+        {
+          "title": "Encouragement",
+          "description": "Receive support and encouragement as you take meaningful steps in your faith journey."
+        },
+        {
+          "title": "Guidance",
+          "description": "Get answers to questions and practical direction for your next steps at The Wind Church."
+        },
+        {
+          "title": "Connection",
+          "description": "Build relationships with leaders and others who are committed to helping you grow."
+        }
+      ]
+    },
+    "questions": {
+      "title": "Questions?",
+      "subtitle": "Whether you're exploring faith, looking for community, or considering the WE Experience, we'd love to connect with you."
     }
   }
 }

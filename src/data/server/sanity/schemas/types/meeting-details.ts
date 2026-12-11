@@ -11,7 +11,7 @@ export const MeetingDetailsSchema = defineType({
       name: 'day',
       title: 'Day',
       type: 'string',
-      options: { list: SanityDaysOfTheWeekTypes },
+      options: { list: [...SanityDaysOfTheWeekTypes] },
     }),
     defineField({
       name: 'time',
@@ -27,7 +27,7 @@ export const MeetingDetailsSchema = defineType({
       name: 'attendance_type',
       title: 'Attendance Type',
       type: 'string',
-      options: { list: SanityAttendanceTypes },
+      options: { list: [...SanityAttendanceTypes] },
     }),
   ],
 });

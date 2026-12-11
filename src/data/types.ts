@@ -15,6 +15,22 @@ export type Image = {
   alt: string;
 };
 
+export type Location = {
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  sublocation?: string;
+};
+
+export type File = {
+  name: string;
+  size: string;
+  mimeType: string;
+  url: string;
+};
+
 type Link = { label: string; href: string; new_tab?: boolean };
 
 export type Leader = {
@@ -22,7 +38,7 @@ export type Leader = {
   first_name: string;
   last_name: string;
   position: string;
-  category: (typeof SanityLeaderCategories)[0]['value'];
+  category: LeaderCategoryType;
   description: string;
   image: string;
   video?: string;
@@ -45,7 +61,7 @@ export type DeepDive = {
   meeting_details: {
     day: string;
     time: string;
-    attendance_type: (typeof SanityAttendanceTypes)[0]['value'];
+    attendance_type: AttendanceType;
   }[];
   start_date: Date;
   end_date: Date;
@@ -56,18 +72,11 @@ export type DeepDive = {
 export type Event = {
   _id: string;
   name: string;
-  categories?: (typeof SanityEventCategories)[0]['value'][];
+  categories?: EventCategoryType[];
   start_date_time: Date;
   end_date_time?: Date;
   description: string;
-  location: {
-    name: string;
-    address: string;
-    city: string;
-    state: string;
-    zip: string;
-    sublocation?: string;
-  };
+  location: Location;
   coordinator: {
     ministry?: string;
     organization?: string;
@@ -107,7 +116,7 @@ export type Ministry = {
     video: Leader['video'];
   };
   image: Image;
-  resources?: ResourceItem[];
+  resources: ResourceItem[];
 };
 
 export interface PromoBannerDetails {
@@ -129,13 +138,17 @@ export interface Testimonial {
 }
 
 export interface ResourceItem {
+  type: ResourceType;
   title: string;
-  type: (typeof SanityResourceTypes)[0];
   description?: string;
-  file?: string;
-  file_size?: string;
-  url?: string;
   updated_at: Date;
+  href: string;
+  metadata?: {
+    fileType?: string;
+    fileSize?: string;
+    filename?: string;
+  };
+  new_tab?: boolean;
 }
 
 export interface NavbarItem {
@@ -472,21 +485,34 @@ export const SanityEventCategories = [
   { title: 'Friends and Family Gathering', value: 'friends-family-gathering' },
   { title: 'Potluck / Shared Meals', value: 'potluck' },
   { title: 'Game Night / Movie Night', value: 'game-movie-night' },
-];
+] as const;
+
+export type EventCategoryType = (typeof SanityEventCategories)[number]['value'];
 
 export const SanityLeaderCategories = [
   { title: 'Pastoral Team', value: 'pastors' },
-  { title: 'Church Council', value: 'council' },
-  { title: 'Church Staff', value: 'staff' },
-  { title: 'Elders', value: 'elders' },
-  { title: 'Deacons and Deaconesses', value: 'deacons' },
   { title: 'Ministry Leaders', value: 'ministry-leaders' },
+  { title: 'Council', value: 'council' },
+  { title: 'Staff', value: 'staff' },
+  { title: 'Ushers', value: 'ushers' },
+  { title: 'Elders', value: 'elders' },
+  { title: 'Deacons', value: 'deacons' },
+  { title: 'Praise Team', value: 'worship' },
+  { title: 'Media', value: 'media' },
   { title: 'Guest Connect', value: 'guest-connect' },
-  { title: 'Outreach & Evangelism', value: 'outreach' },
-  { title: 'Production & Media', value: 'media' },
-];
+] as const;
 
-export const SanityResourceTypes = ['File', 'Link', 'Video'];
+export type LeaderCategoryType = (typeof SanityLeaderCategories)[number]['value'];
+
+export const SanityResourceTypes = [
+  { title: 'File', value: 'file' },
+  { title: 'URL', value: 'url' },
+  { title: 'Email', value: 'email' },
+  { title: 'Phone', value: 'phone' },
+  { title: 'Address', value: 'address' },
+] as const;
+
+export type ResourceType = (typeof SanityResourceTypes)[number]['value'];
 
 export const SanityDaysOfTheWeekTypes = [
   { title: 'Sunday', value: 'sunday' },
@@ -496,13 +522,15 @@ export const SanityDaysOfTheWeekTypes = [
   { title: 'Thursday', value: 'thursday' },
   { title: 'Friday', value: 'friday' },
   { title: 'Saturday', value: 'saturday' },
-];
+] as const;
 
 export const SanityAttendanceTypes = [
   { title: 'In-Person and Online', value: 'hybrid' },
   { title: 'In-Person', value: 'in-person' },
   { title: 'Online', value: 'online' },
-];
+] as const;
+
+export type AttendanceType = (typeof SanityAttendanceTypes)[number]['value'];
 
 export const SanityResourceCategories = [
   { title: 'Getting Started', value: 'getting-started' },
@@ -512,14 +540,14 @@ export const SanityResourceCategories = [
   { title: 'Ministry Resources', value: 'ministry-resources' },
   { title: 'Next Gen Resources', value: 'next-gen-resources' },
   { title: 'Church Updates', value: 'church-updates' },
-];
+] as const;
 
 export const SanityTestimonialPersonType = [
   { title: 'Leader', value: 'leader' },
   { title: 'Staff', value: 'staff' },
   { title: 'Member', value: 'member' },
   { title: 'Visitor', value: 'visitor' },
-];
+] as const;
 
 // TANSTACK QUERY + MUTATION KEYS
 export const GET_ALL_EVENTS = 'SANITY QUERY GET ALL EVENTS';

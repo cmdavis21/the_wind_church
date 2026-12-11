@@ -211,6 +211,7 @@ const FoursquareClient = () => {
       />
 
       <div ref={anchorRef} />
+
       <Tabs variant="default" ref={tabsRef} onActiveTabChange={(tab) => setActive(tab)}>
         <TabItem title={titles[0]} icon={Location}>
           <div className="flex flex-col gap-xl p-lg">

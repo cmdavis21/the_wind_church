@@ -17,7 +17,7 @@ export const TestimonialSchema = {
       title: 'Position',
       type: 'string',
       description: 'Select a position this person belongs to.',
-      options: { list: SanityTestimonialPersonType },
+      options: { list: [...SanityTestimonialPersonType] },
       validation: (rule) => rule.required().error('You must select a position.'),
     }),
     defineField({

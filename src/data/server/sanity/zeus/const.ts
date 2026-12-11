@@ -927,8 +927,10 @@ export const AllTypesProps: Record<string,any> = {
 		description:"LocalizedTextFilter",
 		category:"StringFilter",
 		file:"FileFilter",
-		file_size:"LocalizedStringFilter",
 		url:"StringFilter",
+		email:"StringFilter",
+		phone:"StringFilter",
+		address:"LocationFilter",
 		is_active:"BooleanFilter"
 	},
 	ResourceSorting:{
@@ -943,8 +945,10 @@ export const AllTypesProps: Record<string,any> = {
 		description:"LocalizedTextSorting",
 		category:"SortOrder",
 		file:"FileSorting",
-		file_size:"LocalizedStringSorting",
 		url:"SortOrder",
+		email:"SortOrder",
+		phone:"SortOrder",
+		address:"LocationSorting",
 		is_active:"SortOrder"
 	},
 	DocumentFilter:{
@@ -1412,8 +1416,10 @@ export const ReturnTypes: Record<string,any> = {
 		description:"LocalizedText",
 		category:"String",
 		file:"File",
-		file_size:"LocalizedString",
 		url:"String",
+		email:"String",
+		phone:"String",
+		address:"Location",
 		is_active:"Boolean"
 	},
 	Link:{

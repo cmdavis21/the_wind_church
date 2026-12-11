@@ -1,5 +1,5 @@
 import { Locale } from '@/data/i18n/utils';
-import { DeepDive, localizedFields, localizedFieldsRaw } from '@/data/types';
+import { AttendanceType, DeepDive, localizedFields, localizedFieldsRaw } from '@/data/types';
 import { cache } from 'react';
 import { getLocalizedPortableText, getLocalizedValue, portableTextToString } from '../utils';
 import { SanityQuery } from '../zeus-chain';
@@ -132,7 +132,7 @@ export const getAllDeepDives = cache(async (locale: Locale): Promise<DeepDive[]>
         deepDive.meeting_details?.map((detail) => ({
           day: detail.day ?? '',
           time: detail.time ?? '',
-          attendance_type: detail.attendance_type ?? '',
+          attendance_type: detail.attendance_type as AttendanceType,
         })) ?? [],
       start_date: (deepDive.start_date as Date) ?? new Date(),
       end_date: (deepDive.end_date as Date) ?? new Date(),
@@ -180,7 +180,7 @@ export const getDeepDiveBySlug = cache(
         deepDive.meeting_details?.map((detail) => ({
           day: detail.day ?? '',
           time: detail.time ?? '',
-          attendance_type: detail.attendance_type ?? '',
+          attendance_type: detail.attendance_type as AttendanceType,
         })) ?? [],
       start_date: (deepDive.start_date as Date) ?? new Date(),
       end_date: (deepDive.end_date as Date) ?? new Date(),

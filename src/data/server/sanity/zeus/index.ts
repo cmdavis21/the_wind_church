@@ -1680,15 +1680,14 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	_rev?:boolean | `@${string}`,
 	_key?:boolean | `@${string}`,
 	title?:ValueTypes["LocalizedString"],
-	/** Choose what kind of resource this is. “File” is for downloadable documents. “Link” is for websites or videos. */
 	type?:boolean | `@${string}`,
 	description?:ValueTypes["LocalizedText"],
-	/** Choose the group this resource belongs to. */
 	category?:boolean | `@${string}`,
 	file?:ValueTypes["File"],
-	file_size?:ValueTypes["LocalizedString"],
-	/** Paste a link to an external resource such as a YouTube video, website, or online document. */
 	url?:boolean | `@${string}`,
+	email?:boolean | `@${string}`,
+	phone?:boolean | `@${string}`,
+	address?:ValueTypes["Location"],
 	/** Toggle to hide the resource from the website without deleting it. */
 	is_active?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`,
@@ -2655,8 +2654,10 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	description?: ValueTypes["LocalizedTextFilter"] | undefined | null | Variable<any, string>,
 	category?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
 	file?: ValueTypes["FileFilter"] | undefined | null | Variable<any, string>,
-	file_size?: ValueTypes["LocalizedStringFilter"] | undefined | null | Variable<any, string>,
 	url?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	email?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	phone?: ValueTypes["StringFilter"] | undefined | null | Variable<any, string>,
+	address?: ValueTypes["LocationFilter"] | undefined | null | Variable<any, string>,
 	is_active?: ValueTypes["BooleanFilter"] | undefined | null | Variable<any, string>
 };
 	["ResourceSorting"]: {
@@ -2671,8 +2672,10 @@ allDocument?: [{	where?: ValueTypes["DocumentFilter"] | undefined | null | Varia
 	description?: ValueTypes["LocalizedTextSorting"] | undefined | null | Variable<any, string>,
 	category?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
 	file?: ValueTypes["FileSorting"] | undefined | null | Variable<any, string>,
-	file_size?: ValueTypes["LocalizedStringSorting"] | undefined | null | Variable<any, string>,
 	url?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	email?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	phone?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>,
+	address?: ValueTypes["LocationSorting"] | undefined | null | Variable<any, string>,
 	is_active?: ValueTypes["SortOrder"] | undefined | null | Variable<any, string>
 };
 	["DocumentFilter"]: {
@@ -3342,15 +3345,14 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	_rev?:boolean | `@${string}`,
 	_key?:boolean | `@${string}`,
 	title?:ResolverInputTypes["LocalizedString"],
-	/** Choose what kind of resource this is. “File” is for downloadable documents. “Link” is for websites or videos. */
 	type?:boolean | `@${string}`,
 	description?:ResolverInputTypes["LocalizedText"],
-	/** Choose the group this resource belongs to. */
 	category?:boolean | `@${string}`,
 	file?:ResolverInputTypes["File"],
-	file_size?:ResolverInputTypes["LocalizedString"],
-	/** Paste a link to an external resource such as a YouTube video, website, or online document. */
 	url?:boolean | `@${string}`,
+	email?:boolean | `@${string}`,
+	phone?:boolean | `@${string}`,
+	address?:ResolverInputTypes["Location"],
 	/** Toggle to hide the resource from the website without deleting it. */
 	is_active?:boolean | `@${string}`,
 		__typename?: boolean | `@${string}`
@@ -4311,8 +4313,10 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	description?: ResolverInputTypes["LocalizedTextFilter"] | undefined | null,
 	category?: ResolverInputTypes["StringFilter"] | undefined | null,
 	file?: ResolverInputTypes["FileFilter"] | undefined | null,
-	file_size?: ResolverInputTypes["LocalizedStringFilter"] | undefined | null,
 	url?: ResolverInputTypes["StringFilter"] | undefined | null,
+	email?: ResolverInputTypes["StringFilter"] | undefined | null,
+	phone?: ResolverInputTypes["StringFilter"] | undefined | null,
+	address?: ResolverInputTypes["LocationFilter"] | undefined | null,
 	is_active?: ResolverInputTypes["BooleanFilter"] | undefined | null
 };
 	["ResourceSorting"]: {
@@ -4327,8 +4331,10 @@ allDocument?: [{	where?: ResolverInputTypes["DocumentFilter"] | undefined | null
 	description?: ResolverInputTypes["LocalizedTextSorting"] | undefined | null,
 	category?: ResolverInputTypes["SortOrder"] | undefined | null,
 	file?: ResolverInputTypes["FileSorting"] | undefined | null,
-	file_size?: ResolverInputTypes["LocalizedStringSorting"] | undefined | null,
 	url?: ResolverInputTypes["SortOrder"] | undefined | null,
+	email?: ResolverInputTypes["SortOrder"] | undefined | null,
+	phone?: ResolverInputTypes["SortOrder"] | undefined | null,
+	address?: ResolverInputTypes["LocationSorting"] | undefined | null,
 	is_active?: ResolverInputTypes["SortOrder"] | undefined | null
 };
 	["DocumentFilter"]: {
@@ -4880,15 +4886,14 @@ export type ModelTypes = {
 	_rev?: string | undefined | null,
 	_key?: string | undefined | null,
 	title?: ModelTypes["LocalizedString"] | undefined | null,
-	/** Choose what kind of resource this is. “File” is for downloadable documents. “Link” is for websites or videos. */
 	type?: string | undefined | null,
 	description?: ModelTypes["LocalizedText"] | undefined | null,
-	/** Choose the group this resource belongs to. */
 	category?: string | undefined | null,
 	file?: ModelTypes["File"] | undefined | null,
-	file_size?: ModelTypes["LocalizedString"] | undefined | null,
-	/** Paste a link to an external resource such as a YouTube video, website, or online document. */
 	url?: string | undefined | null,
+	email?: string | undefined | null,
+	phone?: string | undefined | null,
+	address?: ModelTypes["Location"] | undefined | null,
 	/** Toggle to hide the resource from the website without deleting it. */
 	is_active?: boolean | undefined | null
 };
@@ -5843,8 +5848,10 @@ export type ModelTypes = {
 	description?: ModelTypes["LocalizedTextFilter"] | undefined | null,
 	category?: ModelTypes["StringFilter"] | undefined | null,
 	file?: ModelTypes["FileFilter"] | undefined | null,
-	file_size?: ModelTypes["LocalizedStringFilter"] | undefined | null,
 	url?: ModelTypes["StringFilter"] | undefined | null,
+	email?: ModelTypes["StringFilter"] | undefined | null,
+	phone?: ModelTypes["StringFilter"] | undefined | null,
+	address?: ModelTypes["LocationFilter"] | undefined | null,
 	is_active?: ModelTypes["BooleanFilter"] | undefined | null
 };
 	["ResourceSorting"]: {
@@ -5859,8 +5866,10 @@ export type ModelTypes = {
 	description?: ModelTypes["LocalizedTextSorting"] | undefined | null,
 	category?: ModelTypes["SortOrder"] | undefined | null,
 	file?: ModelTypes["FileSorting"] | undefined | null,
-	file_size?: ModelTypes["LocalizedStringSorting"] | undefined | null,
 	url?: ModelTypes["SortOrder"] | undefined | null,
+	email?: ModelTypes["SortOrder"] | undefined | null,
+	phone?: ModelTypes["SortOrder"] | undefined | null,
+	address?: ModelTypes["LocationSorting"] | undefined | null,
 	is_active?: ModelTypes["SortOrder"] | undefined | null
 };
 	["DocumentFilter"]: {
@@ -6498,15 +6507,14 @@ export type GraphQLTypes = {
 	_rev?: string | undefined | null,
 	_key?: string | undefined | null,
 	title?: GraphQLTypes["LocalizedString"] | undefined | null,
-	/** Choose what kind of resource this is. “File” is for downloadable documents. “Link” is for websites or videos. */
 	type?: string | undefined | null,
 	description?: GraphQLTypes["LocalizedText"] | undefined | null,
-	/** Choose the group this resource belongs to. */
 	category?: string | undefined | null,
 	file?: GraphQLTypes["File"] | undefined | null,
-	file_size?: GraphQLTypes["LocalizedString"] | undefined | null,
-	/** Paste a link to an external resource such as a YouTube video, website, or online document. */
 	url?: string | undefined | null,
+	email?: string | undefined | null,
+	phone?: string | undefined | null,
+	address?: GraphQLTypes["Location"] | undefined | null,
 	/** Toggle to hide the resource from the website without deleting it. */
 	is_active?: boolean | undefined | null,
 	['...on Resource']: Omit<GraphQLTypes["Resource"], "...on Resource">
@@ -7472,8 +7480,10 @@ export type GraphQLTypes = {
 	description?: GraphQLTypes["LocalizedTextFilter"] | undefined | null,
 	category?: GraphQLTypes["StringFilter"] | undefined | null,
 	file?: GraphQLTypes["FileFilter"] | undefined | null,
-	file_size?: GraphQLTypes["LocalizedStringFilter"] | undefined | null,
 	url?: GraphQLTypes["StringFilter"] | undefined | null,
+	email?: GraphQLTypes["StringFilter"] | undefined | null,
+	phone?: GraphQLTypes["StringFilter"] | undefined | null,
+	address?: GraphQLTypes["LocationFilter"] | undefined | null,
 	is_active?: GraphQLTypes["BooleanFilter"] | undefined | null
 };
 	["ResourceSorting"]: {
@@ -7488,8 +7498,10 @@ export type GraphQLTypes = {
 	description?: GraphQLTypes["LocalizedTextSorting"] | undefined | null,
 	category?: GraphQLTypes["SortOrder"] | undefined | null,
 	file?: GraphQLTypes["FileSorting"] | undefined | null,
-	file_size?: GraphQLTypes["LocalizedStringSorting"] | undefined | null,
 	url?: GraphQLTypes["SortOrder"] | undefined | null,
+	email?: GraphQLTypes["SortOrder"] | undefined | null,
+	phone?: GraphQLTypes["SortOrder"] | undefined | null,
+	address?: GraphQLTypes["LocationSorting"] | undefined | null,
 	is_active?: GraphQLTypes["SortOrder"] | undefined | null
 };
 	["DocumentFilter"]: {

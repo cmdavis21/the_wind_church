@@ -1,8 +1,13 @@
 import { Locale } from '@/data/i18n/utils';
-import { localizedFields, localizedFieldsRaw, Ministry } from '@/data/types';
+import { localizedFields, localizedFieldsRaw, Ministry, ResourceItem } from '@/data/types';
 import { cache } from 'react';
 import { SANITY_NEXT_GEN_DOC_ID } from '../../env.server';
-import { getLocalizedPortableText, getLocalizedValue, portableTextToString } from '../utils';
+import {
+  getLocalizedPortableText,
+  getLocalizedValue,
+  normalizeResource,
+  portableTextToString,
+} from '../utils';
 import { SanityQuery } from '../zeus-chain';
 
 const getAllMinistriesQuery = async () => {
@@ -177,19 +182,11 @@ export const getMinistryBySlug = cache(
         alt: getLocalizedValue(ministry.image_alt, locale) ?? '',
       },
       resources:
-        ministry.resources && ministry.resources.length > 0
-          ? ministry.resources.map((resource) => ({
-              title: getLocalizedValue(resource.title, locale) ?? '',
-              type: resource.type ?? 'File',
-              description: getLocalizedValue(resource.description, locale) ?? '',
-              file: resource.file?.asset?.url ?? undefined,
-              file_size: getLocalizedValue(resource.file_size, locale) ?? undefined,
-              url: resource.url ?? undefined,
-              updated_at: resource._updatedAt
-                ? new Date(resource._updatedAt as string)
-                : new Date(),
-            }))
-          : undefined,
+        ministry.resources
+          ?.filter((resource): resource is NonNullable<typeof resource> => resource != null)
+          .filter((resource) => resource.is_active === true)
+          .map((resource) => normalizeResource(resource, locale))
+          .filter((resource): resource is ResourceItem => resource !== null) ?? [],
     };
   }
 );

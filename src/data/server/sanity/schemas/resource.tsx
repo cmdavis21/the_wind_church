@@ -1,7 +1,5 @@
-import FileIcon from '@/components/icons/file';
-import LinkIcon from '@/components/icons/link-icon';
-import Play from '@/components/icons/play';
-import { SanityResourceCategories, SanityResourceTypes } from '@/data/types';
+import { getResourceCardIcon } from '@/components/cards/resource-card/ResourceCard';
+import { ResourceType, SanityResourceCategories, SanityResourceTypes } from '@/data/types';
 import { defineField } from 'sanity';
 
 export const ResourceSchema = {
@@ -19,10 +17,8 @@ export const ResourceSchema = {
       name: 'type',
       type: 'string',
       title: 'Resource Type',
-      description:
-        'Choose what kind of resource this is. “File” is for downloadable documents. “Link” is for websites or videos.',
       options: {
-        list: SanityResourceTypes,
+        list: [...SanityResourceTypes],
         layout: 'radio',
       },
       validation: (Rule) => Rule.required(),
@@ -31,38 +27,74 @@ export const ResourceSchema = {
       name: 'description',
       type: 'localizedText',
       title: 'Description',
-      description: 'A one sentence explanation of what this resource is or how it should be used.',
+      description: 'One sentence explanation of what this resource is or how it should be used.',
     }),
     defineField({
       name: 'category',
       type: 'string',
       title: 'Category',
-      description: 'Choose the group this resource belongs to.',
-      options: { list: SanityResourceCategories },
+      options: { list: [...SanityResourceCategories] },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'file',
       type: 'file',
-      title: 'Upload File',
-      description: 'Upload a downloadable file (PDF, DOCX, etc.).',
-      hidden: ({ document }) => document?.type !== 'File',
-      options: { storeOriginalFilename: true },
-    }),
-    defineField({
-      name: 'file_size',
-      type: 'localizedString',
-      title: 'File Size',
-      description: 'Add the file size or format (e.g., “PDF - 497 KB”).',
-      hidden: ({ document }) => document?.type !== 'File',
+      title: 'File',
+      description: 'PDF, DOC, DOCX, CSV, ZIP, JPG, JPEG, PNG, WebP',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          if (context.document?.type !== 'file') return true;
+          return value ? true : 'A file is required.';
+        }),
+      hidden: ({ document }) => document?.type !== 'file',
+      options: {
+        storeOriginalFilename: true,
+        accept: '.pdf,.doc,.docx,.csv,.zip,.jpg,.jpeg,.png,.webp',
+      },
     }),
     defineField({
       name: 'url',
       type: 'url',
-      title: 'External URL',
-      description:
-        'Paste a link to an external resource such as a YouTube video, website, or online document.',
-      hidden: ({ document }) => document?.type === 'File',
+      title: 'URL',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          if (context.document?.type !== 'url') return true;
+          return value ? true : 'A URL is required.';
+        }),
+      hidden: ({ document }) => document?.type !== 'url',
+    }),
+    defineField({
+      name: 'email',
+      type: 'email',
+      title: 'Email',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          if (context.document?.type !== 'email') return true;
+          return value ? true : 'An email address is required.';
+        }),
+      hidden: ({ document }) => document?.type !== 'email',
+    }),
+    defineField({
+      name: 'phone',
+      type: 'string',
+      title: 'Phone',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          if (context.document?.type !== 'phone') return true;
+          return value ? true : 'A phone number is required.';
+        }),
+      hidden: ({ document }) => document?.type !== 'phone',
+    }),
+    defineField({
+      name: 'address',
+      type: 'location',
+      title: 'Address',
+      validation: (Rule) =>
+        Rule.custom((value, context) => {
+          if (context.document?.type !== 'address') return true;
+          return value ? true : 'An address is required.';
+        }),
+      hidden: ({ document }) => document?.type !== 'address',
     }),
     defineField({
       name: 'is_active',
@@ -78,11 +110,11 @@ export const ResourceSchema = {
       type: 'type',
       is_active: 'is_active',
     },
-    prepare({ title, type, is_active }: { title?: string; type?: string; is_active?: boolean }) {
+    prepare({ title, type, is_active }: { title: string; type: string; is_active: boolean }) {
       return {
         title,
         subtitle: `${type} - ${is_active ? 'Active' : 'Hidden'}`,
-        media: type === 'File' ? FileIcon : type === 'Link' ? LinkIcon : Play,
+        media: getResourceCardIcon(type as ResourceType),
       };
     },
   },

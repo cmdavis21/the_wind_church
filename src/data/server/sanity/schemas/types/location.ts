@@ -44,5 +44,4 @@ export const LocationSchema = defineType({
       description: 'e.g., "Room 204", "Fellowship Hall", "Building B, 2nd floor"',
     }),
   ],
-  validation: (rule) => rule.required().error('Enter where the event is happening.'),
 });

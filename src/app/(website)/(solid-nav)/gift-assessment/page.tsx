@@ -2,8 +2,8 @@ import AnimativeFillButton from '@/components/buttons/animative-fill-button/Anim
 import GiftAssessment from '@/components/forms/gift-assessment/GiftAssessment';
 import { Locale } from '@/data/i18n/utils';
 import { PageRoutes } from '@/data/page-routes';
-import { WEBSITE_URL } from '@/data/server/env.server';
-import { getResourcesByCategory } from '@/data/server/sanity/queries/resources';
+import { SANITY_GIFT_ASSESSEMENT_RESOURCE_DOC_ID, WEBSITE_URL } from '@/data/server/env.server';
+import { getResourceById } from '@/data/server/sanity/queries/resources';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 export async function generateMetadata() {
@@ -39,9 +39,7 @@ const GiftAssessmentPage = async () => {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations('GiftAssessment');
 
-  const blankAssessment = (await getResourcesByCategory('forms-assessments', locale)).find((item) =>
-    item.title.toLowerCase().includes('gift assessment')
-  );
+  const blankAssessment = await getResourceById(SANITY_GIFT_ASSESSEMENT_RESOURCE_DOC_ID, locale);
 
   return (
     <div>
@@ -84,7 +82,7 @@ const GiftAssessmentPage = async () => {
           {blankAssessment && (
             <a
               target="_blank"
-              href={blankAssessment.file}
+              href={blankAssessment.href}
               download="blank_spiritual_gift_assessment.pdf"
             >
               <AnimativeFillButton variant="navy">{t('optional')}</AnimativeFillButton>

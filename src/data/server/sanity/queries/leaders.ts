@@ -1,5 +1,5 @@
 import { Locale } from '@/data/i18n/utils';
-import { Leader, localizedFields } from '@/data/types';
+import { Leader, LeaderCategoryType, localizedFields } from '@/data/types';
 import { cache } from 'react';
 import { getLocalizedValue } from '../utils';
 import { SanityQuery } from '../zeus-chain';
@@ -49,7 +49,7 @@ export const getAllCategorizedLeaders = cache(
             last_name: leader.contact?.last_name ?? '',
             description: getLocalizedValue(leader.description, locale) ?? '',
             position: getLocalizedValue(leader.position, locale) ?? '',
-            category: leader.category ?? '',
+            category: leader.category as LeaderCategoryType,
             image: leader.image?.asset?.url ?? '',
             video: leader.video?.asset?.url ?? undefined,
           });

@@ -15,8 +15,8 @@ export const LinkSchema = defineType({
     }),
     defineField({
       name: 'type',
-      title: 'Link Type',
       type: 'string',
+      title: 'Link Type',
       options: {
         list: [
           { title: 'Internal Page', value: 'page' },
@@ -67,25 +67,14 @@ export const LinkSchema = defineType({
     }),
     defineField({
       name: 'email',
+      type: 'email',
       title: 'Email',
-      type: 'string',
-      validation: (Rule) =>
-        Rule.custom((value, context) => {
-          const parent = context.parent as { type?: 'page' | 'url' | 'email' | 'phone' };
-          if (parent.type !== 'email') return true;
-
-          return value
-            ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-              ? true
-              : 'Enter a valid email.'
-            : 'Email is required.';
-        }),
       hidden: ({ parent }) => parent?.type !== 'email',
     }),
     defineField({
       name: 'phone',
-      title: 'Phone',
       type: 'string',
+      title: 'Phone',
       validation: (Rule) =>
         Rule.custom((value, context) => {
           const parent = context.parent as { type?: 'page' | 'url' | 'email' | 'phone' };

@@ -1,8 +1,8 @@
 import Accordion from '@/components/accordion/Accordion';
 import ErrorAlert from '@/components/alerts/error-alert/ErrorAlert';
 import EventCard from '@/components/cards/event-card/EventCard';
+import FeatureCard from '@/components/cards/feature-card/FeatureCard';
 import { default as ImageCard } from '@/components/cards/image-card/ImageCard';
-import ImageWithTitleDescriptionCard from '@/components/cards/image-with-title-description-card/ImageWithTitleDescriptionCard';
 import LeaderCard from '@/components/cards/leader-card/LeaderCard';
 import ResourceCard from '@/components/cards/resource-card/ResourceCard';
 import SimpleCarousel from '@/components/carousels/simple-carousel/SimpleCarousel';
@@ -174,7 +174,7 @@ const SingleMinistryPage = async ({ params }: { params: Promise<{ slug: string }
         )}
 
         {/* RESOURCES */}
-        {ministry.resources && ministry.resources.length > 0 && (
+        {ministry.resources.length > 0 && (
           <div className="flex flex-col gap-xl md:gap-xxl px-padding max-width-center">
             {events.length > 0 && gallery.urls.length > 0 ? (
               <CenterTextSection
@@ -247,35 +247,26 @@ const SingleMinistryPage = async ({ params }: { params: Promise<{ slug: string }
           <CenterTextSection title={t('ctas.title')} description={t('ctas.subtitle')} />
 
           <div className="flex flex-wrap justify-center gap-xxl">
-            <ImageWithTitleDescriptionCard
-              alt={t('ctas.items.0.alt')}
-              src="/images/salvation/cross-on-mount.webp"
+            <FeatureCard
               title={t('ctas.items.0.title')}
               description={t('ctas.items.0.description')}
-              link={{
-                label: t('ctas.items.0.label'),
-                href: PageRoutes.deepDive,
-              }}
+              link={{ label: t('ctas.items.0.label'), href: PageRoutes.deepDive }}
+              image={{ src: '/images/salvation/cross-on-mount.webp', alt: t('ctas.items.0.alt') }}
             />
-            <ImageWithTitleDescriptionCard
-              alt={t('ctas.items.1.alt')}
-              src="/images/deep-dive/pastor-with-first-lady.webp"
+            <FeatureCard
               title={t('ctas.items.1.title')}
               description={t('ctas.items.1.description')}
-              link={{
-                label: t('ctas.items.1.label'),
-                href: PageRoutes.about,
+              link={{ label: t('ctas.items.1.label'), href: PageRoutes.about }}
+              image={{
+                src: '/images/deep-dive/pastor-with-first-lady.webp',
+                alt: t('ctas.items.1.alt'),
               }}
             />
-            <ImageWithTitleDescriptionCard
-              alt={t('ctas.items.2.alt')}
-              src="/images/salvation/olive-branch.webp"
+            <FeatureCard
               title={t('ctas.items.2.title')}
               description={t('ctas.items.2.description')}
-              link={{
-                label: t('ctas.items.2.label'),
-                href: PageRoutes.wePathway,
-              }}
+              link={{ label: t('ctas.items.2.label'), href: PageRoutes.wePathway }}
+              image={{ src: '/images/salvation/olive-branch.webp', alt: t('ctas.items.2.alt') }}
             />
           </div>
         </div>

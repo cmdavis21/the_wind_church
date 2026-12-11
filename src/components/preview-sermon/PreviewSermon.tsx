@@ -30,6 +30,7 @@ const PreviewSermon: React.FC<PreviewSermonProps> = ({ data }) => {
 
   return (
     <div className="relative w-full h-[600px] lg:h-screen bg-light-gray dark:bg-dark-gray">
+      {/* VIDEO */}
       {isFallback ? (
         <video
           loop
@@ -47,10 +48,12 @@ const PreviewSermon: React.FC<PreviewSermonProps> = ({ data }) => {
         </div>
       )}
 
-      {/* Content */}
-      <div className="absolute bottom-0 left-0 max-width px-padding w-full px-padding py-xl lg:py-3xl text-center lg:text-left flex flex-col gap-lg lg:gap-xl bg-gradient-to-t from-black">
+      <div className="absolute bottom-0 left-0 max-width px-padding w-full px-padding py-xl lg:py-3xl text-center lg:text-left flex flex-col gap-md lg:gap-lg bg-gradient-to-t from-black">
         <div className="flex gap-md items-center">
+          {/* BADGE */}
           <h6 className="text-white bg-white/20 rounded-full px-md py-xs">Latest Sermon</h6>
+
+          {/* SOUND CONTROL */}
           <button
             type="button"
             className="border-0 outline-none group"
@@ -72,17 +75,21 @@ const PreviewSermon: React.FC<PreviewSermonProps> = ({ data }) => {
           </button>
         </div>
 
-        {!isFallback && <h2 className="text-white font-semibold text-left">{data.title}</h2>}
+        {/* TITLE */}
+        {!isFallback && <h3 className="text-white font-semibold text-left">{data.title}</h3>}
 
-        <div className="flex flex-col sm:flex-row gap-md sm:gap-lg items-center">
+        {/* CTAS */}
+        <div className="flex gap-md sm:gap-lg items-center">
           {!isFallback && (
-            <Link href={data.link} target="_blank" className="w-full sm:w-fit">
-              <AnimativeFillButton size="lg">Watch Full Video</AnimativeFillButton>
+            <Link href={data.link} target="_blank">
+              <AnimativeFillButton>
+                <span className="text-sm md:text-lg">Watch Full Video</span>
+              </AnimativeFillButton>
             </Link>
           )}
-          <Link href={PageRoutes.sermons} className="w-full sm:w-fit">
-            <AnimativeFillButton size="lg" variant="outline">
-              View Sermons
+          <Link href={PageRoutes.sermons}>
+            <AnimativeFillButton variant="outline">
+              <span className="text-sm md:text-lg">View Sermons</span>
             </AnimativeFillButton>
           </Link>
         </div>

@@ -3,7 +3,7 @@ import Location from '@/components/icons/location';
 import PeopleGroup from '@/components/icons/people-group';
 import Video from '@/components/icons/video';
 import { formatDateMMMddyyyy } from '@/data/format-date';
-import { DeepDive } from '@/data/types';
+import { AttendanceType, DeepDive } from '@/data/types';
 import { differenceInCalendarWeeks } from 'date-fns';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
@@ -32,7 +32,7 @@ interface MultiInfoCardProps {
 export const MultiInfoCard: React.FC<MultiInfoCardProps> = async ({ label, content }) => {
   const t = await getTranslations('FormCommon');
 
-  const setIcon = (type: string) => {
+  const setIcon = (type: AttendanceType) => {
     switch (type) {
       case 'hybrid':
         return { label: t('attendanceType.hybrid'), Icon: PeopleGroup };

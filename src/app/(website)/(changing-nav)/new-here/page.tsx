@@ -1,5 +1,5 @@
 import Accordion from '@/components/accordion/Accordion';
-import ImageWithTitleDescriptionCard from '@/components/cards/image-with-title-description-card/ImageWithTitleDescriptionCard';
+import FeatureCard from '@/components/cards/feature-card/FeatureCard';
 import { MultiInfoCard } from '@/components/cards/multi-info-card/MultiInfoCard';
 import TestimonialCarousel from '@/components/carousels/testimonial-carousel/TestimonialCarousel';
 import PageHero from '@/components/heroes/page-hero/PageHero';
@@ -11,6 +11,7 @@ import { Locale } from '@/data/i18n/utils';
 import { PageRoutes } from '@/data/page-routes';
 import { WEBSITE_URL, YOUTUBE } from '@/data/server/env.server';
 import { getAllTestimonies } from '@/data/server/sanity/queries/testimonials';
+import { AttendanceType } from '@/data/types';
 import { getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
@@ -93,7 +94,7 @@ const NewHere = async () => {
                   {
                     day: t('services.items.0.day'),
                     time: t('services.items.0.time'),
-                    attendance_type: t('services.items.0.attendanceType'),
+                    attendance_type: t('services.items.0.attendanceType') as AttendanceType,
                   },
                 ],
               }}
@@ -130,35 +131,37 @@ const NewHere = async () => {
         </div>
 
         {/* TESTIMONIALS */}
-        <div className="flex flex-col gap-xl md:gap-xxl">
-          <SectionHeader title={t('testimonials.title')} subtitle={t('testimonials.subtitle')} />
-          <TestimonialCarousel slides={testimonials} />
-        </div>
+        {testimonials.length > 0 && (
+          <div className="flex flex-col gap-xl md:gap-xxl">
+            <SectionHeader title={t('testimonials.title')} subtitle={t('testimonials.subtitle')} />
+            <TestimonialCarousel slides={testimonials} />
+          </div>
+        )}
 
         {/* CTAs */}
         <div className="flex flex-col gap-xl md:gap-xxl max-width-center">
           <CenterTextSection title={t('ctas.title')} description={t('ctas.subtitle')} />
           <div className="flex flex-wrap justify-center gap-xxl">
-            <ImageWithTitleDescriptionCard
-              alt={t('ctas.items.0.alt')}
+            <FeatureCard
               title={t('ctas.items.0.title')}
               description={t('ctas.items.0.description')}
-              src="/images/give/person-with-box.webp"
               link={{ label: t('ctas.items.0.label'), href: PageRoutes.ministries }}
+              image={{ src: '/images/give/person-with-box.webp', alt: t('ctas.items.0.alt') }}
             />
-            <ImageWithTitleDescriptionCard
-              alt={t('ctas.items.1.alt')}
+            <FeatureCard
               title={t('ctas.items.1.title')}
-              src="/images/deep-dive/study-bible-with-journal.webp"
               description={t('ctas.items.1.description')}
               link={{ label: t('ctas.items.1.label'), href: PageRoutes.deepDive }}
+              image={{
+                src: '/images/deep-dive/study-bible-with-journal.webp',
+                alt: t('ctas.items.1.alt'),
+              }}
             />
-            <ImageWithTitleDescriptionCard
-              alt={t('ctas.items.2.alt')}
+            <FeatureCard
               title={t('ctas.items.2.title')}
-              src="/images/next-gen/kids-group.webp"
               description={t('ctas.items.2.description')}
               link={{ label: t('ctas.items.2.label'), href: PageRoutes.nextGen }}
+              image={{ src: '/images/next-gen/kids-group.webp', alt: t('ctas.items.2.alt') }}
             />
           </div>
         </div>

@@ -1,5 +1,6 @@
+import AnimativeFillButton from '@/components/buttons/animative-fill-button/AnimativeFillButton';
+import FeatureCard from '@/components/cards/feature-card/FeatureCard';
 import HiddenTextCard from '@/components/cards/hidden-text-card/HiddenTextCard';
-import ImageWithTitleDescriptionCard from '@/components/cards/image-with-title-description-card/ImageWithTitleDescriptionCard';
 import { MultiInfoCard } from '@/components/cards/multi-info-card/MultiInfoCard';
 import SimpleCarousel from '@/components/carousels/simple-carousel/SimpleCarousel';
 import PageHero from '@/components/heroes/page-hero/PageHero';
@@ -8,8 +9,10 @@ import PassageQuote from '@/components/sections/passage-quote/PassageQuote';
 import SectionHeader from '@/components/sections/section-header/SectionHeader';
 import { Locale } from '@/data/i18n/utils';
 import { PageRoutes } from '@/data/page-routes';
-import { WEBSITE_URL, YOUTUBE } from '@/data/server/env.server';
+import { SANITY_PASTOR_BIO_RESOURCE_DOC_ID, WEBSITE_URL, YOUTUBE } from '@/data/server/env.server';
+import { getResourceById } from '@/data/server/sanity/queries/resources';
 import { getLocale, getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 
 export async function generateMetadata() {
   const locale = (await getLocale()) as Locale;
@@ -40,7 +43,10 @@ export async function generateMetadata() {
 }
 
 const PastorAlaricSingletary = async () => {
+  const locale = (await getLocale()) as Locale;
   const t = await getTranslations('Pastor');
+
+  const pastorBio = await getResourceById(SANITY_PASTOR_BIO_RESOURCE_DOC_ID, locale);
 
   const attributes = [
     {
@@ -140,6 +146,15 @@ const PastorAlaricSingletary = async () => {
         ))}
       </div>
 
+      {/* BIO DOWNLOAD */}
+      {pastorBio && (
+        <div className="flex justify-center pt-xxl sm:pt-3xl">
+          <Link href={pastorBio.href} target="_blank">
+            <AnimativeFillButton>{t('download')}</AnimativeFillButton>
+          </Link>
+        </div>
+      )}
+
       {/* QUOTE */}
       <div className="max-width-center pt-xxl sm:pt-3xl px-padding">
         <PassageQuote passage={t('heart.quote.saying')} verse={t('heart.quote.author')} />
@@ -170,35 +185,23 @@ const PastorAlaricSingletary = async () => {
         <CenterTextSection title={t('ctas.title')} description={t('ctas.subtitle')} />
 
         <div className="flex flex-wrap justify-center gap-xxl">
-          <ImageWithTitleDescriptionCard
-            alt={t('ctas.items.0.alt')}
-            src="/images/salvation/olive-branch.webp"
+          <FeatureCard
             title={t('ctas.items.0.title')}
             description={t('ctas.items.0.description')}
-            link={{
-              label: t('ctas.items.0.label'),
-              href: PageRoutes.foursquare,
-            }}
+            link={{ label: t('ctas.items.0.label'), href: PageRoutes.foursquare }}
+            image={{ src: '/images/salvation/olive-branch.webp', alt: t('ctas.items.0.alt') }}
           />
-          <ImageWithTitleDescriptionCard
-            alt={t('ctas.items.1.alt')}
-            src="/images/rental/church-building.webp"
+          <FeatureCard
             title={t('ctas.items.1.title')}
             description={t('ctas.items.1.description')}
-            link={{
-              label: t('ctas.items.1.label'),
-              href: PageRoutes.newHere,
-            }}
+            link={{ label: t('ctas.items.1.label'), href: PageRoutes.newHere }}
+            image={{ src: '/images/rental/church-building.webp', alt: t('ctas.items.1.alt') }}
           />
-          <ImageWithTitleDescriptionCard
-            alt={t('ctas.items.2.alt')}
-            src="/images/pastor/man-on-computer.webp"
+          <FeatureCard
             title={t('ctas.items.2.title')}
             description={t('ctas.items.2.description')}
-            link={{
-              label: t('ctas.items.2.label'),
-              href: YOUTUBE,
-            }}
+            link={{ label: t('ctas.items.2.label'), href: YOUTUBE }}
+            image={{ src: '/images/pastor/man-on-computer.webp', alt: t('ctas.items.2.alt') }}
           />
         </div>
       </div>
