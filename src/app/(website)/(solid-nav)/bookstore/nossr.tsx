@@ -73,7 +73,7 @@ const BookstoreClient = () => {
             >
               <SectionHeader title={coll.title} />
 
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] place-content-center gap-lg">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] place-items-center gap-lg">
                 {coll.products
                   .sort((a, b) => a.title.localeCompare(b.title))
                   .map((prod) => (

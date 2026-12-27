@@ -48,7 +48,7 @@ const EventDetailsModal: React.FC<EventDetailsModalProps> = ({
   const accent = darkenRgb(color, 0.15);
 
   const titleId = `event-modal-title-${event.name}`;
-  const sameDay = end_date_time ? isSameDay(end_date_time, start_date_time) : false;
+  const sameDay = end_date_time ? isSameDay(end_date_time, start_date_time) : true;
   const hasMoreDetails = event_access.registration_enabled ?? help_needed ?? additional_notes;
 
   return (

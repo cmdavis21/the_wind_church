@@ -47,7 +47,7 @@ export const getAllCategorizedLeaders = cache(
             _id: (leader._id as string) ?? undefined,
             first_name: leader.contact?.first_name ?? '',
             last_name: leader.contact?.last_name ?? '',
-            description: getLocalizedValue(leader.description, locale) ?? '',
+            description: getLocalizedValue(leader.description, locale) ?? undefined,
             position: getLocalizedValue(leader.position, locale) ?? '',
             category: leader.category as LeaderCategoryType,
             image: leader.image?.asset?.url ?? '',

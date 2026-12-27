@@ -65,7 +65,7 @@ const OrderPreviewCard: React.FC<OrderPreviewCardProps> = ({ order }) => {
             {/* FEATURED IMAGE */}
             <div className="relative">
               {quantity > 1 && (
-                <div className="absolute top-0 left-0 w-full h-full bg-black/30 z-10 flex flex-row items-center justify-center rounded-lg">
+                <div className="absolute top-0 left-0 w-full h-full bg-black/25 z-10 flex flex-row items-center justify-center rounded-lg">
                   <h4 className="text-white font-bold">{t('card.count', { quantity })}</h4>
                 </div>
               )}
@@ -96,7 +96,7 @@ const OrderPreviewCard: React.FC<OrderPreviewCardProps> = ({ order }) => {
               {canReorder && (
                 <Button
                   pill
-                  color="primary"
+                  color="navy"
                   className="w-full md:w-fit"
                   onClick={() => {
                     addCartItems(
@@ -110,12 +110,7 @@ const OrderPreviewCard: React.FC<OrderPreviewCardProps> = ({ order }) => {
                   {cartLoading ? <Spinner size="xs" /> : t('card.reorder')}
                 </Button>
               )}
-              <Button
-                color="outline"
-                className="w-full md:w-fit"
-                pill
-                onClick={() => setOpen(!open)}
-              >
+              <Button color="brand" className="w-full md:w-fit" pill onClick={() => setOpen(!open)}>
                 {open ? t('card.hideDetails') : t('card.viewDetails')}
               </Button>
             </div>
@@ -255,7 +250,7 @@ const OrderPreviewCard: React.FC<OrderPreviewCardProps> = ({ order }) => {
                               </h6>
                             ))}
                           {/* LINE ITEM TOTAL - MOBILE */}
-                          <h6 className="md:hidden">
+                          <h6 className="md:hidden font-normal">
                             {t.rich('card.item.total', {
                               bold: (chunks) => (
                                 <span className="text-light-charcoal dark:text-dark-charcoal">

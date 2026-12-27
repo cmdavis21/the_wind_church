@@ -17,7 +17,9 @@ import { getMinistryGallery } from '@/data/server/aws/s3/gallery';
 import { WEBSITE_URL } from '@/data/server/env.server';
 import { getMinistryEvents } from '@/data/server/sanity/queries/events';
 import { getAllMinistries, getMinistryBySlug } from '@/data/server/sanity/queries/ministries';
+import { PortableTextComponents } from '@/data/server/sanity/text-components';
 import { Event } from '@/data/types';
+import { PortableText } from '@portabletext/react';
 import { isAfter } from 'date-fns';
 import { Button } from 'flowbite-react';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -82,7 +84,9 @@ const SingleMinistryPage = async ({ params }: { params: Promise<{ slug: string }
 
       <div className="flex flex-col gap-4xl pt-3xl sm:pt-4xl">
         {/* DESCRIPTION */}
-        <h4 className="px-padding max-width-center">{ministry.description}</h4>
+        <div className="px-padding max-width-center">
+          <PortableText value={ministry.description} components={PortableTextComponents} />
+        </div>
 
         {/* VERSE */}
         <PassageQuote passage={ministry.scripture.passage} verse={ministry.scripture.verse} />

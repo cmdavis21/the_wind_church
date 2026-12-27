@@ -22,11 +22,6 @@ export const EventSchema = {
       title: 'Event Access',
       options: { collapsible: true, collapsed: false },
     },
-    {
-      name: 'image_content',
-      title: 'Image Content',
-      options: { collapsible: true, collapsed: false },
-    },
   ],
   fields: [
     defineField({
@@ -94,22 +89,9 @@ export const EventSchema = {
     }),
     defineField({
       name: 'image',
-      type: 'image',
+      type: 'imageContent',
       title: 'Image',
-      fieldset: 'image_content',
-      validation: (rule) => rule.required().error('Add an image.'),
-    }),
-    defineField({
-      name: 'image_alt',
-      type: 'localizedString',
-      title: 'Image Alt',
-      fieldset: 'image_content',
-      validation: (Rule) =>
-        Rule.custom((value, context) => {
-          if (!context.document?.image) return true;
-          if (typeof value === 'object' && value !== null && 'en' in value && value.en) return true;
-          return 'Alt text is required when an image is provided.';
-        }),
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'location',
@@ -184,17 +166,9 @@ export const EventSchema = {
     select: {
       name: 'name.en',
       start_date: 'start_date_time',
-      image: 'image',
+      image: 'image.src',
     },
-    prepare({
-      name,
-      start_date,
-      image,
-    }: {
-      name: string;
-      start_date: Date;
-      image?: { asset: any };
-    }) {
+    prepare({ name, start_date, image }: { name: string; start_date: Date; image?: any }) {
       return {
         title: name,
         subtitle: formatDateMMMddyyyy(start_date),

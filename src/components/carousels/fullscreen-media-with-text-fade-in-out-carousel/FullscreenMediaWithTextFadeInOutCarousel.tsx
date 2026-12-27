@@ -27,6 +27,7 @@ interface Slide {
 }
 
 interface FullscreenMediaWithTextFadeInOutCarouselProps {
+  showroom?: boolean;
   slides: Slide[];
 }
 
@@ -75,15 +76,12 @@ const SlideVisual = ({ slide, active }: { slide: Slide; active: boolean }) => (
 
 const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
   FullscreenMediaWithTextFadeInOutCarouselProps
-> = ({ slides }) => {
+> = ({ showroom = false, slides }) => {
   const t = useTranslations('Ministries');
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [mobileActiveSlide, setMobileActiveSlide] = useState(0);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const notUsefulSlide =
-    slides[0].media.poster === '/images/deep-dive/bible-study-video-poster.webp';
 
   // Handle automatic slide transition
   useEffect(() => {
@@ -120,7 +118,9 @@ const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
 
   const MobileButtonGroup = ({ next, previous }: any) => (
     <CarouselArrows
-      className="absolute left-2 right-2 top-[50%] -translate-y-[50%]"
+      className={cn(
+        slides.length <= 1 ? 'hidden' : 'absolute left-2 right-2 top-[50%] -translate-y-[50%]'
+      )}
       leftArrowProps={{
         onClick: () => {
           previous();
@@ -196,7 +196,6 @@ const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
               className={cn(
                 'w-full lg:max-w-[55%] lg:pl-6xl min-[1800px]:pl-[250px] h-full absolute top-0 left-0',
                 'flex items-center transition-[visibility]',
-                // `invisible` (after the exit) also removes hidden slides from tab order / pointer events
                 active ? 'visible' : 'invisible duration-300'
               )}
             >
@@ -208,7 +207,12 @@ const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
                 <h1 {...reveal(2, 'leading-none')}>{slide.title}</h1>
                 <div className="min-h-4xl">
                   {slide.description && (
-                    <p {...reveal(3, cn('body-large', !notUsefulSlide && 'line-clamp-3'))}>
+                    <p
+                      {...reveal(
+                        3,
+                        cn('body-large', showroom ? 'line-clamp-none' : 'line-clamp-3')
+                      )}
+                    >
                       {slide.description}
                     </p>
                   )}
@@ -224,7 +228,7 @@ const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
         })}
 
         {/* Dots */}
-        <div className="absolute bottom-5 w-full">
+        <div className={slides.length <= 1 ? 'hidden' : 'absolute bottom-5 w-full'}>
           <div className="justify-center flex items-center gap-xs">
             {Array(slides.length)
               .fill(slides.length)
@@ -240,6 +244,7 @@ const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
 
         {/* Arrows */}
         <CarouselArrows
+          className={cn(slides.length <= 1 ? 'hidden' : '')}
           leftArrowProps={{
             onClick: () => {
               if (activeSlide <= 0) {
@@ -274,19 +279,19 @@ const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
         </div>
 
         {/* Color Gradient Overlay */}
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/10 via-black/80 to-black/10" />
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/20 via-black/60 to-black/20" />
 
         <Carousel
           infinite
-          showDots
           swipeable
           arrows={false}
           responsive={responsive}
           transitionDuration={700}
-          customTransition="transform 700ms cubic-bezier(0.22, 1, 0.36, 1)"
           customDot={<CustomDot />}
+          showDots={slides.length > 1}
           customButtonGroup={<MobileButtonGroup />}
           dotListClass="h-xxl flex gap-xs justify-center items-center"
+          customTransition="transform 700ms cubic-bezier(0.22, 1, 0.36, 1)"
         >
           {slides.map((slide) => (
             <div
@@ -298,7 +303,9 @@ const FullscreenMediaWithTextFadeInOutCarousel: React.FC<
                 {slide.subtitle && <h5 className="text-brand-primary">{slide.subtitle}</h5>}
                 <h3 className="leading-none">{slide.title}</h3>
                 {slide.description && (
-                  <p className={cn(!notUsefulSlide && 'line-clamp-3')}>{slide.description}</p>
+                  <p className={cn(showroom ? 'line-clamp-none' : 'line-clamp-3')}>
+                    {slide.description}
+                  </p>
                 )}
                 <Link href={slide.link}>
                   <Button pill color="primary" size="sm" fullSized>

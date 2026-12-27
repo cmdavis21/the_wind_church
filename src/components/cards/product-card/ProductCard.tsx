@@ -1,6 +1,5 @@
 'use client';
 
-import CarouselDot from '@/components/carousels/carousel-dot/CarouselDot';
 import UpArrow from '@/components/icons/up-arrow';
 import { formatPrice, Price } from '@/data/format-price';
 import { PageRoutes } from '@/data/page-routes';
@@ -36,6 +35,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
   const [isHovered, setIsHovered] = React.useState(false);
 
+  const multipleImages = images.length > 1;
+
   const responsive = {
     desktop: {
       breakpoint: { max: 4000, min: 1024 },
@@ -54,11 +55,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
     },
   };
 
-  const CustomDot = ({ onClick, ...rest }: any) => {
-    const { active } = rest;
-    return <CarouselDot smallDot onClick={onClick} active={active} />;
-  };
-
   return (
     <Link href={`${PageRoutes.bookstore}/${handle}`} className="group h-full w-[300px]">
       <div
@@ -69,15 +65,14 @@ const ProductCard: React.FC<ProductCardProps> = ({
         {/* Cover Image */}
         <div className="relative">
           <Carousel
-            infinite
             arrows={false}
-            autoPlaySpeed={1000}
+            showDots={false}
+            autoPlaySpeed={800}
             responsive={responsive}
-            customDot={<CustomDot />}
             itemClass="p-xs rounded-xl"
-            showDots={images.length > 1}
-            autoPlay={isHovered && images.length > 1}
-            dotListClass="flex gap-xs !justify-center items-center !pb-md"
+            rewind={multipleImages}
+            autoPlay={isHovered && multipleImages}
+            rewindWithAnimation={multipleImages}
           >
             {images.map((img) => (
               <div

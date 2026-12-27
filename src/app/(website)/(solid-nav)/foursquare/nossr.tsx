@@ -255,7 +255,7 @@ const FoursquareClient = () => {
             <h4 className="text-justify">
               {t.rich('items.1.descriptions.16', {
                 link: (chunks) => (
-                  <Link href="www.foursquare.org" target="_blank" className="text-link underline">
+                  <Link href="www.foursquare.org" target="_blank" className="link-style">
                     {chunks}
                   </Link>
                 ),

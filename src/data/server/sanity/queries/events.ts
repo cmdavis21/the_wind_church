@@ -33,8 +33,7 @@ const getAllEventsQuery = async () => {
         cost: localizedFields,
         help_needed: localizedFields,
         additional_notes: localizedFields,
-        image: { asset: { url: true } },
-        image_alt: localizedFields,
+        image: { src: { asset: { url: true } }, alt: localizedFields },
       },
     ],
   }).then((e) => e.allEvent);
@@ -68,8 +67,7 @@ const getMinistryEventsQuery = async (_id: string) => {
         cost: localizedFields,
         help_needed: localizedFields,
         additional_notes: localizedFields,
-        image: { asset: { url: true } },
-        image_alt: localizedFields,
+        image: { src: { asset: { url: true } }, alt: localizedFields },
       },
     ],
   }).then((e) => e.allEvent);
@@ -106,8 +104,7 @@ const getWeExperiencesQuery = async () => {
         cost: localizedFields,
         help_needed: localizedFields,
         additional_notes: localizedFields,
-        image: { asset: { url: true } },
-        image_alt: localizedFields,
+        image: { src: { asset: { url: true } }, alt: localizedFields },
       },
     ],
   }).then((e) => e.allEvent);
@@ -162,8 +159,8 @@ export const getAllEvents = cache(async (locale: Locale): Promise<Event[]> => {
         : undefined,
       additional_notes: getLocalizedValue(event.additional_notes, locale) ?? undefined,
       image: {
-        src: event.image?.asset?.url ?? '',
-        alt: getLocalizedValue(event.image_alt, locale) ?? '',
+        src: event.image?.src?.asset?.url ?? '',
+        alt: getLocalizedValue(event.image?.alt, locale) ?? '',
       },
     }))
     .sort((a, b) => new Date(a.start_date_time).getTime() - new Date(b.start_date_time!).getTime());
@@ -221,8 +218,8 @@ export const getMinistryEvents = cache(async (locale: Locale, _id?: string): Pro
         : undefined,
       additional_notes: getLocalizedValue(event.additional_notes, locale) ?? undefined,
       image: {
-        src: event?.image?.asset?.url ?? '',
-        alt: getLocalizedValue(event?.image_alt, locale) ?? '',
+        src: event.image?.src?.asset?.url ?? '',
+        alt: getLocalizedValue(event.image?.alt, locale) ?? '',
       },
     }))
     .sort(
@@ -282,8 +279,8 @@ export const getUpcomingWeExperience = cache(async (locale: Locale): Promise<Eve
       : undefined,
     additional_notes: getLocalizedValue(found.additional_notes, locale) ?? undefined,
     image: {
-      src: found.image?.asset?.url ?? '',
-      alt: getLocalizedValue(found.image_alt, locale) ?? '',
+      src: found.image?.src?.asset?.url ?? '',
+      alt: getLocalizedValue(found.image?.alt, locale) ?? '',
     },
   };
 });

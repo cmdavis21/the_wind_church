@@ -85,7 +85,7 @@ const WindLeadersClient = () => {
                   return (
                     <LeaderCard
                       key={`wind-leader-desktop-${leader.first_name}-${leader.last_name}`}
-                      onToggle={() => {
+                      onFlip={() => {
                         if (isSelected) return setActive(null);
                         setActive({ cat, index });
                       }}
@@ -104,7 +104,7 @@ const WindLeadersClient = () => {
                   return (
                     <LeaderCard
                       key={`wind-leader-mobile-${leader.first_name}-${leader.last_name}`}
-                      onToggle={() => {
+                      onFlip={() => {
                         if (isSelected) return setActive(null);
                         setActive({ cat, index });
                       }}

@@ -13,37 +13,34 @@ const getPromoDetailsQuery = async () => {
         title: localizedFields,
         description: localizedFields,
         link: SanityLinkField,
-        image: { asset: { url: true } },
-        image_alt: localizedFields,
         video: { asset: { url: true } },
+        image: { src: { asset: { url: true } }, alt: localizedFields },
       },
     ],
   }).then((y) => y.allPromoBanner);
 };
 
-export const getPromoDetails = cache(
-  async (locale: Locale): Promise<PromoBannerDetails | undefined> => {
-    const details = await getPromoDetailsQuery();
+export const getPromoDetails = cache(async (locale: Locale): Promise<PromoBannerDetails> => {
+  const details = await getPromoDetailsQuery();
 
-    const detail = details?.[0];
+  const detail = details?.[0];
 
-    if (!detail) return undefined;
-
-    return {
-      header: getLocalizedValue(detail.header, locale) ?? '',
-      title: getLocalizedValue(detail.title, locale) ?? '',
-      description: getLocalizedValue(detail.description, locale) ?? '',
-      link: detail.link
-        ? {
-            label: getLocalizedValue(detail.link.label, locale) ?? '',
-            href: getLinkHref(detail.link),
-          }
-        : undefined,
-      image: {
-        src: detail.image?.asset?.url ?? '',
-        alt: getLocalizedValue(detail.image_alt, locale) ?? '',
-      },
-      video: detail.video?.asset?.url ?? undefined,
-    };
-  }
-);
+  return {
+    header: getLocalizedValue(detail.header, locale) ?? undefined,
+    title: getLocalizedValue(detail.title, locale) ?? undefined,
+    description: getLocalizedValue(detail.description, locale) ?? undefined,
+    link: detail.link
+      ? {
+          label: getLocalizedValue(detail.link.label, locale) ?? undefined,
+          href: getLinkHref(detail.link),
+        }
+      : undefined,
+    image: detail.image?.src?.asset?.url
+      ? {
+          src: detail.image?.src?.asset?.url ?? '',
+          alt: getLocalizedValue(detail.image?.alt, locale) ?? undefined,
+        }
+      : undefined,
+    video: detail.video?.asset?.url ?? undefined,
+  };
+});

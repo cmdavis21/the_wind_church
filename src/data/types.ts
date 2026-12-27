@@ -1,3 +1,4 @@
+import { PortableTextBlock } from '@portabletext/react';
 import { Price } from './format-price';
 
 export const localizedFields = {
@@ -39,7 +40,7 @@ export type Leader = {
   last_name: string;
   position: string;
   category: LeaderCategoryType;
-  description: string;
+  description?: string;
   image: string;
   video?: string;
 };
@@ -49,14 +50,7 @@ export type DeepDive = {
   name: string;
   slug: string;
   description: string;
-  instructors: {
-    first_name: Leader['first_name'];
-    last_name: Leader['last_name'];
-    position: Leader['position'];
-    description: Leader['description'];
-    image: Leader['image'];
-    video: Leader['video'];
-  }[];
+  instructors: Leader[];
   image: Image;
   meeting_details: {
     day: string;
@@ -98,33 +92,19 @@ export type Ministry = {
   name: string;
   slug: string;
   scripture: { verse: string; passage: string };
-  description: string;
-  coordinators: {
-    first_name: Leader['first_name'];
-    last_name: Leader['last_name'];
-    position: Leader['position'];
-    description: Leader['description'];
-    image: Leader['image'];
-    video: Leader['video'];
-  }[];
-  coach: {
-    first_name: Leader['first_name'];
-    last_name: Leader['last_name'];
-    position: Leader['position'];
-    description: Leader['description'];
-    image: Leader['image'];
-    video: Leader['video'];
-  };
+  description: PortableTextBlock[];
+  coordinators: Leader[];
+  coach: Leader;
   image: Image;
   resources: ResourceItem[];
 };
 
 export interface PromoBannerDetails {
-  header: string;
-  title: string;
-  description: string;
+  header?: string;
+  title?: string;
+  description?: string;
   link?: Link;
-  image: Image;
+  image?: Image;
   video?: string;
 }
 
@@ -285,7 +265,14 @@ export interface GiftAssessmentDefinition {
   scriptures: string[];
 }
 
+export interface AccessibilityRequest extends PartialContact {
+  page_url?: string;
+  description: string;
+  assistance_requested: YesNo;
+}
+
 export enum FORM_TYPES {
+  ACCESSIBILITY_REQUEST = 'accessibilityRequest',
   EVENT_RENTAL = 'eventRental',
   GIFT_ASSESSMENT = 'giftAssessment',
   MINISTRY_CONNECTION = 'ministryConnection',
@@ -560,6 +547,7 @@ export const EVENT_RENTAL_KEY = 'SANITY MUTATION CREATE EVENT RENTAL INQUIRY';
 export const GIFT_ASSESSMENT_KEY = 'SANITY MUTATION CREATE GIFT ASSESSMENT';
 export const MINISTRY_CONNECT_KEY = 'SANITY MUTATION CREATE MINISTRY CONNECTION';
 export const PRAYER_REQUEST_KEY = 'SANITY MUTATION CREATE PRAYER REQUEST';
+export const ACCESSIBILITY_REQUEST_KEY = 'SANITY MUTATION CREATE ACCESSIBILITY REQUEST';
 export const VISITOR_FEEDBACK_KEY = 'SANITY MUTATION CREATE VISTOR FEEDBACK';
 export const NEXT_GEN_GUARDIAN_KEY = 'SANITY MUTATION CREATE NEXT GEN GUARDIAN INQUIRY';
 export const WE_EXPERIENCE_KEY = 'SANITY MUTATION CREATE WE EXPERIENCE REGISTRATION';

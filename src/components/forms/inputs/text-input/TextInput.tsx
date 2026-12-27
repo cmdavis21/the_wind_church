@@ -1,3 +1,4 @@
+import cn from 'classnames';
 import { TextInput as FlowbiteTextInput, Label } from 'flowbite-react';
 import React, { useImperativeHandle, useRef } from 'react';
 
@@ -15,7 +16,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
     const isRequired = rest.required;
 
     return (
-      <div className="w-full flex flex-col gap-xs">
+      <div className={cn('w-full flex flex-col gap-xs', rest.className)}>
         {label && (
           <Label htmlFor={rest.name || 'input'} disabled={rest.disabled}>
             {label}
@@ -27,6 +28,7 @@ const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
           ref={inputRef}
           {...rest}
           required={undefined}
+          className={undefined}
           name={rest.name || 'input'}
         />
 

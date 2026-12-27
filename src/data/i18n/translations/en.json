@@ -77,9 +77,9 @@
       "label": "About",
       "submenu": [
         { "label": "Who We Are", "link": "/about" },
+        { "label": "Foursquare Gospel", "link": "/foursquare" },
         { "label": "Pastor Singletary", "link": "/about/pastor-alaric-singletary" },
-        { "label": "Wind Leaders", "link": "/wind-leaders" },
-        { "label": "Foursquare Gospel", "link": "/foursquare" }
+        { "label": "Wind Leaders", "link": "/wind-leaders" }
       ]
     },
     "media": {
@@ -135,118 +135,57 @@
     "about": {
       "label": "About",
       "row": [
-        {
-          "label": "Mission and Vision",
-          "link": "/about#mission-and-vision"
-        },
-        {
-          "label": "Our History",
-          "link": "/about#history"
-        },
-        {
-          "label": "Pastor Singletary",
-          "link": "/about/pastor-alaric-singletary"
-        },
-        {
-          "label": "Wind Leaders",
-          "link": "/wind-leaders"
-        },
-        {
-          "label": "Foursquare Gospel",
-          "link": "/foursquare"
-        }
+        "Pastor Singletary",
+        "Mission and Vision",
+        "Our History",
+        "Wind Leaders",
+        "WE Pathway",
+        "Foursquare Gospel"
       ]
     },
     "windFamily": {
       "label": "Wind Family",
       "row": [
-        {
-          "label": "CLD Classes",
-          "link": "/christian-life-development"
-        },
-        {
-          "label": "Gift Assessment",
-          "link": "/gift-assessment"
-        },
-        {
-          "label": "Ministries",
-          "link": "/ministries"
-        },
-        {
-          "label": "Prayer Requests",
-          "link": "/prayer-requests"
-        },
-        {
-          "label": "Salvation",
-          "link": "/salvation"
-        },
-        {
-          "label": "Sermons",
-          "link": "/sermons"
-        },
-        {
-          "label": "Resource Center",
-          "link": "/resource-center"
-        }
+        "Sermons",
+        "Salvation",
+        "Prayer Requests",
+        "CLD Classes",
+        "Ministries",
+        "Gift Assessment",
+        "Resource Center"
       ]
     },
     "moreWind": {
       "label": "More Wind",
-      "row": [
-        {
-          "label": "Bookstore",
-          "link": "/bookstore"
-        },
-        {
-          "label": "Church Rental",
-          "link": "/church-rental"
-        },
-        {
-          "label": "Donate",
-          "link": "/give"
-        },
-        {
-          "label": "Events",
-          "link": "/events"
-        },
-        {
-          "label": "Gallery",
-          "link": "/gallery"
-        },
-        {
-          "label": "Leave Feedback",
-          "link": "/feedback"
-        }
-      ]
+      "row": ["Donate", "Bookstore", "Church Rental", "Events", "Gallery", "Leave Feedback"]
     },
     "address": {
       "label": "Address",
-      "row": [{ "label": "6476 Streeter Avenue" }, { "label": "Riverside, CA 92504" }]
+      "row": ["6476 Streeter Avenue", "Riverside, CA 92504"]
     },
     "hours": {
       "label": "Office Hours",
-      "row": [{ "label": "Monday-Thursday" }, { "label": "9:00 am to 4:00 pm" }]
+      "row": ["Monday-Thursday", "9:00 am to 4:00 pm"]
     },
     "contact": {
       "label": "Contact",
+      "row": ["+1 (951) 359-0203", "thewindchurch@outlook.com"]
+    },
+    "legal": {
+      "copy": "© {year} The Wind Church. All rights reserved.",
+      "label": "Legal",
       "row": [
-        { "label": "+1 (951) 359-0203", "link": "tel:9513590203" },
-        {
-          "label": "thewindchurch@outlook.com",
-          "link": "mailto:thewindchurch@outlook.com"
-        }
+        "Privacy Policy",
+        "Terms of Use",
+        "Shipping & Returns",
+        "Donation Policy",
+        "Accessibility Statement"
       ]
     },
-    "form": {
-      "label": "Join the Wind Family",
-      "firstName": "First Name*",
-      "lastName": "Last Name*",
-      "phone": "Phone*",
-      "email": "Email*",
-      "join": "Join Now!",
-      "submitting": "Submitting...",
-      "success": "Thank you for joining.",
-      "error": "Error. Please try again later."
+    "banner": {
+      "title": "Welcome to The Wind Church",
+      "subtitle": "A Christ-centered community where lives are transformed and hope is restored. We gather to worship, grow, and walk out our faith together.",
+      "imageAlt": "The Wind Church Building"
     }
   },
   "About": {
@@ -1393,10 +1332,10 @@
       "tax": "Tax",
       "subtotal": "Subtotal",
       "item": {
-        "price": "<bold>Price</bold> {value}",
-        "quantity": "<bold>Qty</bold> {value}",
+        "price": "<bold>Price</bold>: {value}",
+        "quantity": "<bold>Qty</bold>: {value}",
         "selection": "<bold>{name}</bold>: {value}",
-        "total": "<bold>{name}</bold>: {value}"
+        "total": "<bold>Total</bold>: {value}"
       }
     },
     "lookupForm": {
@@ -2112,6 +2051,10 @@
     "subtitle": "Get to know the faithful leaders who help guide our church in faith, service, and community.",
     "filterDefault": "All Leaders",
     "sectionSubtitle": "Select a leader and learn more about them",
+    "showing": "Currently showing bio, press to show photo",
+    "hidden": "Press to read bio",
+    "command": "<component>Enter</component> to read full bio",
+    "imageAlt": "Profile picture of {name}",
     "categories": {
       "pastors": "Pastoral Team",
       "council": "Church Council",
@@ -2389,6 +2332,416 @@
     "questions": {
       "title": "Questions?",
       "subtitle": "Whether you're exploring faith, looking for community, or considering the WE Experience, we'd love to connect with you."
+    }
+  },
+  "Legal": {
+    "privacy": {
+      "metadata": {
+        "title": "Privacy Policy",
+        "description": "How personal information is collected, stored, and used in The Wind Church."
+      },
+      "title": "Privacy Policy",
+      "subtitle": "<bold>Effective Date:</bold> December 12, 2026",
+      "descriptions": [
+        "At The Wind Church, we value your trust and respect your privacy. We are committed to handling the personal information you share with us responsibly and using it to support our ministry, services, and church community.",
+        "This Privacy Policy explains how we collect, use, store, and protect information submitted through our website."
+      ],
+      "collect": {
+        "label": "Information We Collect",
+        "description": "Depending on how you interact with our website, we may collect:",
+        "items": [
+          "<bold>Contact Information:</bold> Names, email addresses, phone numbers, and other information voluntarily provided through our forms.",
+          "<bold>Prayer Requests:</bold> Personal information and prayer requests submitted to our ministry team.",
+          "<bold>Event Registrations:</bold> Participant information, event preferences, childcare requests, children's names and ages, and additional notes.",
+          "<bold>Spiritual Gifts Assessments:</bold> Assessment responses, results, and contact information when you choose to share your results.",
+          "<bold>Church Rental Inquiries:</bold> Contact details, event descriptions, and rental preferences.",
+          "<bold>Bookstore Purchases:</bold> Information necessary to process orders, coordinate fulfillment, and provide customer support.",
+          "<bold>Technical Information:</bold> Cookies to store your preferred language and color scheme."
+        ]
+      },
+      "use": {
+        "label": "How We Use Your Information",
+        "descriptions": [
+          "We use the information you provide to:",
+          "We seek to use personal information only for purposes reasonably connected to the services and ministries you request."
+        ],
+        "items": [
+          "Respond to questions, inquiries, and prayer requests.",
+          "Coordinate church events, classes, and ministry activities.",
+          "Process registrations and communicate event information.",
+          "Help individuals explore spiritual gifts and ministry opportunities.",
+          "Process bookstore orders and provide purchase assistance.",
+          "Improve our website and services.",
+          "Maintain necessary administrative records."
+        ]
+      },
+      "share": {
+        "label": "Information Sharing",
+        "descriptions": [
+          "We may use trusted third-party service providers to operate our website, manage content, process transactions, and fulfill orders.",
+          "These providers may include Shopify, Printful, Pushpay, Sanity.io, and other services used in our website infrastructure.",
+          "Information may be shared with these providers when necessary to deliver the requested service.",
+          "We may also disclose information when required by applicable law.",
+          "We do not disclose or sell your information to any additional parties. Nor do we use your information for marketing, analytics, or advertising purposes."
+        ]
+      },
+      "sensitive": {
+        "label": "Prayer Requests and Sensitive Information",
+        "descriptions": [
+          "We understand that prayer requests may contain personal or sensitive information.",
+          "Prayer requests are intended to help our ministry team provide prayer and spiritual support.",
+          "Please avoid submitting information about another person without their permission.",
+          "Prayer requests can be accessed by and shared with prayer teams."
+        ]
+      },
+      "children": {
+        "label": "Children's Information",
+        "descriptions": [
+          "Certain church activities, including the WE Experience, may require a parent or guardian to provide information about children who need supervision.",
+          "This information may include children's names and ages.",
+          "We use this information to help coordinate appropriate childcare arrangements.",
+          "Parents and guardians may contact our office with questions about information submitted on behalf of their children."
+        ]
+      },
+      "data": {
+        "label": "Data Security and Retention",
+        "descriptions": [
+          "We take reasonable steps to protect personal information from unauthorized access, disclosure, or misuse.",
+          "We retain information for as long as reasonably necessary to fulfill its intended purpose, maintain appropriate records, or comply with applicable requirements."
+        ]
+      },
+      "choices": {
+        "label": "Your Privacy Choices",
+        "descriptions": [
+          "You may contact The Wind Church to:",
+          "Requests may be subject to applicable legal or recordkeeping requirements."
+        ],
+        "items": [
+          "Request information about personal data you have submitted.",
+          "Request corrections to inaccurate information.",
+          "Request deletion of information, where applicable.",
+          "Ask questions about how your information is used."
+        ]
+      },
+      "cookies": {
+        "label": "Cookies and Website Analytics",
+        "descriptions": [
+          "Cookies we store on your browser:",
+          "We do not collect or store analytics for purposes of marketing, advertising, or resale to any additional parties.",
+          "California's Attorney General identifies online tracking disclosures as an important component of website privacy policies."
+        ],
+        "items": [
+          "Your preferred language (English or Spanish).",
+          "Your preferred color scheme (light or dark mode)."
+        ]
+      },
+      "changes": {
+        "label": "Changes to This Policy",
+        "descriptions": [
+          "We may update this Privacy Policy as our website, services, or information practices change.",
+          "Updates will be reflected by revising the effective date displayed on this page. Material changes will be communicated as required by applicable law."
+        ]
+      },
+      "contact": {
+        "label": "Contact Us",
+        "description": "For questions regarding this Privacy Policy, please contact:",
+        "address": ["<bold>The Wind Church</bold>", "6476 Streeter Avenue", "Riverside, CA 92504"],
+        "contact": [
+          "Email: <email>thewindchurch@outlook.com</email>",
+          "Phone: <phone>(951) 359-0203</phone>"
+        ]
+      }
+    },
+    "terms": {
+      "metadata": {
+        "title": "Terms of Use",
+        "description": "Rules for using The Wind Church website."
+      },
+      "title": "Terms of Use",
+      "subtitle": "<bold>Effective Date:</bold> December 12, 2026",
+      "descriptions": [
+        "Welcome to The Wind Church website.",
+        "Our website provides information about our church, ministries, events, beliefs, resources, and opportunities to connect with our community.",
+        "By using this website, you agree to the following terms."
+      ],
+      "content": {
+        "label": "Website Content",
+        "descriptions": [
+          "The information provided on this website is intended for general informational, educational, and ministry purposes.",
+          "We strive to keep our content accurate and current. However, event details, ministry schedules, product availability, and other information may change.",
+          "We encourage visitors to contact our church office when confirmation is needed."
+        ]
+      },
+      "property": {
+        "label": "Intellectual Property",
+        "descriptions": [
+          "Unless otherwise indicated, original content created by The Wind Church, including text, graphics, photographs, and other materials, belongs to The Wind Church or is used with appropriate permission.",
+          "You may view and share publicly available ministry content for personal, noncommercial purposes, provided it is not misrepresented or used in a misleading manner.",
+          "Commercial reproduction or redistribution requires appropriate authorization."
+        ]
+      },
+      "download": {
+        "label": "Downloadable Resources",
+        "descriptions": [
+          "Our Resource Center may provide downloadable documents, Bible study materials, ministry guides, and other resources.",
+          "These resources are intended for personal, educational, or ministry-related use unless otherwise specified.",
+          "Some materials may be subject to third-party copyright or licensing restrictions.",
+          "Please respect any usage conditions accompanying downloaded materials."
+        ]
+      },
+      "forms": {
+        "label": "Website Forms",
+        "descriptions": [
+          "When submitting information through our website, you agree to provide accurate information to the best of your knowledge.",
+          "Please do not submit fraudulent, misleading, abusive, or unauthorized information.",
+          "Information submitted through our forms is handled according to our <privacyLink>Privacy Policy</privacyLink>."
+        ]
+      },
+      "thirdParty": {
+        "label": "Third-Party Websites",
+        "descriptions": [
+          "Our website may link to external platforms, including donation processors, video services, and other ministry resources.",
+          "These websites operate under their own policies and terms.",
+          "The Wind Church is not responsible for the content or practices of independently operated third-party websites."
+        ]
+      },
+      "bookstore": {
+        "label": "Bookstore Purchases",
+        "descriptions": [
+          "Purchases made through our online bookstore are subject to applicable product information, checkout terms, and our <shippingLink>Shipping & Returns Policy</shippingLink>."
+        ]
+      },
+      "availability": {
+        "label": "Website Availability",
+        "descriptions": [
+          "We work to maintain a reliable and accessible website.",
+          "However, we cannot guarantee uninterrupted access or that every feature will always be available.",
+          "We may update, modify, or temporarily suspend website features when necessary."
+        ]
+      },
+      "changes": {
+        "label": "Changes to These Terms",
+        "descriptions": [
+          "We may revise these Terms of Use to reflect changes in our website or operations.",
+          "The effective date will indicate when the terms were last updated."
+        ]
+      },
+      "contact": {
+        "label": "Contact Us",
+        "description": "Questions about these terms may be directed to:",
+        "items": [
+          "<bold>The Wind Church</bold>",
+          "Email: <email>thewindchurch@outlook.com</email>",
+          "Phone: <phone>(951) 359-0203</phone>"
+        ]
+      }
+    },
+    "shippingReturns": {
+      "metadata": {
+        "title": "Shipping & Returns",
+        "description": "How fulfillment, pickup, refunds, and exchanges are processed at The Wind Church."
+      },
+      "title": "Shipping & Returns",
+      "subtitle": "<bold>Effective Date:</bold> December 12, 2026",
+      "descriptions": [
+        "Thank you for supporting The Wind Church Bookstore.",
+        "Our bookstore offers products and resources that encourage faith, discipleship, and community.",
+        "Please review the following information before placing an order."
+      ],
+      "order": {
+        "label": "Order Processing",
+        "descriptions": [
+          "Many bookstore products are made to order through our fulfillment partners.",
+          "Processing times vary depending on the product, availability, and order requirements.",
+          "Once your order has been processed and shipped, tracking information will be provided when available."
+        ]
+      },
+      "shipping": {
+        "label": "Shipping & Delivery",
+        "descriptions": [
+          "Most shipped products are delivered directly to the shipping address provided during checkout.",
+          "Delivery estimates vary depending on the product, destination, and shipping carrier.",
+          "Delays may occur during holidays, periods of high demand, or circumstances outside our control.",
+          "Shipping costs and available delivery options will be displayed during checkout."
+        ]
+      },
+      "local": {
+        "label": "Local Pickup",
+        "descriptions": [
+          "Select bookstore items may be available for pickup at The Wind Church.",
+          "Pickup availability will be indicated on eligible product pages.",
+          "Customers selecting pickup will receive instructions regarding when and where their order can be collected.",
+          "Please bring your order confirmation or proof of purchase."
+        ]
+      },
+      "made": {
+        "label": "Made-to-Order Products",
+        "descriptions": [
+          "Many of our products are created specifically after an order is placed.",
+          "Because of this, we generally cannot accept returns or exchanges for:",
+          "We encourage customers to carefully review product descriptions, sizing charts, and order details before completing a purchase."
+        ],
+        "items": [
+          "Incorrect size selections.",
+          "Incorrect color selections.",
+          "Changes of mind.",
+          "Customer ordering mistakes."
+        ]
+      },
+      "damaged": {
+        "label": "Damaged, Defective, or Incorrect Products",
+        "descriptions": [
+          "If your order arrives damaged, defective, misprinted, or incorrect, please contact us within <bold>14 days of delivery</bold>.",
+          "Email: <email>thewindchurch@outlook.com</email>",
+          "Please include:",
+          "Our team will review your request and coordinate with the fulfillment provider when applicable.",
+          "Eligible issues may be resolved through a replacement or refund."
+        ],
+        "items": [
+          "Your order number.",
+          "A description of the problem.",
+          "Clear photographs showing the issue."
+        ]
+      },
+      "refunds": {
+        "label": "Refunds",
+        "descriptions": [
+          "Approved refunds will generally be issued to the original payment method.",
+          "Processing times may vary depending on the payment provider and financial institution."
+        ]
+      },
+      "incorrect": {
+        "label": "Incorrect Shipping Information",
+        "descriptions": [
+          "Customers are responsible for reviewing their shipping information before placing an order.",
+          "If an order cannot be delivered because of an incorrect or incomplete address, additional shipping charges may apply.",
+          "Please contact us as soon as possible if you discover an error."
+        ]
+      },
+      "cancel": {
+        "label": "Order Cancellations",
+        "descriptions": [
+          "Because some products enter production shortly after purchase, cancellations may not be possible once fulfillment has begun.",
+          "Contact our office promptly if you need assistance with an order."
+        ]
+      },
+      "contact": {
+        "label": "Contact Us",
+        "descriptions": [
+          "For questions about shipping, pickup, returns, or refunds:",
+          "<bold>Implementation note:</bold> Have this policy reviewed against California's return-policy disclosure requirements, and make it visible before checkout."
+        ],
+        "items": [
+          "<bold>The Wind Church Bookstore</bold>",
+          "Email: <email>thewindchurch@outlook.com</email>",
+          "Phone: <phone>(951) 359-0203</phone>"
+        ]
+      }
+    },
+    "donation": {
+      "metadata": {
+        "title": "Donation Policy",
+        "description": "How online giving, refunds, and donation processed at The Wind Church."
+      },
+      "title": "Donation Policy",
+      "subtitle": "<bold>Effective Date:</bold> December 12, 2026",
+      "descriptions": [
+        "Thank you for supporting the ministry of The Wind Church.",
+        "Your generosity helps support our mission of growing God's family through love, service, and discipleship.",
+        "This policy explains how donations are received, processed, and managed."
+      ],
+      "ways": {
+        "label": "Damaged, Defective, or Incorrect Products",
+        "descriptions": [
+          "The Wind Church accepts donations through several methods, including:",
+          "Available giving methods and instructions are provided on our Give page."
+        ],
+        "items": [
+          "Online giving through Pushpay.",
+          "In-person giving during church services.",
+          "Donations sent by mail.",
+          "Other contributions accepted by church leadership."
+        ]
+      },
+      "online": {
+        "label": "Online Donations",
+        "descriptions": [
+          "Online donations are processed through Pushpay.",
+          "Donors may have the option to make one-time contributions or establish recurring donations.",
+          "Payment processing and account management are subject to the applicable terms of the payment provider."
+        ]
+      },
+      "designated": {
+        "label": "Designated Giving",
+        "descriptions": [
+          "Donors may have the opportunity to select a ministry or fund when making a contribution.",
+          "The Wind Church seeks to use designated donations for their stated purposes, subject to applicable law and the church's approved financial policies."
+        ]
+      },
+      "donation": {
+        "label": "Donation Refund Requests",
+        "descriptions": [
+          "If you believe a donation was made in error, please contact our church office promptly.",
+          "Refund requests will be reviewed individually in accordance with applicable law, payment processing requirements, and church financial policies."
+        ]
+      },
+      "recurring": {
+        "label": "Recurring Donations",
+        "descriptions": [
+          "Donors who establish recurring contributions should manage changes or cancellations through their giving account or contact the church office for assistance."
+        ]
+      },
+      "giving": {
+        "label": "Giving Records",
+        "descriptions": [
+          "Donation confirmations and giving statements may be provided according to the donation method and the church's recordkeeping procedures.",
+          "Donors should retain appropriate records for their personal financial and tax purposes."
+        ]
+      },
+      "contact": {
+        "label": "Contact Us",
+        "description": "For questions about donations, giving records, or payment issues:",
+        "items": [
+          "<bold>The Wind Church</bold>",
+          "Email: <email>thewindchurch@outlook.com</email>",
+          "Phone: <phone>(951) 359-0203</phone>"
+        ]
+      }
+    },
+    "accessibility": {
+      "metadata": {
+        "title": "Accessibility Statement",
+        "description": "Our accessibility commitments and how to report issues on The Wind Church website."
+      },
+      "title": "Accessibility Statement",
+      "subtitle": "<bold>Effective Date:</bold> December 12, 2026",
+      "descriptions": [
+        "The Wind Church is committed to making our website welcoming and accessible to as many people as possible.",
+        "We believe everyone should have the opportunity to explore our ministries, access resources, and connect with our church community.",
+        "We continually seek to improve the usability and accessibility of our website."
+      ],
+      "contact": [
+        "<bold>Contact:</bold>",
+        "<email>thewindchurch@outlook.com</email>",
+        "<phone>(951) 359-0203</phone>"
+      ],
+      "form": {
+        "title": "Accessibility Request",
+        "success": {
+          "title": "Received!",
+          "description": "We will review and make appropriate updates as necessary."
+        },
+        "assistance": {
+          "label": "Assistance Requested"
+        },
+        "url": {
+          "label": "Page URL"
+        },
+        "description": {
+          "label": "Describe the Issue",
+          "placeholder": "My screen reader cannot..."
+        }
+      }
     }
   }
 }

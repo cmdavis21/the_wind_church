@@ -32,17 +32,10 @@ const DeepDivesClient = () => {
 
       {!deepDivesLoading && deepDives && (
         <FullscreenMediaWithTextFadeInOutCarousel
+          showroom={deepDives.length <= 0}
           slides={
-            deepDives.length > 0
-              ? deepDives.map((deepDive) => ({
-                  media: deepDive.image,
-                  header: t('header'),
-                  title: deepDive.name,
-                  subtitle: combineNames(deepDive.instructors),
-                  description: deepDive.description,
-                  link: `${PageRoutes.deepDive}/${deepDive.slug}`,
-                }))
-              : [
+            deepDives.length <= 0
+              ? [
                   {
                     media: {
                       src: `${AWS_ASSET_URL}/bible-study-video.mp4`,
@@ -54,6 +47,14 @@ const DeepDivesClient = () => {
                     link: PageRoutes.ministries,
                   },
                 ]
+              : deepDives.map((deepDive) => ({
+                  media: deepDive.image,
+                  header: t('header'),
+                  title: deepDive.name,
+                  subtitle: combineNames(deepDive.instructors),
+                  description: deepDive.description,
+                  link: `${PageRoutes.deepDive}/${deepDive.slug}`,
+                }))
           }
         />
       )}

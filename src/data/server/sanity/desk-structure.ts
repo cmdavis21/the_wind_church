@@ -16,6 +16,7 @@ import PersonGraduate from '@/components/icons/person-graduate';
 import PersonPraying from '@/components/icons/person-praying';
 import Question from '@/components/icons/question';
 import User from '@/components/icons/user';
+import Wrenchs from '@/components/icons/wrench';
 
 type docAttributes = {
   id: string;
@@ -44,6 +45,7 @@ const formsDocsWithIcons: docAttributes[] = [
   { id: 'weExperienceRegistration', title: 'WE Experience Registration', icon: PersonGraduate },
   { id: 'visitorFeedback', title: 'Visitor Feedback', icon: Bullhorn },
   { id: 'nextGenGuardianInquiry', title: 'Next Gen Guardian Inquiry', icon: Question },
+  { id: 'accessibilityRequest', title: 'Accessibility Requests', icon: Wrenchs },
 ];
 
 export const sanityStudioStructure: StructureResolver = (S) =>

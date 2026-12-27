@@ -1,5 +1,7 @@
 import { PageRoutes } from '@/data/page-routes';
+import { portableTextToString } from '@/data/server/sanity/utils';
 import { Image as ImageType } from '@/data/types';
+import { PortableTextBlock } from '@portabletext/react';
 import cn from 'classnames';
 import { Button } from 'flowbite-react';
 import { useTranslations } from 'next-intl';
@@ -8,7 +10,7 @@ import React from 'react';
 
 interface MinistryCardProps {
   name: string;
-  description: string;
+  description: PortableTextBlock[];
   slug: string;
   image: ImageType;
   flip?: boolean;
@@ -38,7 +40,9 @@ const MinistryCard: React.FC<MinistryCardProps> = ({ name, description, slug, im
         )}
       >
         <h2>{name}</h2>
-        <p className="body-large line-clamp-2 md:max-w-[50%]">{description}</p>
+        <p className="body-large line-clamp-2 md:max-w-[50%]">
+          {portableTextToString(description)}
+        </p>
         <Button
           pill
           color="primary"

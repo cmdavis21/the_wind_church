@@ -5,13 +5,6 @@ export const DeepDiveSchema = {
   name: 'deepDive',
   title: 'Christian Life Development',
   type: 'document',
-  fieldsets: [
-    {
-      name: 'image_content',
-      title: 'Image Content',
-      options: { collapsible: true, collapsed: false },
-    },
-  ],
   fields: [
     defineField({
       name: 'name',
@@ -43,22 +36,9 @@ export const DeepDiveSchema = {
     }),
     defineField({
       name: 'image',
-      type: 'image',
+      type: 'imageContent',
       title: 'Image',
-      fieldset: 'image_content',
-      validation: (rule) => rule.required().error('Add an image depicting the course.'),
-    }),
-    defineField({
-      name: 'image_alt',
-      type: 'localizedString',
-      title: 'Image Alt',
-      fieldset: 'image_content',
-      validation: (Rule) =>
-        Rule.custom((value, context) => {
-          if (!context.document?.image) return true;
-          if (typeof value === 'object' && value !== null && 'en' in value && value.en) return true;
-          return 'Alt text is required when an image is provided.';
-        }),
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'start_date',
@@ -99,7 +79,7 @@ export const DeepDiveSchema = {
       name: 'name.en',
       start_date: 'start_date',
       end_date: 'end_date',
-      image: 'image',
+      image: 'image.src',
     },
     prepare({
       name,
@@ -110,7 +90,7 @@ export const DeepDiveSchema = {
       name: string;
       start_date: Date;
       end_date: Date;
-      image?: { asset: any };
+      image?: any;
     }) {
       return {
         title: name,

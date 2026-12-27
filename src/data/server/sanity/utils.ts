@@ -1,12 +1,8 @@
 import { Locale } from '@/data/i18n/utils';
 import { Location, ResourceItem, ResourceType } from '@/data/types';
+import { PortableTextBlock } from '@portabletext/react';
 
-export type SanityTextBlock = {
-  _type: string;
-  children?: { text?: string }[];
-};
-
-export function portableTextToString(blocks: SanityTextBlock[] | SanityTextBlock): string {
+export function portableTextToString(blocks: PortableTextBlock[] | PortableTextBlock): string {
   if (!blocks) return '';
   if (!Array.isArray(blocks)) blocks = [blocks];
   return blocks
@@ -28,11 +24,23 @@ export const getLocalizedValue = <T extends Record<string, any>>(
 };
 
 export const getLocalizedPortableText = (
-  value: Record<string, any> | undefined,
+  value: Record<string, unknown> | undefined | null,
   locale: string
-) => {
+): PortableTextBlock[] => {
   if (!value) return [];
-  return value[`${locale}Raw`] ?? value.enRaw ?? [];
+
+  const localized = value[`${locale}Raw`];
+  const fallback = value.enRaw;
+
+  if (Array.isArray(localized) && localized.length > 0) {
+    return localized as PortableTextBlock[];
+  }
+
+  if (Array.isArray(fallback)) {
+    return fallback as PortableTextBlock[];
+  }
+
+  return [];
 };
 
 export const getLinkHref = (link?: any | null): string => {

@@ -55,7 +55,7 @@ const NewHere = async () => {
       title: t('faqs.items.1.title'),
       description: t.rich('faqs.items.1.description', {
         link: (chunks) => (
-          <Link href={PageRoutes.nextGen} className="text-link underline">
+          <Link href={PageRoutes.nextGen} className="link-style">
             {chunks}
           </Link>
         ),

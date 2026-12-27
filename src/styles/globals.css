@@ -92,6 +92,9 @@ body {
   .sub-form-container-style {
     @apply relative w-full bg-light-neutral dark:bg-dark-charcoal p-sm md:p-md flex flex-col gap-lg rounded-lg
   }
+  .link-style { 
+    @apply underline underline-offset-4 text-link hover:opacity-70
+  }
 }
 
 /* remove ring border for all buttons */

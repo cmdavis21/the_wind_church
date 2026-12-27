@@ -1,3 +1,4 @@
+import { AccessibilityRequestSchema } from './accessibility-request';
 import { ContactSchema } from './contact';
 import { DeepDiveSchema } from './deep-dive';
 import { EventSchema } from './event';
@@ -11,6 +12,7 @@ import { PrayerRequestSchema } from './prayer-request';
 import { PromoBannerSchema } from './promo-banner';
 import { ResourceSchema } from './resource';
 import { TestimonialSchema } from './testimonial';
+import { ImageSchema } from './types/image';
 import { LinkSchema } from './types/link';
 import { LocalizedPortableText } from './types/localized-portable-text';
 import { LocalizedString } from './types/localized-string';
@@ -28,6 +30,7 @@ export const SanitySchema = [
   GiftAssessmentSchema,
   VisitorFeedbackSchema,
   MinistryConnectionSchema,
+  AccessibilityRequestSchema,
   NextGenGuardianInquirySchema,
   WeExperienceRegistrationSchema,
   // Website
@@ -41,6 +44,7 @@ export const SanitySchema = [
   ResourceSchema,
   // Misc Schemas
   LinkSchema,
+  ImageSchema,
   LocalizedText,
   LocationSchema,
   ScriptureSchema,

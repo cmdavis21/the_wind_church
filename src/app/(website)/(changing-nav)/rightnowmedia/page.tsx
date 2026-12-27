@@ -81,7 +81,7 @@ const Rightnowmedia = async () => {
           <h5>
             {t.rich('descriptions.2', {
               link: (chunks) => (
-                <Link href="tel:9513590203" className="text-link underline font-semibold">
+                <Link href="tel:9513590203" className="link-style">
                   {chunks}
                 </Link>
               ),

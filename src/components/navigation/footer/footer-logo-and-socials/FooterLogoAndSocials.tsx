@@ -1,3 +1,5 @@
+'use client';
+
 import FacebookIcon from '@/components/icons/facebook';
 import InstagramIcon from '@/components/icons/instagram';
 import YouTubeIcon from '@/components/icons/youtube';
